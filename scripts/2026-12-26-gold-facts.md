@@ -34,7 +34,7 @@ Fact check (textbook chemistry and mineralogy):
 ## Part 2 - 27 Dec 2026 - Fool's gold: how to tell pyrite from gold
 - Hook type: costly mistake
 - On-screen hook: "This shiny rock fools miners every day"
-- Narration (target 40 s): This shiny rock fools miners every day. It's pyrite, called fool's gold. It's iron and sulphur, not gold. Here are three quick checks. First, the shape: pyrite often grows in sharp cubes; gold comes in rounded flakes and nuggets. Second, the light: turn it in the sun. Pyrite flashes and changes, gold stays the same warm yellow from every angle. But here's the check that never lies: press it with a steel pin. Gold is soft and dents. Pyrite is hard and brittle and won't dent. And pyrite in waste rock can make acid water, so keep it away from streams. Which check would you use first? Tomorrow: how cyanide actually dissolves gold.
+- Narration (as recorded, 44 s): This shiny rock fools miners every day. It's pyrite, called fool's gold: iron and sulphur, not gold. Here are three quick checks. First, the shape. Pyrite often grows in sharp cubes. Gold comes in rounded flakes and grains. Second, the light. Turn it in the sun. Pyrite flashes, but gold stays the same warm yellow from every angle. But here's the check that never lies. Press it with a steel pin. Gold is soft, so it dents. Pyrite is hard and brittle, and it won't dent. And pyrite in waste rock can turn water acid, so keep it away from streams. Which check would you use first? Tomorrow: how cyanide actually dissolves gold.
 - Re-hook: "But here's the check that never lies."
 - Safety point: pyrite in waste rock can make acid water; keep it away from streams.
 - Comment question: Which check would you use first?
@@ -45,3 +45,11 @@ Fact check (textbook chemistry and mineralogy):
 - YouTube long title: Fool's gold vs real gold, explained | Aurik Prime (day 2 compilation of both parts)
 - Poll: "Which check would you trust most?" Shape / Colour in the sun / Pin test / Weight
 - Hashtags: #AurikPrime #GoldMining #FoolsGold #Geology #MiningEducation #MythVsFact
+
+### Part 2 production notes (written 26 Dec 2026)
+- Place: Aurik Prime Farm, the mountain stream below the waterfall (sample bench on the bank, paddocks and cattle across the water, lodge, lab and water tower behind). Host wears hard hat and safety glasses at the sample bench.
+- Shots: pyrite close-up (hook) > host at the bench > wide farm with "3 checks" chips > shape (cubes vs rounded flakes) > light (pyrite flashes, gold steady) > pin test (gold dents, pyrite chips, no dent) > waste rock seeping acid water into the stream, then the same rock on a lined pad away from water > host waves, camera rises to the waterfall > end card "Gold dents. Pyrite doesn't."
+- Extra fact for slides: gold is about four times heavier than pyrite of the same size (density about 19.3 vs 5.0 g/cm3).
+- Learnings applied: LinkedIn allows about 5 posts a day, so the LinkedIn Text post's 3 takeaways are merged into the LinkedIn Article (12:30). Weekly test continues: costly-mistake hook today vs question hook yesterday.
+- LinkedIn article: "Fool's gold vs real gold: 5 checks every miner should know" (shape, light, pin, weight, keep pyrite waste away from water).
+- TikTok title: This shiny rock fools miners every day: 3 checks

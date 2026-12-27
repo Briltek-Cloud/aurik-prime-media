@@ -22,16 +22,21 @@ r=np.random.default_rng(4);X=np.zeros((n,2));bp=lambda x,a,b:sosfilt(butter(2,[a
 def put(x,at,g,pan=0):
     i=int(at*sr);q=min(len(x),n-i);X[i:i+q,0]+=x[:q]*g*(1-pan);X[i:i+q,1]+=x[:q]*g*(1+pan)
 T=json.load(open('times.json'))
-for c in T['whoosh']:  # gentle whoosh on a scene change
+for c in T.get('whoosh',[]):  # gentle whoosh on a scene change
     d=.6;q=np.arange(int(d*sr))/sr;sweep=bp(r.normal(size=len(q)),300,2400)*np.sin(np.pi*q/d)**2;put(sweep,c-.3,.05,.2*np.sin(c))
-for c in T['click']:  # soft click when a label pops
+for c in T.get('click',[]):  # soft click when a label pops
     q=np.arange(int(.05*sr))/sr;put(np.sin(2*np.pi*1900*q)*np.exp(-q*120),c,.05)
-for c in T['tink']:   # steel pin touching metal
+for c in T.get('tink',[]):   # steel pin touching metal
     q=np.arange(int(.6*sr))/sr;put((np.sin(2*np.pi*2600*q)+.5*np.sin(2*np.pi*4100*q))*np.exp(-q*14),c,.045)
-for c in T['crumble']:# tiny chips breaking off
+for c in T.get('crumble',[]):# tiny chips breaking off
     for j in range(6):q=np.arange(int(.06*sr))/sr;put(bp(r.normal(size=len(q)),1500,6000)*np.exp(-q*90),c+j*.045*r.random(),.05,(r.random()-.5)*.6)
-for c in T['splash']: # soft trickle into the stream
+for c in T.get('splash',[]): # soft trickle into the stream
     q=np.arange(int(.9*sr))/sr;put(bp(r.normal(size=len(q)),600,3000)*np.sin(np.pi*q/.9)**2*(1+.5*np.sin(2*np.pi*13*q)),c,.035)
+for c in T.get('bubble',[]): # soft bubbles rising (a few gentle plips over ~1.2 s)
+    for j in range(7):
+        d=.05;q=np.arange(int(d*sr))/sr;f0=320+r.random()*260;put(np.sin(2*np.pi*(f0*q+f0*2.5*q*q/d))*np.sin(np.pi*q/d)**2,c+j*.17+.05*r.random(),.03,(r.random()-.5)*.5)
+for c in T.get('pop',[]):    # tiny pop when a gold atom lifts away
+    d=.07;q=np.arange(int(d*sr))/sr;put(np.sin(2*np.pi*(900*q+4000*q*q))*np.exp(-q*45),c,.035,(r.random()-.5)*.4)
 q=np.arange(int(2*sr))/sr  # soft chime under the logo
 put((np.sin(2*np.pi*880*q)+.6*np.sin(2*np.pi*1320*q)+.3*np.sin(2*np.pi*1760*q))*np.exp(-q*2.2)*np.minimum(q/.01,1),VO+.1,.03)
 o=V+M+X;pk=np.abs(o).max();o*=.89/pk  # add the layers and scale the peak (no saturation)

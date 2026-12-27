@@ -139,3 +139,67 @@ export function animatePerson(m,t,{talk=0,wave=0,walk=0}={}){m.head.rotation.y=M
 
 // ---------- camera helper: keyframes [[time,[px,py,pz],[lx,ly,lz]],...]
 export function key(cam,ks,u){let i=0;while(i<ks.length-2&&u>ks[i+1][0])i++;const[a,p,l]=ks[i],[b,q,m]=ks[i+1],e=ss(a,b,u);cam.position.set(...p.map((x,j)=>mix(x,q[j],e)));cam.lookAt(...l.map((x,j)=>mix(x,m[j],e)))}
+
+// ---------- processing plant (added 27 Dec 2026)
+// yellow handrail along a path of points [[x,z],...] at height y
+export function rail(p,pts,y,{h=1,col=0xffc21a}={}){const G=new T.Group;p.add(G);const m=M(col);
+  for(let i=0;i<pts.length-1;i++){const[a,b]=pts[i],[c,d]=pts[i+1],L=Math.hypot(c-a,d-b),n=Math.max(1,Math.round(L/1.4));
+    for(let k=0;k<=n;k++){const f=k/n;add(G,new T.CylinderGeometry(.04,.04,h,6),m,mix(a,c,f),y+h/2,mix(b,d,f),false)}
+    for(const q of[.5,1]){const r=add(G,new T.CylinderGeometry(.04,.04,L,6),m,(a+c)/2,y+h*q,(b+d)/2,false);r.rotation.z=Math.PI/2;r.rotation.y=-Math.atan2(d-b,c-a)}}return G}
+// closed steel tank with an agitator motor on top
+export function steelTank(p,x,z,{r=3,h=5}={}){const G=new T.Group;const s=P(0xc9d1d8,{metalness:.55,roughness:.35});
+  add(G,new T.CylinderGeometry(r,r,h,40),s,0,h/2,0);for(const y of[h*.3,h*.65])add(G,new T.TorusGeometry(r+.03,.06,6,40),P(0x9aa4ad,{metalness:.6}),0,y,0).rotation.x=Math.PI/2;
+  add(G,new T.CylinderGeometry(r+.05,r+.05,.15,40),P(0xaab3bb),0,h,0);{const mo=F_motor();mo.position.set(0,h+.15,0);G.add(mo)}
+  G.position.set(x,0,z);p.add(G);return G}
+function F_motor(){const G=new T.Group;add(G,box(3.6,.18,.7),M(0xffc21a),0,.09,0);add(G,new T.CylinderGeometry(.35,.35,.8,16),M(0x2f7fb0),0,.58,0);add(G,new T.CylinderGeometry(.2,.2,.3,12),M(0x3d4a56),0,1.1,0);return G}
+// silver silo
+export function silo(p,x,z,{r=1.6,h=7}={}){const G=new T.Group;const s=P(0xd3d9de,{metalness:.55,roughness:.3});add(G,new T.CylinderGeometry(r,r,h,28),s,0,h/2+2,0);add(G,new T.ConeGeometry(r,1.3,28),s,0,h+2.65,0);add(G,new T.ConeGeometry(r,1.6,28),s,0,1.2,0).rotation.x=Math.PI;
+  for(const[a,b]of[[-1,-1],[1,-1],[-1,1],[1,1]])add(G,new T.CylinderGeometry(.08,.08,2.2,6),M(0x8a949c),a*r*.65,1.1,b*r*.65);G.position.set(x,0,z);p.add(G);return G}
+// inclined conveyor with ore lumps (update(t) moves them)
+export function conveyor(p,x0,y0,z0,x1,y1,z1){const G=new T.Group;p.add(G);const a=new T.Vector3(x0,y0,z0),b=new T.Vector3(x1,y1,z1),L=a.distanceTo(b),mid=a.clone().lerp(b,.5);
+  const belt=new T.Group;belt.position.copy(mid);belt.lookAt(b);G.add(belt);add(belt,box(1.1,.25,L),M(0x2b3035),0,0,0);for(const s of[-1,1])add(belt,box(.08,.4,L),M(0xffc21a),.6*s,.15,0);
+  const n=Math.round(L/2.5);for(let i=0;i<=n;i++){const q=a.clone().lerp(b,i/n);add(G,new T.CylinderGeometry(.08,.08,q.y,6),M(0x8a949c),q.x,q.y/2,q.z)}
+  const lumps=Array.from({length:Math.round(L*2)},(_,i)=>{const m=add(belt,new T.IcosahedronGeometry(.16+rnd()*.08,0),rockM(rnd()>.5?0x9a6a4a:0x7d6a5a),(rnd()-.5)*.6,.25,0);m.o=i/Math.round(L*2);return m});
+  return {G,update(t){lumps.forEach(m=>{m.position.z=((m.o+t*.05)%1-.5)*L})}}}
+// cut-away leach tank: steel shell, pulp with ore grains, agitator, air sparger and bubbles, dissolved gold dots.
+// update(t,{air,gold,grain}) air 0..1 bubbles, gold 0..1 dissolved gold dots, grain 0..1 ore swirl visibility.
+export function leachTank(p,x,z,{r=3,h=5,level=4.3}={}){const G=new T.Group;p.add(G);G.position.set(x,0,z);
+  const half=(rr,hh,open=true)=>new T.CylinderGeometry(rr,rr,hh,64,1,open,Math.PI/2,Math.PI);
+  const st=P(0xc9d1d8,{metalness:.55,roughness:.35,side:T.DoubleSide}),cut=M(0xe8ecef),inner=M(0x9fa9b1,{side:T.BackSide});
+  add(G,half(r,h),st,0,h/2,0);add(G,half(r-.15,h),inner,0,h/2,0);
+  const ring=add(G,new T.RingGeometry(r-.15,r,64,1,0,Math.PI),cut,0,h+.001,0);ring.rotation.x=-Math.PI/2;
+  for(const s of[-1,1])add(G,new T.PlaneGeometry(.15,h),cut,s*(r-.075),h/2,.002,false);
+  const fl=add(G,new T.CircleGeometry(r,48,0,Math.PI),M(0x8a949c),0,.02,0);fl.rotation.x=-Math.PI/2;
+  // pulp: back volume + front cut face + top surface
+  const pc=document.createElement('canvas');pc.width=512;pc.height=512;const px=pc.getContext('2d');px.fillStyle='#1fb9a2';px.fillRect(0,0,512,512);
+  for(let i=0;i<900;i++){const c=['#15a08c','#2fd3ba','#5fe6cf','#118a79','#7a8f83','#8c7a62'][i%6];px.fillStyle=c;px.globalAlpha=.25+rnd()*.35;px.beginPath();px.arc(rnd()*512,rnd()*512,2+rnd()*7,0,7);px.fill()}
+  const ptx=new T.CanvasTexture(pc);ptx.wrapS=ptx.wrapT=T.RepeatWrapping;ptx.colorSpace=T.SRGBColorSpace;ptx.repeat.set(2,1.4);
+  const pm=new T.MeshLambertMaterial({color:0xffffff,map:ptx,transparent:true,opacity:.62,emissive:0x0a5a4f,side:T.DoubleSide,depthWrite:false});
+  const back=add(G,half(r-.16,level),new T.MeshLambertMaterial({color:0x19c9b0,emissive:0x0a6b5e,side:T.BackSide}),0,level/2,0,false);
+  const front=add(G,new T.PlaneGeometry(2*(r-.16),level),pm,0,level/2,.01,false);
+  const top=add(G,new T.CircleGeometry(r-.16,48,0,Math.PI),new T.MeshLambertMaterial({color:0x2fd3ba,emissive:0x0a6b5e,transparent:true,opacity:.9}),0,level,0,false);top.rotation.x=-Math.PI/2;
+  // agitator
+  const shaft=new T.Group;G.add(shaft);add(shaft,new T.CylinderGeometry(.09,.09,h+.6,10),P(0x6d7780,{metalness:.7}),0,(h+.6)/2,-.0);
+  for(let i=0;i<3;i++){const b=add(shaft,box(1.7,.06,.45),P(0x6d7780,{metalness:.7}),Math.cos(i*2.09)*.85,1,Math.sin(i*2.09)*.85);b.rotation.y=-i*2.09;b.rotation.x=.4}
+  const mot=F_motor();mot.position.set(0,h,0);G.add(mot);
+  // sparger ring at the bottom
+  const sp=add(G,new T.TorusGeometry(1.6,.07,6,40,Math.PI),P(0x3d6f8e),0,.35,0);sp.rotation.x=-Math.PI/2;sp.rotation.z=Math.PI;
+  // instanced: ore grains, bubbles, dissolved gold
+  const I=(geo,mat,n)=>{const m=new T.InstancedMesh(geo,mat,n);m.frustumCulled=false;G.add(m);return m};
+  const dm=new T.Object3D,put=(m,i,x,y,z,s)=>{dm.position.set(x,y,z);dm.scale.setScalar(Math.max(s,.0001));dm.rotation.set(i,i*2,0);dm.updateMatrix();m.setMatrixAt(i,dm.matrix)};
+  const NG=160,ore=I(new T.IcosahedronGeometry(1,0),new T.MeshLambertMaterial({color:0x8c6a50,flatShading:true}),NG),OD=Array.from({length:NG},()=>[rnd(),rnd(),rnd(),rnd()]);
+  const NA=14,au=I(new T.IcosahedronGeometry(1,1),new T.MeshStandardMaterial({color:0xffc22e,metalness:.8,roughness:.35,emissive:0x5a3a00}),NA),AD=Array.from({length:NA},()=>[rnd(),rnd(),rnd()]);
+  const NB=120,bub=I(new T.SphereGeometry(1,10,8),new T.MeshLambertMaterial({color:0xe9fbff,emissive:0x5a8a90,transparent:true,opacity:.8}),NB),BD=Array.from({length:NB},()=>[rnd(),rnd(),rnd()]);
+  const ND=150,dis=I(new T.SphereGeometry(1,8,6),new T.MeshBasicMaterial({color:0xffd34d}),ND),DD=Array.from({length:ND},()=>[rnd(),rnd(),rnd()]);
+  const spot=(a,rad,y,ang)=>{const th=Math.PI*(.05+.9*a)+ang;return[Math.cos(th)*rad,y,-Math.abs(Math.sin(th))*rad*.98-.04]};
+  return {G,shaft,update(t,{air=1,gold=0,grain=1,auGrain=1}={}){shaft.rotation.y=t*1.6;ptx.offset.x=t*.05;ptx.offset.y=Math.sin(t*.4)*.05;
+    for(let i=0;i<NG;i++){const[a,b,c,d]=OD[i];const rad=.4+2.3*b,y=.25+(level-.5)*((c+t*.02*(d+.3))%1);const ang=t*(.25+.25*d);const th=a*6.283+ang;put(ore,i,Math.cos(th)*rad,y,-Math.abs(Math.sin(th))*rad,grain*(.05+.07*d))}
+    for(let i=0;i<NA;i++){const[a,b,c]=AD[i];const rad=.6+2*b,y=.4+(level-1)*c+.2*Math.sin(t+i);const th=a*6.283+t*.3;put(au,i,Math.cos(th)*rad,y,-Math.abs(Math.sin(th))*rad,auGrain*.07)}
+    for(let i=0;i<NB;i++){const[a,b,c]=BD[i];const ph=(c+t*.35*(.7+.5*b))%1;const th=Math.PI*a;const rad=1.6+.25*(b-.5);put(bub,i,Math.cos(th)*rad+.15*Math.sin(ph*12+i),.35+ph*(level-.35),-Math.sin(th)*rad*.95,air*(.05+.07*b)*(ph<.96?1:0))}
+    for(let i=0;i<ND;i++){const[a,b,c]=DD[i];const rad=.3+2.4*b,y=.3+(level-.4)*((c+t*.01)%1);const th=a*6.283+t*.15;put(dis,i,Math.cos(th)*rad,y,-Math.abs(Math.sin(th))*rad*.97,gold*.03*(.7+.6*Math.sin(t*3+i)**2))}
+    for(const m of[ore,au,bub,dis])m.instanceMatrix.needsUpdate=true}}}
+// hazard board: post with a red-orange warning triangle (symbol only)
+export function hazardBoard(p,x,y,z,r=0){const G=new T.Group;add(G,new T.CylinderGeometry(.05,.05,1.4,8),M(0x6d7780),0,.7,0);
+  const s=new T.Shape();s.moveTo(0,.42);s.lineTo(.48,-.38);s.lineTo(-.48,-.38);s.closePath();add(G,new T.ShapeGeometry(s),B(0xff6b3d),0,1.55,.03,false);
+  add(G,box(.07,.36,.02),B(0x1d2226),0,1.55,.05,false);add(G,box(.07,.07,.02),B(0x1d2226),0,1.3,.05,false);add(G,box(1.1,1,.04),M(0xf4f4f0),0,1.5,0);
+  G.position.set(x,y,z);G.rotation.y=r;p.add(G);return G}

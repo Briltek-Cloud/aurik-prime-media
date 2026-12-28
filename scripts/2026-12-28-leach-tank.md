@@ -40,12 +40,13 @@ Learnings applied (25-27 Dec): question hook gave the best result so far (IG Ree
 ## Part 2 - 29 Dec 2026 - Does more cyanide mean more gold?
 - Hook type: myth
 - On-screen hook: "More cyanide = more gold? No."
-- Narration: More cyanide means more gold, right? Not really. Gold needs only a very weak cyanide solution to dissolve. Past the right dose, adding more barely lifts recovery. Instead it gets eaten by other minerals, like some copper ores, and you pay for every extra bag. But here's what it really costs you: more cyanide in the tank means more to destroy before the tailings leave, and more risk to people and water. So find the right dose with a lab leach test, then check it every shift. How do you set your cyanide dose? Tomorrow: what really happens when a leach tank leaks.
+- Narration (recorded 28 Dec, 37 s): More cyanide means more gold, right? Not really. Gold needs only a very weak cyanide solution to dissolve. Past the right dose, adding more barely lifts recovery. Instead, it gets eaten by other minerals, like some copper ores, and you pay for every extra bag. But here's what it really costs you: more cyanide in the tank means more to destroy before the tailings leave, and more risk to people and water. So find the right dose with a lab leach test, then check it every shift. How do you set your cyanide dose? Tomorrow: what really happens when a leach tank leaks.
 - Re-hook: "But here's what it really costs you."
 - Safety point: more cyanide means more risk to people and water; dose by test.
 - Comment question: How do you set your cyanide dose?
 - Bridge: Tomorrow: what really happens when a leach tank leaks.
 - Place: plant tank cutaway + lab (bottle-roll leach test), micro world (copper minerals eating cyanide).
+- Shots (as built): tank cutaway + hook title + MYTH stamp > micro world: few cyanide molecules still dissolve gold > host at the lab with a dose-vs-recovery board (curve flattens past the right dose) > micro world: copper mineral grains grab cyanide > detox tank and tailings pipe, crew in PPE > stream and paddocks: risk to people and water > bottle-roll leach test on the lab bench with host > host on the plant walkway asks the question > camera rises over the plant toward the stream (leak teaser) > end card "More cyanide is not more gold."
 - Slides: (1) More cyanide = more gold? (2) Gold needs only a weak solution (3) Past the right dose, recovery barely moves (4) Extra cyanide gets eaten by other minerals (5) More to destroy, more risk (6) Find the dose with a lab leach test (7) Save this + question
 - Best frame: "More cyanide is not more gold."
 - YouTube Short title: More cyanide = more gold? The costly myth | Aurik Prime

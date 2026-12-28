@@ -203,3 +203,15 @@ export function hazardBoard(p,x,y,z,r=0){const G=new T.Group;add(G,new T.Cylinde
   const s=new T.Shape();s.moveTo(0,.42);s.lineTo(.48,-.38);s.lineTo(-.48,-.38);s.closePath();add(G,new T.ShapeGeometry(s),B(0xff6b3d),0,1.55,.03,false);
   add(G,box(.07,.36,.02),B(0x1d2226),0,1.55,.05,false);add(G,box(.07,.07,.02),B(0x1d2226),0,1.3,.05,false);add(G,box(1.1,1,.04),M(0xf4f4f0),0,1.5,0);
   G.position.set(x,y,z);G.rotation.y=r;p.add(G);return G}
+
+// ---------- lab pieces (added 28 Dec 2026)
+// bottle-roll leach test rig: base, two steel rollers, two bottles of process solution. update(t) spins them.
+export function bottleRoll(p,x,y,z){const G=new T.Group;G.position.set(x,y,z);p.add(G);add(G,rbox(2.2,.16,.9,.04),M(0x6d7780),0,.08,0);
+  const rollers=[];for(const zz of[-.25,.25]){const r=add(G,new T.CylinderGeometry(.06,.06,2,12),P(0x9aa4ad,{metalness:.6}),0,.24,zz);r.rotation.z=Math.PI/2;rollers.push(r)}
+  const bottles=[-.5,.5].map(x0=>{const B2=new T.Group;B2.position.set(x0,.47,0);G.add(B2);const b=add(B2,new T.CylinderGeometry(.22,.22,.7,24),new T.MeshStandardMaterial({color:0xf4f8fa,roughness:.3,transparent:true,opacity:.9}),0,0,0);b.rotation.z=Math.PI/2;
+    const l=add(B2,new T.CylinderGeometry(.205,.205,.5,24),M(0x19c9b0),0,0,0);l.rotation.z=Math.PI/2;const c=add(B2,new T.CylinderGeometry(.11,.11,.14,16),M(0x2f7fd0),.41,0,0);c.rotation.z=Math.PI/2;add(B2,box(.05,.46,.46),M(0xffc21a),-.1,0,0);return B2});
+  return {G,update(t){rollers.forEach(r=>r.rotation.x=t*6);bottles.forEach(b=>b.rotation.x=-t*2.7)}}}
+// whiteboard on two posts with a canvas texture (draw on .ctx, then call .refresh())
+export function board(p,x,y,z,r=0,{w=3.6,h=2.6}={}){const c=document.createElement('canvas');c.width=1024;c.height=Math.round(1024*(h-.2)/(w-.2));const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;
+  const G=new T.Group;add(G,rbox(w,h,.12,.06),M(0x2b3035),0,0,0);add(G,new T.PlaneGeometry(w-.2,h-.2),new T.MeshBasicMaterial({map:tex}),0,0,.07,false);
+  for(const s of[-1,1])add(G,new T.CylinderGeometry(.05,.05,y-.1,8),M(0x6d7780),s*(w/2-.3),-(y-.1)/2-h/2+.6,-.02);G.position.set(x,y,z);G.rotation.y=r;p.add(G);return {G,ctx:c.getContext('2d'),refresh(){tex.needsUpdate=true}}}

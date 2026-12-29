@@ -74,6 +74,19 @@ Learnings applied (25-27 Dec): question hook gave the best result so far (IG Ree
 - Poll: "Which protection does your plant rely on most?" Bund wall / Lined base / Monitoring wells / Leak alarms
 - Hashtags: #AurikPrime #GoldMining #MiningSafety #Environment #MineralProcessing #MiningEducation
 
+### Part 3 as built (29 Dec 2026, growth fixes applied: 40.5 s voice + 3 s end card, standalone, payoff by 15 s, shareable line, follow promise, search title)
+- Hook type: question (search phrase "what happens when a leach tank leaks")
+- Title card (cover, 0-2.4 s): WHAT HAPPENS / WHEN A LEACH / TANK LEAKS? (style band, scheme gold) over a low-angle frame of the cut-away tank at the Aurik Prime Farm plant.
+- Narration (recorded 29 Dec, 40.4 s): What happens when a leach tank leaks? This tank is full of dissolved gold and cyanide... and it just cracked. First, you lose gold. It's dissolved, so it vanishes into the soil. Then, the real danger. It keeps sinking, toward groundwater, wells and streams, where tiny amounts of cyanide can kill fish. Here's the fix most plants forget: a tank should never stand alone. Put it on a sealed base, inside a bund that holds more than the whole tank, with monitoring wells downhill. Send this to someone who works near leach tanks. Does your plant have a bund? Tomorrow: why cyanide needs a high pH.
+- Payoff by 15 s: lost gold + the danger to water. Re-hook: "Here's the fix most plants forget."
+- Shareable line: "Send this to someone who works near leach tanks." On screen: "A tank never stands alone" + "Send this to a leach tank worker".
+- Follow promise: "Tomorrow: why cyanide needs a high pH." (chip: Tomorrow: why pH matters)
+- Shots: title card on the tank > cutaway, dissolved gold + cyanide > crack and leak > plume into the red-brown soil (lost gold) > groundwater, drinking well, stream and fish > safe tank: sealed base + liner, bund wall, monitoring wells > host in PPE beside the bund > camera rises over the farm to the waterfall > end card (Like & Follow).
+- YouTube Short title: What happens when a leach tank leaks? | Aurik Prime
+- TikTok title: What happens when a leach tank leaks? Lost gold and poisoned water
+- Poll: "Which protection does your plant rely on most?" Bund wall / Lined base / Monitoring wells / Leak alarms
+- Fact check: bunds/secondary containment sized above the largest tank volume (often 110%), lined/sealed bases and monitoring wells are standard cyanide-code practice; free cyanide is acutely toxic to fish at very low concentrations (micrograms per litre). Correct.
+
 ## Part 4 - 31 Dec 2026 - Why cyanide needs a high pH
 - Hook type: surprising fact
 - On-screen hook: "One number keeps this tank safe"

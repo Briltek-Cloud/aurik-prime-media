@@ -42,20 +42,23 @@ export function endCard(g,W,H,logo,u,opts={}){
   g.globalAlpha=ss(1.5,1.9,u);sp('Like & follow for more',1130,50,0,'#FFFFFF','52px AB');
   g.restore()}
 
-// Title card for the first frame (the cover/thumbnail). lines = 1-3 short lines; hl = index of the line drawn in the accent colour.
-// style picks a different layout so no two covers look alike: 'band' (dark band across the middle), 'top' (big title high up),
-// 'box' (title in a rounded box), 'stack' (huge stacked words, left aligned), 'badge' (small badge line + big title).
-// accent: rotate '#FFCF3A' gold, '#FF6B3D' hazard orange, '#3FCF7A' green, '#5EC8FF' water blue, '#FFFFFF'.
-export function titleCard(g,W,H,lines,{style='band',accent='#FFCF3A',hl=lines.length-1,badge='',a=1}={}){
-  if(a<=0)return;g.save();g.globalAlpha=a;g.textBaseline='middle';g.lineJoin='round';
+// Title card for the first frame (the cover/thumbnail). lines = 1-3 short lines; hl = index of the highlighted line.
+// BRAND COLOURS ONLY: black #121211, gold #E8B23A, white #FFFFFF. Variety comes from style + scheme + the 3D scene, never new colours.
+// style: 'band' (black band across the middle), 'top' (big title high up), 'box' (title in a rounded box), 'stack' (huge stacked words, left aligned), 'badge' (small badge + big title).
+// scheme: 'gold' (white text, gold highlight, black panels), 'white' (gold text, white highlight, black panels), 'inverse' (black text on gold panels, white highlight).
+export function titleCard(g,W,H,lines,{style='band',scheme='gold',hl=lines.length-1,badge='',a=1}={}){
+  if(a<=0)return;const K='#121211',G='#E8B23A',Wt='#FFFFFF';
+  const sc={gold:{txt:Wt,hi:G,panel:'rgba(18,18,17,.78)',edge:G,badgeBg:G,badgeTx:K},white:{txt:G,hi:Wt,panel:'rgba(18,18,17,.78)',edge:Wt,badgeBg:Wt,badgeTx:K},inverse:{txt:K,hi:Wt,panel:'rgba(232,178,58,.96)',edge:K,badgeBg:K,badgeTx:G}}[scheme];
+  g.save();g.globalAlpha=a;g.textBaseline='middle';g.lineJoin='round';
   const fit=(txt,size,maxW)=>{g.font=size+'px AB';return Math.min(1,maxW/g.measureText(txt).width)};
   const draw=(txt,x,y,size,col,align='center',stroke=true)=>{const f=fit(txt,size,W-2*SAFE.side-20);g.save();g.translate(x,y);g.scale(f,f);g.font=size+'px AB';g.textAlign=align;
-    if(stroke){g.strokeStyle='rgba(12,14,16,.95)';g.lineWidth=size*.22;g.strokeText(txt,0,0)}g.fillStyle=col;g.fillText(txt,0,0);g.restore()};
-  const L=lines.length,col=i=>i==hl?accent:'#FFFFFF';
-  if(style=='band'){const y0=820-L*62;g.fillStyle='rgba(12,14,16,.72)';g.fillRect(0,y0-40,W,L*124+80);g.fillStyle=accent;g.fillRect(0,y0-40,W,8);lines.forEach((t,i)=>draw(t,W/2,y0+40+i*124,112,col(i),'center',false))}
-  else if(style=='top'){lines.forEach((t,i)=>draw(t,W/2,SAFE.top+90+i*128,120,col(i)))}
-  else if(style=='box'){const bh=L*118+70,y0=760-bh/2;g.fillStyle='rgba(12,14,16,.7)';g.beginPath();g.roundRect(SAFE.side,y0,W-2*SAFE.side,bh,36);g.fill();g.strokeStyle=accent;g.lineWidth=6;g.stroke();lines.forEach((t,i)=>draw(t,W/2,y0+35+59+i*118,100,col(i),'center',false))}
-  else if(style=='stack'){lines.forEach((t,i)=>draw(t,SAFE.side+10,SAFE.top+120+i*150,150,col(i),'left'))}
-  else if(style=='badge'){g.font='700 44px AR';const bw=g.measureText(badge).width+56;g.fillStyle=accent;g.beginPath();g.roundRect(W/2-bw/2,SAFE.top+20,bw,72,36);g.fill();g.fillStyle='#141311';g.textAlign='center';g.fillText(badge,W/2,SAFE.top+58);
-    lines.forEach((t,i)=>draw(t,W/2,SAFE.top+190+i*124,112,col(i)))}
+    if(stroke){g.strokeStyle=col==K?'rgba(255,255,255,.9)':'rgba(18,18,17,.95)';g.lineWidth=size*.22;g.strokeText(txt,0,0)}g.fillStyle=col;g.fillText(txt,0,0);g.restore()};
+  const L=lines.length,col=i=>i==hl?sc.hi:sc.txt,onPanel=scheme=='inverse';
+  const free=i=>scheme=='inverse'?(i==hl?G:Wt):col(i); // text drawn straight on the picture (no panel)
+  if(style=='band'){const y0=820-L*62;g.fillStyle=sc.panel;g.fillRect(0,y0-40,W,L*124+80);g.fillStyle=sc.edge;g.fillRect(0,y0-40,W,8);g.fillRect(0,y0+L*124+32,W,8);lines.forEach((t,i)=>draw(t,W/2,y0+40+i*124,112,col(i),'center',false))}
+  else if(style=='top'){lines.forEach((t,i)=>draw(t,W/2,SAFE.top+90+i*128,120,free(i)))}
+  else if(style=='box'){const bh=L*118+70,y0=760-bh/2;g.fillStyle=sc.panel;g.beginPath();g.roundRect(SAFE.side,y0,W-2*SAFE.side,bh,36);g.fill();g.strokeStyle=sc.edge;g.lineWidth=6;g.stroke();lines.forEach((t,i)=>draw(t,W/2,y0+35+59+i*118,100,col(i),'center',false))}
+  else if(style=='stack'){lines.forEach((t,i)=>draw(t,SAFE.side+10,SAFE.top+120+i*150,150,free(i),'left'))}
+  else if(style=='badge'){g.font='700 44px AR';const bw=g.measureText(badge).width+56;g.fillStyle=sc.badgeBg;g.beginPath();g.roundRect(W/2-bw/2,SAFE.top+20,bw,72,36);g.fill();g.fillStyle=sc.badgeTx;g.textAlign='center';g.fillText(badge,W/2,SAFE.top+58);
+    lines.forEach((t,i)=>draw(t,W/2,SAFE.top+190+i*124,112,free(i)))}
   g.restore()}

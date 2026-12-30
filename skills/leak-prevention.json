@@ -1,0 +1,50 @@
+{
+  "id": "leak-prevention",
+  "title": "Leak Prevention",
+  "outcome": "Know how a leach tank or vat leaks, how to contain it, and the daily checks that catch a leak before it reaches water.",
+  "level": "Beginner",
+  "minutes": 15,
+  "lessonSlugs": ["what-happens-when-a-leach-tank-leaks"],
+  "disclaimer": "General training. Follow your site's permits, environmental rules and emergency plan.",
+  "quickCheck": [
+    {"q": "What is a bund?", "options": ["A containment wall around tanks", "A pump", "A type of carbon"], "answer": 0, "why": "A bund holds spills."},
+    {"q": "What do you lose first when a tank leaks?", "options": ["Dissolved gold you cannot see", "Only water", "Nothing"], "answer": 0, "why": "The solution carries dissolved gold."},
+    {"q": "Where should monitoring wells go?", "options": ["Downhill of the tanks", "Inside the tank", "Next to the office"], "answer": 0, "why": "Groundwater flows downhill."}
+  ],
+  "lesson": {
+    "notes": "A leak starts small: a crack, a worn seal or a failed joint. The solution carries dissolved gold, so you lose gold you never see. Then it sinks toward groundwater, wells and streams, where tiny amounts of cyanide can kill fish.\n\nGood plants layer their protection:\n1. A sealed, lined base under every tank or vat.\n2. A bund that holds more than the largest tank, often 110%, kept empty of rainwater and rubbish.\n3. Monitoring wells downhill, sampled on a schedule.\n4. A daily walk-around: look for damp patches, stains, drips and level drops.\n5. A spill plan: who to call, how to stop the flow, and where the spill kit is.",
+    "diagram": "Cutaway: tank on a lined base inside a bund; arrows show a leak caught by the bund; a monitoring well downhill between the plant and a stream."
+  },
+  "mistakes": [
+    {"mistake": "No bund, or a bund too small", "howToSpot": "Walls lower than a full tank could fill", "fix": "Size the bund for more than the largest tank."},
+    {"mistake": "Bund full of rainwater or rubbish", "howToSpot": "Standing water or debris inside the wall", "fix": "Keep it clear so it has room for a spill."},
+    {"mistake": "Never sampling the monitoring wells", "howToSpot": "No records of well samples", "fix": "Sample on a schedule and record the results."},
+    {"mistake": "Ignoring small damp patches", "howToSpot": "Stains or wet soil near joints", "fix": "Report and fix the same day."}
+  ],
+  "scenario": null,
+  "cheatSheet": {
+    "title": "Leak Prevention: daily cheat sheet",
+    "lines": [
+      "1. Lined base under every tank or vat.",
+      "2. Bund > largest tank; keep it empty and clean.",
+      "3. Walk around daily: damp patches, stains, drips, level drops.",
+      "4. Sample monitoring wells downhill on schedule.",
+      "5. Spill kit ready; everyone knows the spill plan.",
+      "6. Report every leak the same day."
+    ]
+  },
+  "finalTest": [
+    {"q": "Your bund is half full of rainwater. Why is that a problem?", "options": ["It has less room to hold a spill", "It adds oxygen", "It helps leaching"], "answer": 0, "why": "A full bund cannot contain a leak."},
+    {"q": "A damp patch appears by a tank joint. What now?", "options": ["Report and fix it the same day", "Wait a week", "Cover it with soil"], "answer": 0, "why": "Small leaks grow."},
+    {"q": "Why sample monitoring wells?", "options": ["To see if solution reaches groundwater", "To add water", "To test gold price"], "answer": 0, "why": "They give early warning."},
+    {"q": "What does a lined base do?", "options": ["Stops solution soaking into the ground", "Adds cyanide", "Catches carbon"], "answer": 0, "why": "It seals the ground under the tank."},
+    {"q": "A leak loses…", "options": ["Dissolved gold and puts water at risk", "Only water", "Nothing important"], "answer": 0, "why": "The solution carries gold and cyanide."}
+  ],
+  "passPercent": 80,
+  "rating": [{"min": 80, "label": "Skilled"}, {"min": 90, "label": "Advanced"}, {"min": 100, "label": "Expert"}],
+  "recommendedTools": [
+    {"slug": "mining-unit-converter", "reason": "Work out tank volumes to size a bund."},
+    {"slug": "leach-progress-checker", "reason": "A sudden drop in your leach numbers can be a sign of a leak."}
+  ],
+  "badge": {"name": "Leak Prevention"}
+}

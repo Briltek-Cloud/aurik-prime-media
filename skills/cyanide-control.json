@@ -215,5 +215,5 @@
   "badge": {
     "name": "Stop Losing Gold in the Leach"
   },
-  "track": "processing-losses"
+  "stage": "process"
 }

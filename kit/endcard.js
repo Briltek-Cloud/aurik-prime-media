@@ -1,11 +1,25 @@
 // Aurik Prime end card + like/follow CTA (earth and gold design), inside the 9:16 safe zone (y 300-1240, x 70-1010).
-// u = seconds since the card starts fading in. Runs 3 s: logo and name, then an animated Like and Follow call to action.
+// u = seconds since the card starts fading in. With opts.skill (30 Dec 2026): 5 s = logo, the video's SKILL BADGE with "Earn the skill · link in bio" (2 s), then Like & Follow. Without it: 3 s.
+// Use endSeconds(opts) for the card length.
 // No website text in the video (Tekena, 29 Dec 2026). opts.top = small label above the logo, opts.line = short closing line.
 // Needs fonts OF (Outfit 600) and AB (Archivo Black) loaded.
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
 const pop=(a,b,x)=>{const t=cl((x-a)/(b-a));return t<=0?0:1+Math.sin(t*Math.PI)*.18*(1-t)+(t<1?-(1-t)*(1-t)*.6:0)}; // springy 0 -> 1
 export const SAFE={top:300,bottom:1240,side:70,caption:1170};
 export const END_SECONDS=3;
+export const SKILL_SECONDS=2;
+export const endSeconds=(opts={})=>END_SECONDS+(opts.skill?SKILL_SECONDS:0);
+function wrap(g,t,max){const w=t.split(' '),L=[];let c='';for(const x of w){const n=c?c+' '+x:x;if(g.measureText(n).width>max&&c){L.push(c);c=x}else c=n}if(c)L.push(c);return L}
+function shield(g,r){g.beginPath();g.moveTo(0,-r);g.bezierCurveTo(r*.7,-r*.9,r*.95,-r*.75,r*.95,-r*.55);g.lineTo(r*.95,r*.1);g.bezierCurveTo(r*.95,r*.6,r*.4,r*.9,0,r*1.05);g.bezierCurveTo(-r*.4,r*.9,-r*.95,r*.6,-r*.95,r*.1);g.lineTo(-r*.95,-r*.55);g.bezierCurveTo(-r*.95,-r*.75,-r*.7,-r*.9,0,-r);g.closePath()}
+// Skill badge segment: gold shield badge pops, skill name, "Earn the skill" pill, "link in bio". t = seconds into the segment (0-2).
+function skillSeg(g,W,t,name,sp){if(t<0||t>SKILL_SECONDS+.25)return;const out=1-ss(SKILL_SECONDS-.25,SKILL_SECONDS+.2,t);
+  const bp=pop(0,.45,t);if(bp>0){g.save();g.globalAlpha=out;g.translate(W/2,960);g.scale(bp,bp);g.shadowColor='rgba(232,178,58,.55)';g.shadowBlur=40;shield(g,118);const q=g.createLinearGradient(-118,-118,118,118);q.addColorStop(0,'#F5CE87');q.addColorStop(.5,'#E8B23A');q.addColorStop(1,'#B98A2E');g.fillStyle=q;g.fill();g.shadowBlur=0;g.lineWidth=8;g.strokeStyle='#121211';shield(g,96);g.stroke();
+    g.fillStyle='#121211';g.font='34px AB';g.textAlign='center';g.textBaseline='middle';g.fillText('SKILL',0,-34);g.beginPath();g.moveTo(-14,8);g.lineTo(-2,22);g.lineTo(22,-6);g.lineWidth=10;g.lineCap='round';g.lineJoin='round';g.stroke();g.restore();
+    // sparkle ring
+    if(t<.9){const k=t/.9;for(let i=0;i<12;i++){const an=i/12*Math.PI*2,r=140+k*120;g.globalAlpha=cl(1-k)*out;g.fillStyle=i%2?'#FFFFFF':'#F0C040';g.beginPath();g.arc(W/2+Math.cos(an)*r,960+Math.sin(an)*r,6*(1-k)+2,0,7);g.fill()}}}
+  g.globalAlpha=ss(.35,.7,t)*out;g.font='54px AB';let L=wrap(g,name,860).slice(0,2);if(L.length===2){const w=name.split(' ');let best=null;for(let i=1;i<w.length;i++){const a=w.slice(0,i).join(' '),b=w.slice(i).join(' '),d=Math.abs(g.measureText(a).width-g.measureText(b).width);if(g.measureText(a).width<=860&&g.measureText(b).width<=860&&(!best||d<best[0]))best=[d,[a,b]]}if(best)L=best[1]}L.forEach((ln,i)=>sp(ln,1135+i*62,54,0,'#FFFFFF','54px AB'));
+  const pp=pop(.7,1.1,t),py=1135+L.length*62+30;if(pp>0){g.save();g.globalAlpha=out;g.translate(W/2,py);g.scale(pp,pp);g.font='44px AB';const tw=g.measureText('Earn the skill').width+90;g.fillStyle='#E8B23A';g.beginPath();g.roundRect(-tw/2,-48,tw,96,48);g.fill();g.fillStyle='#121211';g.textAlign='center';g.textBaseline='middle';g.fillText('Earn the skill',0,3);g.restore()}
+  g.globalAlpha=ss(1.0,1.3,t)*out;sp('link in bio',py+92,36,4,'#D5DADE')}
 function heart(g,s){g.beginPath();g.moveTo(0,s*.32);g.bezierCurveTo(-s*.95,-s*.25,-s*.45,-s*.95,0,-s*.42);g.bezierCurveTo(s*.45,-s*.95,s*.95,-s*.25,0,s*.32);g.closePath()}
 export function endCard(g,W,H,logo,u,opts={}){
   const a=ss(0,.4,u);if(a<=0)return;g.save();
@@ -24,6 +38,8 @@ export function endCard(g,W,H,logo,u,opts={}){
   g.globalAlpha=ss(.45,.9,u);sp('AURIK',640,84,18,'#FFFFFF');sp('PRIME',712,40,30,gold(410,670));
   g.globalAlpha=ss(.7,1.1,u);sp(opts.line||'Intelligent Mining. Maximum Value.',780,opts.line?46:32,0,opts.line?'#FFFFFF':'#D5DADE');
   if(opts.line){g.globalAlpha=ss(.8,1.2,u);sp('Intelligent Mining. Maximum Value.',836,28,0,'#D5DADE')}
+  if(opts.skill)skillSeg(g,W,u-.9,opts.skill,sp);
+  if(opts.skill)u-=SKILL_SECONDS; // the Like & Follow part starts after the skill badge
   // CTA: heart pops and fills, Follow pill pops, a tap turns it into "Following"
   const cy=985,hx=W/2-205,fx=W/2+105;
   const hp=pop(1.0,1.45,u),filled=u>1.55;

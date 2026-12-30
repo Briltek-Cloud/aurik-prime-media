@@ -40,7 +40,7 @@
       ],
       "shareLine": "Send this to a miner who has found gold in red soil.",
       "video": "https://raw.githubusercontent.com/Briltek-Cloud/aurik-prime-media/main/videos/2026-12/2026-12-26-gold-never-rusts.mp4",
-      "youtube": null,
+      "youtube": "https://www.youtube.com/shorts/5OuRdTYCS44",
       "tool": {
         "slug": "gold-price-tracker",
         "label": "Check today's gold price"
@@ -94,7 +94,7 @@
       ],
       "shareLine": "Send this to someone who just found something shiny.",
       "video": "https://raw.githubusercontent.com/Briltek-Cloud/aurik-prime-media/main/videos/2026-12/2026-12-27-fools-gold.mp4",
-      "youtube": null,
+      "youtube": "https://www.youtube.com/shorts/us6Wl3CYz-c",
       "tool": {
         "slug": "gold-profit-estimator",
         "label": "Estimate what real gold is worth"
@@ -148,7 +148,7 @@
       ],
       "shareLine": "No oxygen, no dissolved gold. Send this to your plant team.",
       "video": "https://raw.githubusercontent.com/Briltek-Cloud/aurik-prime-media/main/videos/2026-12/2026-12-28-cyanide-dissolves-gold.mp4",
-      "youtube": null,
+      "youtube": "https://www.youtube.com/shorts/n85BKOdwxHo",
       "tool": {
         "slug": "leach-progress-checker",
         "label": "Check your leach progress"
@@ -202,7 +202,7 @@
       ],
       "shareLine": "More cyanide is not more gold. Send this to whoever sets your dose.",
       "video": "https://raw.githubusercontent.com/Briltek-Cloud/aurik-prime-media/main/videos/2026-12/2026-12-29-more-cyanide-more-gold.mp4",
-      "youtube": null,
+      "youtube": "https://www.youtube.com/shorts/_3uxyiL7eTE",
       "tool": {
         "slug": "leach-progress-checker",
         "label": "Check your leach progress"
@@ -256,7 +256,7 @@
       ],
       "shareLine": "Does your plant have a bund? Send this to someone who should check.",
       "video": "https://raw.githubusercontent.com/Briltek-Cloud/aurik-prime-media/main/videos/2026-12/2026-12-30-what-happens-when-a-leach-tank-leaks.mp4",
-      "youtube": null,
+      "youtube": "https://www.youtube.com/shorts/ezowDJWE1gQ",
       "tool": {
         "slug": "mining-unit-converter",
         "label": "Convert tank volumes and units"
@@ -294,6 +294,60 @@
         }
       ],
       "skill": "leak-prevention"
+    },
+    {
+      "slug": "why-cyanide-needs-a-high-ph",
+      "date": "2026-12-31",
+      "series": "leach-tank",
+      "part": 4,
+      "title": "Why does cyanide need a high pH?",
+      "summary": "At a pH of about 10 to 11, cyanide stays dissolved in the water and keeps dissolving gold. As the pH falls toward 9, more of it turns into hydrogen cyanide, a deadly gas, so lime always goes in before cyanide.",
+      "keyPoints": [
+        "Keep the leach solution at about pH 10 to 11.",
+        "As the pH falls toward 9, more and more cyanide turns into hydrogen cyanide gas.",
+        "Low pH wastes cyanide and puts people at risk.",
+        "Lime goes in first, cyanide second; check the pH every shift and wear a gas monitor near the tanks."
+      ],
+      "shareLine": "Lime first, cyanide second. Send this to the person who doses your tanks.",
+      "video": "https://raw.githubusercontent.com/Briltek-Cloud/aurik-prime-media/main/videos/2026-12/2026-12-31-why-cyanide-needs-a-high-ph.mp4",
+      "youtube": null,
+      "tool": {
+        "slug": "vat-leach-simulator",
+        "label": "Run a safe leach in the simulator"
+      },
+      "quiz": [
+        {
+          "q": "What pH keeps cyanide working in a leach tank?",
+          "options": [
+            "About 7",
+            "About 10 to 11",
+            "About 4"
+          ],
+          "answer": 1,
+          "why": "Around pH 10 to 11 the cyanide stays dissolved and keeps dissolving gold."
+        },
+        {
+          "q": "What happens as the pH falls toward 9?",
+          "options": [
+            "Gold dissolves faster",
+            "More cyanide turns into a deadly gas",
+            "Nothing changes"
+          ],
+          "answer": 1,
+          "why": "As the pH drops, more free cyanide becomes hydrogen cyanide, a toxic gas that escapes the tank."
+        },
+        {
+          "q": "Which goes into the tank first?",
+          "options": [
+            "Cyanide",
+            "Lime",
+            "Carbon"
+          ],
+          "answer": 1,
+          "why": "Lime raises the pH before any cyanide goes in."
+        }
+      ],
+      "skill": "cyanide-control"
     }
   ]
 }

@@ -105,6 +105,20 @@ Learnings applied (25-27 Dec): question hook gave the best result so far (IG Ree
 - Poll: "How often is pH checked on your leach circuit?" Every hour / Every shift / Daily / Online meter
 - Hashtags: #AurikPrime #GoldMining #MiningSafety #Chemistry #MineralProcessing #MiningEducation
 
+### Part 4 as built (30 Dec 2026, growth fixes applied: 42.4 s voice + 3 s end card, standalone, payoff by 15 s, shareable line, follow promise, search title)
+- Hook type: question (search phrase "why does cyanide need a high pH")
+- Title card (cover, 0-2.4 s): WHY CYANIDE / NEEDS A / HIGH pH (style box, scheme inverse) over a close-up of the pH gauge beside the cut-away leach tank at the Aurik Prime Farm plant.
+- Narration (recorded 30 Dec, 42.4 s): Why does cyanide need a high pH? Because one number decides if this tank is safe. Keep the pH around ten to eleven, and the cyanide stays in the water, dissolving gold. Let it drop toward nine... and more and more turns into hydrogen cyanide: a deadly gas that escapes from the tank. You lose cyanide, and you put people at risk. Here's the rule every shift must know: lime goes in first, cyanide second. Always. Then check the pH every shift, and wear your gas monitor near the tanks. Send this to the person who doses your tanks. Who checks the pH on your shift? Follow for the next one: why a leach tank quietly loses gold without oxygen.
+- Payoff by 15 s: pH 10-11 keeps cyanide dissolved; toward 9 it turns to gas. Re-hook: "Here's the rule every shift must know."
+- Shareable line: "Send this to the person who doses your tanks." On screen: "Lime first. Cyanide second." + "Send this to whoever doses your tanks".
+- Follow promise: "Follow for the next one: why a leach tank quietly loses gold without oxygen." (chip: Next: a leach tank short of oxygen). 1 Jan is New Year (special day), so part 5 follows on 2 Jan.
+- Shots: title card on the pH gauge (10.5, green) > tank cutaway > micro world: cyanide pairs dissolve gold > pH falls, pairs pick up hydrogen, turn red-orange and rise as gas > gas plume over the tank > host in PPE, gas monitor flashing > lime silo chute feeds lime, then the cyanide dosing line > pH back to 10.6 > host at the gauge, gas monitor green > camera rises over the farm > end card (Like & Follow).
+- YouTube Short title: Why does cyanide need a high pH? (lime first) | Aurik Prime
+- TikTok title: Why does cyanide need a high pH? One number keeps a leach tank safe
+- Poll: "How often is pH checked on your leach circuit?" Every hour / Every shift / Daily / Online meter
+- Lesson: why-cyanide-needs-a-high-ph · Stage Process · Skill cyanide-control (Stop Losing Gold in the Leach) · tool vat-leach-simulator
+- Fact check: free cyanide (CN-) and hydrogen cyanide (HCN) are in balance with pKa about 9.2-9.3 at 25 C: at pH 9.3 about half is HCN, at pH 10.5 about 5%, at pH 11 under 2%. HCN is volatile and highly toxic, so leach circuits run at about pH 10-11 (lime or caustic added before cyanide), with pH checks and HCN gas monitors. Correct.
+
 ## Part 5 - 2 Jan 2027 - What if a leach tank runs out of oxygen?
 - Hook type: costly mistake
 - On-screen hook: "This tank is quietly losing gold"

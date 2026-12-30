@@ -1,7 +1,7 @@
 {
   "id": "cyanide-control",
-  "title": "Cyanide Control",
-  "outcome": "Set and check cyanide and lime safely, keep recovery up and cost down, and know what to do when a leach goes wrong.",
+  "title": "Stop Losing Gold in the Leach",
+  "outcome": "Control pH, cyanide and oxygen so the gold in your ore actually dissolves, without paying for cyanide that does nothing.",
   "level": "Beginner",
   "minutes": 25,
   "lessonSlugs": [
@@ -213,6 +213,7 @@
     }
   ],
   "badge": {
-    "name": "Cyanide Control"
-  }
+    "name": "Stop Losing Gold in the Leach"
+  },
+  "track": "processing-losses"
 }

@@ -1,0 +1,43 @@
+{
+  "approach": "Seminar approach: each track is a place where experienced miners and plant owners lose gold or money along the value chain. Each skill fixes one leak and is named as the problem solved. Chemistry appears only where it explains the fix. Not beginner 101 content.",
+  "tracks": [
+    {"id": "buying-blind", "title": "Stop Buying Blind", "leak": "Paying for material, gold or deals without knowing what they are really worth.",
+     "skills": [
+       {"id": "spot-real-gold", "title": "Never Pay for Fool's Gold", "status": "available"},
+       {"id": "know-the-grade", "title": "Know the Grade Before You Pay", "status": "planned"},
+       {"id": "sample-right", "title": "Stop Bad Samples Costing You Money", "status": "planned"},
+       {"id": "weigh-it-right", "title": "Weigh It Right: Grams, Ounces and Troy Ounces", "status": "planned"}
+     ]},
+    {"id": "processing-losses", "title": "Stop Losing Gold in Processing", "leak": "Gold that should dissolve and be caught, but isn't, because the leach is not controlled.",
+     "skills": [
+       {"id": "cyanide-control", "title": "Stop Losing Gold in the Leach", "status": "available"},
+       {"id": "oxygen-starved-leach", "title": "Fix an Oxygen-Starved Leach", "status": "planned"},
+       {"id": "grind-and-flow", "title": "Get the Grind and Flow Right", "status": "planned"},
+       {"id": "read-the-leach-curve", "title": "Read Your Leach Curve", "status": "planned"}
+     ]},
+    {"id": "tailings-losses", "title": "Recover the Gold in Your Tailings", "leak": "Gold thrown away in tailings and escaping carbon.",
+     "skills": [
+       {"id": "find-tailings-gold", "title": "Find the Gold You Are Throwing Away", "status": "planned"},
+       {"id": "stop-carbon-losses", "title": "Stop Gold Escaping with Your Carbon", "status": "planned"},
+       {"id": "retreat-tailings", "title": "Decide When Re-treating Tailings Pays", "status": "planned"}
+     ]},
+    {"id": "sale-losses", "title": "Get Full Value When You Sell", "leak": "Money lost at the point of sale: price, weight and purity.",
+     "skills": [
+       {"id": "true-gold-price", "title": "Know Your Gold's True Price", "status": "planned"},
+       {"id": "weigh-and-test-before-selling", "title": "Weigh and Test Before You Sell", "status": "planned"},
+       {"id": "purity-disputes", "title": "Stop Losing Money in Purity Disputes", "status": "planned"}
+     ]},
+    {"id": "wasted-spend", "title": "Cut Wasted Spend", "leak": "Reagents, power, fuel and time spent with no extra gold to show for it.",
+     "skills": [
+       {"id": "cut-reagent-spend", "title": "Cut Cyanide and Lime Spend Without Losing Gold", "status": "planned"},
+       {"id": "leach-time-to-profit", "title": "Stop Leaching Longer Than It Pays", "status": "planned"},
+       {"id": "power-and-fuel", "title": "Cut Power and Fuel Waste", "status": "planned"}
+     ]},
+    {"id": "incident-losses", "title": "Avoid Costly Incidents", "leak": "Shutdowns, fines, injuries and lost gold from leaks, spills and accidents.",
+     "skills": [
+       {"id": "leak-prevention", "title": "Stop Leaks Before They Cost You", "status": "available"},
+       {"id": "pit-wall-shutdowns", "title": "Prevent Pit-Wall Shutdowns", "status": "planned"},
+       {"id": "cyanide-incidents", "title": "Prevent Cyanide Incidents", "status": "planned"}
+     ]}
+  ]
+}

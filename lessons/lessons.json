@@ -3,10 +3,26 @@
   "updated": "2026-12-30",
   "note": "Public lesson feed for aurikprime.com/learn. One entry per daily short. The site shows only lessons whose date is today or earlier (Africa/Dar_es_Salaam).",
   "series": [
-    {"id": "gold-facts", "title": "Gold facts", "blurb": "What gold is, why it behaves the way it does, and how to tell it apart."},
-    {"id": "leach-tank", "title": "Inside the leach tank", "blurb": "How cyanide leaching really works, and how plants lose or keep their gold."},
-    {"id": "measuring-gold", "title": "Measuring gold", "blurb": "Sampling, grades and weights: the numbers that decide what your ore is worth."},
-    {"id": "pit-safety", "title": "Pit safety", "blurb": "Habits that get every miner home safe."}
+    {
+      "id": "gold-facts",
+      "title": "Gold facts",
+      "blurb": "What gold is, why it behaves the way it does, and how to tell it apart."
+    },
+    {
+      "id": "leach-tank",
+      "title": "Inside the leach tank",
+      "blurb": "How cyanide leaching really works, and how plants lose or keep their gold."
+    },
+    {
+      "id": "measuring-gold",
+      "title": "Measuring gold",
+      "blurb": "Sampling, grades and weights: the numbers that decide what your ore is worth."
+    },
+    {
+      "id": "pit-safety",
+      "title": "Pit safety",
+      "blurb": "Habits that get every miner home safe."
+    }
   ],
   "lessons": [
     {
@@ -25,12 +41,43 @@
       "shareLine": "Send this to a miner who has found gold in red soil.",
       "video": "https://raw.githubusercontent.com/Briltek-Cloud/aurik-prime-media/main/videos/2026-12/2026-12-26-gold-never-rusts.mp4",
       "youtube": null,
-      "tool": {"slug": "gold-price-tracker", "label": "Check today's gold price"},
+      "tool": {
+        "slug": "gold-price-tracker",
+        "label": "Check today's gold price"
+      },
       "quiz": [
-        {"q": "What is rust?", "options": ["Iron joined with oxygen and water", "Gold mixed with dirt", "A kind of copper"], "answer": 0, "why": "Rust is iron oxide: iron that has reacted with oxygen and water."},
-        {"q": "Why doesn't gold rust?", "options": ["It is always kept dry", "Its atoms hold their electrons very tightly", "It is coated by the soil"], "answer": 1, "why": "Gold barely reacts with oxygen or water, so it stays bright for ages."},
-        {"q": "What usually makes mining soil red?", "options": ["Gold dust", "Iron oxide (rust in the ground)", "Clay paint"], "answer": 1, "why": "Red and orange soil gets its colour from iron oxide."}
-      ]
+        {
+          "q": "What is rust?",
+          "options": [
+            "Iron joined with oxygen and water",
+            "Gold mixed with dirt",
+            "A kind of copper"
+          ],
+          "answer": 0,
+          "why": "Rust is iron oxide: iron that has reacted with oxygen and water."
+        },
+        {
+          "q": "Why doesn't gold rust?",
+          "options": [
+            "It is always kept dry",
+            "Its atoms hold their electrons very tightly",
+            "It is coated by the soil"
+          ],
+          "answer": 1,
+          "why": "Gold barely reacts with oxygen or water, so it stays bright for ages."
+        },
+        {
+          "q": "What usually makes mining soil red?",
+          "options": [
+            "Gold dust",
+            "Iron oxide (rust in the ground)",
+            "Clay paint"
+          ],
+          "answer": 1,
+          "why": "Red and orange soil gets its colour from iron oxide."
+        }
+      ],
+      "skill": "spot-real-gold"
     },
     {
       "slug": "fools-gold-vs-real-gold",
@@ -48,12 +95,43 @@
       "shareLine": "Send this to someone who just found something shiny.",
       "video": "https://raw.githubusercontent.com/Briltek-Cloud/aurik-prime-media/main/videos/2026-12/2026-12-27-fools-gold.mp4",
       "youtube": null,
-      "tool": {"slug": "gold-profit-estimator", "label": "Estimate what real gold is worth"},
+      "tool": {
+        "slug": "gold-profit-estimator",
+        "label": "Estimate what real gold is worth"
+      },
       "quiz": [
-        {"q": "What is fool's gold made of?", "options": ["Iron and sulphur", "Gold and silver", "Copper and tin"], "answer": 0, "why": "Fool's gold is pyrite, iron sulphide."},
-        {"q": "You press a grain with a steel pin and it dents. What is it most likely?", "options": ["Pyrite", "Gold", "Quartz"], "answer": 1, "why": "Gold is soft and dents; pyrite is hard and brittle."},
-        {"q": "Which shape is typical of pyrite?", "options": ["Rounded flakes", "Sharp cubes", "Long threads"], "answer": 1, "why": "Pyrite often grows as sharp-edged cubes."}
-      ]
+        {
+          "q": "What is fool's gold made of?",
+          "options": [
+            "Iron and sulphur",
+            "Gold and silver",
+            "Copper and tin"
+          ],
+          "answer": 0,
+          "why": "Fool's gold is pyrite, iron sulphide."
+        },
+        {
+          "q": "You press a grain with a steel pin and it dents. What is it most likely?",
+          "options": [
+            "Pyrite",
+            "Gold",
+            "Quartz"
+          ],
+          "answer": 1,
+          "why": "Gold is soft and dents; pyrite is hard and brittle."
+        },
+        {
+          "q": "Which shape is typical of pyrite?",
+          "options": [
+            "Rounded flakes",
+            "Sharp cubes",
+            "Long threads"
+          ],
+          "answer": 1,
+          "why": "Pyrite often grows as sharp-edged cubes."
+        }
+      ],
+      "skill": "spot-real-gold"
     },
     {
       "slug": "how-cyanide-dissolves-gold",
@@ -71,12 +149,43 @@
       "shareLine": "No oxygen, no dissolved gold. Send this to your plant team.",
       "video": "https://raw.githubusercontent.com/Briltek-Cloud/aurik-prime-media/main/videos/2026-12/2026-12-28-cyanide-dissolves-gold.mp4",
       "youtube": null,
-      "tool": {"slug": "leach-progress-checker", "label": "Check your leach progress"},
+      "tool": {
+        "slug": "leach-progress-checker",
+        "label": "Check your leach progress"
+      },
       "quiz": [
-        {"q": "What does cyanide need to dissolve gold?", "options": ["Oxygen", "Salt", "Heat above 100 °C"], "answer": 0, "why": "Gold dissolves in weak cyanide only when dissolved oxygen is present."},
-        {"q": "How strong is the cyanide solution in a leach tank?", "options": ["Very strong", "Very weak", "Pure cyanide"], "answer": 1, "why": "Leach solutions are dilute, a few hundred parts per million."},
-        {"q": "Who should handle cyanide?", "options": ["Anyone on site", "Only trained crews in full PPE", "Visitors, with gloves"], "answer": 1, "why": "Cyanide is highly toxic; only trained, authorised people handle it."}
-      ]
+        {
+          "q": "What does cyanide need to dissolve gold?",
+          "options": [
+            "Oxygen",
+            "Salt",
+            "Heat above 100 °C"
+          ],
+          "answer": 0,
+          "why": "Gold dissolves in weak cyanide only when dissolved oxygen is present."
+        },
+        {
+          "q": "How strong is the cyanide solution in a leach tank?",
+          "options": [
+            "Very strong",
+            "Very weak",
+            "Pure cyanide"
+          ],
+          "answer": 1,
+          "why": "Leach solutions are dilute, a few hundred parts per million."
+        },
+        {
+          "q": "Who should handle cyanide?",
+          "options": [
+            "Anyone on site",
+            "Only trained crews in full PPE",
+            "Visitors, with gloves"
+          ],
+          "answer": 1,
+          "why": "Cyanide is highly toxic; only trained, authorised people handle it."
+        }
+      ],
+      "skill": "cyanide-control"
     },
     {
       "slug": "does-more-cyanide-mean-more-gold",
@@ -94,12 +203,43 @@
       "shareLine": "More cyanide is not more gold. Send this to whoever sets your dose.",
       "video": "https://raw.githubusercontent.com/Briltek-Cloud/aurik-prime-media/main/videos/2026-12/2026-12-29-more-cyanide-more-gold.mp4",
       "youtube": null,
-      "tool": {"slug": "leach-progress-checker", "label": "Check your leach progress"},
+      "tool": {
+        "slug": "leach-progress-checker",
+        "label": "Check your leach progress"
+      },
       "quiz": [
-        {"q": "What happens past the right cyanide dose?", "options": ["Recovery doubles", "Recovery barely moves", "Gold stops dissolving"], "answer": 1, "why": "Above the optimum, extra cyanide adds little or no recovery."},
-        {"q": "Where does extra cyanide go?", "options": ["It is eaten by other minerals", "It turns into gold", "It disappears safely"], "answer": 0, "why": "Other minerals, such as some copper minerals, consume it."},
-        {"q": "How should the dose be set?", "options": ["By guessing", "With a lab leach test", "By adding until the water changes colour"], "answer": 1, "why": "Lab leach tests find the right dose; check it every shift."}
-      ]
+        {
+          "q": "What happens past the right cyanide dose?",
+          "options": [
+            "Recovery doubles",
+            "Recovery barely moves",
+            "Gold stops dissolving"
+          ],
+          "answer": 1,
+          "why": "Above the optimum, extra cyanide adds little or no recovery."
+        },
+        {
+          "q": "Where does extra cyanide go?",
+          "options": [
+            "It is eaten by other minerals",
+            "It turns into gold",
+            "It disappears safely"
+          ],
+          "answer": 0,
+          "why": "Other minerals, such as some copper minerals, consume it."
+        },
+        {
+          "q": "How should the dose be set?",
+          "options": [
+            "By guessing",
+            "With a lab leach test",
+            "By adding until the water changes colour"
+          ],
+          "answer": 1,
+          "why": "Lab leach tests find the right dose; check it every shift."
+        }
+      ],
+      "skill": "cyanide-control"
     },
     {
       "slug": "what-happens-when-a-leach-tank-leaks",
@@ -117,12 +257,43 @@
       "shareLine": "Does your plant have a bund? Send this to someone who should check.",
       "video": "https://raw.githubusercontent.com/Briltek-Cloud/aurik-prime-media/main/videos/2026-12/2026-12-30-what-happens-when-a-leach-tank-leaks.mp4",
       "youtube": null,
-      "tool": {"slug": "mining-unit-converter", "label": "Convert tank volumes and units"},
+      "tool": {
+        "slug": "mining-unit-converter",
+        "label": "Convert tank volumes and units"
+      },
       "quiz": [
-        {"q": "What is a bund?", "options": ["A wall that holds spills around a tank", "A type of carbon", "A water pump"], "answer": 0, "why": "A bund is secondary containment that catches a leak."},
-        {"q": "How big should a bund be?", "options": ["Half the tank", "More than the largest tank", "It doesn't matter"], "answer": 1, "why": "Bunds are sized to hold more than the largest tank, often 110%."},
-        {"q": "Why put monitoring wells downhill?", "options": ["To catch a leak early", "To store water", "To add oxygen"], "answer": 0, "why": "They show if solution is reaching the groundwater."}
-      ]
+        {
+          "q": "What is a bund?",
+          "options": [
+            "A wall that holds spills around a tank",
+            "A type of carbon",
+            "A water pump"
+          ],
+          "answer": 0,
+          "why": "A bund is secondary containment that catches a leak."
+        },
+        {
+          "q": "How big should a bund be?",
+          "options": [
+            "Half the tank",
+            "More than the largest tank",
+            "It doesn't matter"
+          ],
+          "answer": 1,
+          "why": "Bunds are sized to hold more than the largest tank, often 110%."
+        },
+        {
+          "q": "Why put monitoring wells downhill?",
+          "options": [
+            "To catch a leak early",
+            "To store water",
+            "To add oxygen"
+          ],
+          "answer": 0,
+          "why": "They show if solution is reaching the groundwater."
+        }
+      ],
+      "skill": "cyanide-control"
     }
   ]
 }

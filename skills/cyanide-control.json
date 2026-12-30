@@ -1,0 +1,65 @@
+{
+  "id": "cyanide-control",
+  "title": "Cyanide Control",
+  "outcome": "Set and check cyanide and lime safely, keep recovery up and cost down, and know what to do when a leach goes wrong.",
+  "level": "Beginner",
+  "minutes": 25,
+  "lessonSlugs": ["how-cyanide-dissolves-gold", "does-more-cyanide-mean-more-gold", "what-happens-when-a-leach-tank-leaks"],
+  "disclaimer": "General training, not a licence to handle cyanide. Only trained, authorised people in full PPE work with cyanide, under the site's permits and emergency plan.",
+  "quickCheck": [
+    {"q": "Which goes into the solution first?", "options": ["Lime", "Cyanide", "Carbon"], "answer": 0, "why": "Lime raises the pH first so cyanide does not turn into gas."},
+    {"q": "What does cyanide need to dissolve gold?", "options": ["Oxygen", "Heat", "Mercury"], "answer": 0, "why": "No oxygen, no dissolved gold."},
+    {"q": "Doubling the cyanide dose usually…", "options": ["Doubles recovery", "Barely changes recovery and raises cost", "Stops leaching"], "answer": 1, "why": "Past the right dose, extra cyanide adds little."},
+    {"q": "Below about which pH does cyanide form a deadly gas?", "options": ["9.5", "12", "13"], "answer": 0, "why": "Below about pH 9.5 most free cyanide becomes hydrogen cyanide."}
+  ],
+  "lesson": {
+    "notes": "Gold dissolves in a very weak cyanide solution, but only when oxygen is in the solution. The gold is then held in the liquid until carbon catches it.\n\nControl comes down to four checks: pH, cyanide strength, oxygen and time.\n\n1. pH first. Add lime to bring the pH to about 10.5 to 11 before any cyanide goes in. Below about 9.5, cyanide turns into hydrogen cyanide gas: it is deadly and the cyanide is lost.\n2. Cyanide strength from a test, not a guess. A lab leach test on your own ore finds the right dose. Then measure free cyanide every shift and top up only what is used.\n3. Oxygen. Aerate the solution; low oxygen means slow leaching and gold left behind.\n4. Time. Recovery rises fast and then levels off. Stop when extra days cost more than they earn.\n\nEvery tank or vat sits on a lined base inside a bund that holds more than the whole tank, with monitoring wells downhill.",
+    "diagram": "A simple loop: lime (pH 10.5-11) → cyanide (dose from lab test) → air (oxygen) → ore → solution to carbon → check pH and free cyanide each shift → top up and repeat. A red warning box beside it: below pH 9.5 = gas danger."
+  },
+  "mistakes": [
+    {"mistake": "Adding cyanide before lime", "howToSpot": "pH reading below 10 when cyanide goes in; a bitter-almond smell is a late and unreliable sign", "fix": "Always lime first and confirm pH 10.5-11 before cyanide."},
+    {"mistake": "Guessing the dose or adding 'a bit extra to be safe'", "howToSpot": "High reagent spend but recovery no better than before", "fix": "Set the dose from a lab leach test; measure free cyanide every shift."},
+    {"mistake": "Forgetting oxygen", "howToSpot": "Slow leaching even with good cyanide strength; low dissolved oxygen in the outflow", "fix": "Aerate the solution before it returns to the ore."},
+    {"mistake": "Running a tank without a bund or checks", "howToSpot": "No containment wall, no lined base, no monitoring wells", "fix": "Bund bigger than the largest tank, lined base, monitoring wells, daily walk-around."}
+  ],
+  "scenario": {
+    "text": "Your leach is slow and costly. Settings: finely crushed ore, pH 9, double cyanide dose, no oxygen added, 10 days. Fix it.",
+    "start": {"grind": "medium", "ph": 9, "cyanide": "high", "oxygen": "none", "days": 10},
+    "pass": "no danger flag, ph between 10.5 and 11.5, cyanide = right, oxygen = good, recovery >= 0.70"
+  },
+  "cheatSheet": {
+    "title": "Cyanide Control: on-site cheat sheet",
+    "lines": [
+      "1. Lime first: pH 10.5-11 before any cyanide.",
+      "2. Below pH 9.5 = gas danger. Stop, raise pH, clear the area.",
+      "3. Dose from a lab leach test, not a guess.",
+      "4. Check pH and free cyanide every shift; top up only what is used.",
+      "5. Aerate: no oxygen, no dissolved gold.",
+      "6. Recovery levels off: stop when extra days cost more than they earn.",
+      "7. Bund bigger than the tank, lined base, monitoring wells downhill.",
+      "8. Trained crews only, full PPE, gas detector, never work alone."
+    ]
+  },
+  "finalTest": [
+    {"q": "Your pH reads 9.2 and cyanide is about to go in. What do you do?", "options": ["Add lime and recheck before any cyanide", "Add the cyanide quickly", "Add more cyanide to make up for it"], "answer": 0, "why": "Below about 9.5 cyanide forms deadly gas."},
+    {"q": "How should the cyanide dose be set?", "options": ["A lab leach test on your own ore", "The same as the neighbour's plant", "As high as you can afford"], "answer": 0, "why": "Each ore is different; test it."},
+    {"q": "Recovery is low, cyanide strength is fine and pH is 10.8. What is the likely missing piece?", "options": ["Oxygen", "More cyanide", "Lower pH"], "answer": 0, "why": "Cyanide needs dissolved oxygen."},
+    {"q": "What does a bund do?", "options": ["Holds a spill so solution does not reach soil and water", "Adds oxygen", "Catches gold"], "answer": 0, "why": "It is secondary containment."},
+    {"q": "How big should the bund be?", "options": ["More than the largest tank", "Half the tank", "Any size"], "answer": 0, "why": "Often sized to 110% of the largest tank."},
+    {"q": "Who may add cyanide?", "options": ["Trained, authorised crew in full PPE", "Any worker", "Visitors with gloves"], "answer": 0, "why": "Cyanide is highly toxic."},
+    {"q": "Doubling the dose past the right level mostly…", "options": ["Raises cost and detox load", "Doubles gold", "Makes the solution safer"], "answer": 0, "why": "Recovery barely moves past the right dose."},
+    {"q": "Why put monitoring wells downhill of tanks?", "options": ["To catch a leak early", "To store water", "To raise pH"], "answer": 0, "why": "They show if solution reaches groundwater."}
+  ],
+  "passPercent": 75,
+  "rating": [
+    {"min": 75, "label": "Skilled"},
+    {"min": 88, "label": "Advanced"},
+    {"min": 100, "label": "Expert"}
+  ],
+  "recommendedTools": [
+    {"slug": "vat-leach-simulator", "reason": "Practise pH, cyanide and oxygen settings before changing anything on site."},
+    {"slug": "leach-progress-checker", "reason": "Track how your leach is going day by day."},
+    {"slug": "gold-profit-estimator", "reason": "See what better recovery is worth in money."}
+  ],
+  "badge": {"name": "Cyanide Control"}
+}

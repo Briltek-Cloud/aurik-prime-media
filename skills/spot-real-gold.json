@@ -1,0 +1,55 @@
+{
+  "id": "spot-real-gold",
+  "title": "Spot Real Gold",
+  "outcome": "Tell real gold from fool's gold and other look-alikes in the field, and know when a sample needs a lab.",
+  "level": "Beginner",
+  "minutes": 15,
+  "lessonSlugs": ["why-gold-never-rusts", "fools-gold-vs-real-gold"],
+  "disclaimer": "Field checks give a first answer only. Only a recognised laboratory assay tells you how much gold a sample really holds.",
+  "quickCheck": [
+    {"q": "What is fool's gold?", "options": ["Pyrite, iron sulphide", "Low-grade gold", "Brass"], "answer": 0, "why": "Fool's gold is pyrite."},
+    {"q": "You press a grain with a steel pin. Gold will…", "options": ["Dent", "Shatter", "Spark"], "answer": 0, "why": "Gold is soft."},
+    {"q": "Does gold rust?", "options": ["No", "Yes, in weeks", "Only in salt water"], "answer": 0, "why": "Gold barely reacts with oxygen and water."}
+  ],
+  "lesson": {
+    "notes": "Gold is heavy, soft and does not rust or tarnish. Pyrite (fool's gold) is iron sulphide: hard, brittle and lighter.\n\nThree field checks:\n1. Shape: pyrite grows in sharp cubes and crystals; gold comes as rounded flakes, grains and nuggets.\n2. Light: pyrite flashes and changes as you turn it; gold stays the same warm yellow from every angle, even in shade.\n3. Pin test: press with a steel pin. Gold is soft and dents. Pyrite is hard and brittle and won't dent; it may crumble.\n\nAlso: gold stays bright in wet red soil and streams, because it does not react with oxygen or water. Pyrite in waste rock can turn water acid, so keep it away from streams.\n\nA field check says 'maybe gold'. A lab assay says how much.",
+    "diagram": "Side-by-side cards: Gold (rounded grain, steady yellow, dents) vs Pyrite (sharp cube, flashy, hard and brittle)."
+  },
+  "mistakes": [
+    {"mistake": "Judging by colour alone", "howToSpot": "Calling anything yellow and shiny gold", "fix": "Use all three checks: shape, light and the pin test."},
+    {"mistake": "Scratching a valuable sample hard", "howToSpot": "Deep gouges in a nugget", "fix": "Press gently with a pin on a corner; a small dent is enough."},
+    {"mistake": "Skipping the lab", "howToSpot": "Buying or selling on a field check alone", "fix": "Send a proper sample to a recognised laboratory before money changes hands."},
+    {"mistake": "Dumping pyrite waste near water", "howToSpot": "Orange stains or dead plants downstream", "fix": "Keep pyrite-rich waste away from streams and store it properly."}
+  ],
+  "scenario": null,
+  "cheatSheet": {
+    "title": "Spot Real Gold: field cheat sheet",
+    "lines": [
+      "1. Shape: cubes = pyrite; rounded grains = gold.",
+      "2. Light: flashy = pyrite; steady warm yellow = gold.",
+      "3. Pin: dents = gold; hard or crumbles = pyrite.",
+      "4. Gold never rusts; bright gold in red soil is normal.",
+      "5. Field check = 'maybe'. Lab assay = 'how much'.",
+      "6. Keep pyrite waste away from streams."
+    ]
+  },
+  "finalTest": [
+    {"q": "A grain is a sharp-edged cube that flashes as you turn it. Most likely?", "options": ["Pyrite", "Gold", "Quartz"], "answer": 0, "why": "Cubes and flashing point to pyrite."},
+    {"q": "A grain stays the same yellow in shade and dents under a pin. Most likely?", "options": ["Gold", "Pyrite", "Mica"], "answer": 0, "why": "Steady colour and softness point to gold."},
+    {"q": "What tells you how much gold is in a sample?", "options": ["A recognised lab assay", "The pin test", "The colour"], "answer": 0, "why": "Only an assay measures the grade."},
+    {"q": "Why is red soil red?", "options": ["Iron oxide (rust)", "Gold dust", "Clay paint"], "answer": 0, "why": "Iron oxide colours the soil."},
+    {"q": "Pyrite waste near streams can…", "options": ["Turn the water acid", "Clean the water", "Add gold"], "answer": 0, "why": "Pyrite can produce acid drainage."}
+  ],
+  "passPercent": 80,
+  "rating": [
+    {"min": 80, "label": "Skilled"},
+    {"min": 90, "label": "Advanced"},
+    {"min": 100, "label": "Expert"}
+  ],
+  "recommendedTools": [
+    {"slug": "gold-price-tracker", "reason": "Know today's gold price before you talk money."},
+    {"slug": "gold-profit-estimator", "reason": "Estimate what your gold is worth after costs."},
+    {"slug": "mining-unit-converter", "reason": "Convert grams, ounces and tonnes without mistakes."}
+  ],
+  "badge": {"name": "Spot Real Gold"}
+}

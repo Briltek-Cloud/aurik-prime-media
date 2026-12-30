@@ -1,0 +1,120 @@
+{
+  "id": "vat-leaching",
+  "title": "Vat Leaching Academy",
+  "subtitle": "Learn how gold vat leaching works, practise it in a simulator, and earn your certificate.",
+  "level": "Beginner to intermediate",
+  "certificate": "Certificate of Completion: Vat Leaching Fundamentals",
+  "passMarkQuiz": 2,
+  "passMarkExamPercent": 70,
+  "disclaimer": "This course teaches general principles. It is not a plant design or a licence to handle cyanide. Cyanide work needs trained, authorised people, the right permits and full PPE.",
+  "simulator": {
+    "name": "Vat Leach Simulator",
+    "note": "A teaching model that shows how each choice moves recovery, cost and safety. It is not a design tool and its numbers are not real plant results.",
+    "inputs": {
+      "grind": {"label": "Ore preparation", "options": [{"id": "coarse", "label": "Coarse crushed", "max": 0.70}, {"id": "medium", "label": "Finely crushed", "max": 0.80}, {"id": "agglomerated", "label": "Fine, agglomerated", "max": 0.88}]},
+      "ph": {"label": "pH", "min": 8, "max": 13, "step": 0.5, "default": 10.5},
+      "cyanide": {"label": "Cyanide strength", "options": [{"id": "low", "label": "Too weak", "factor": 0.60, "cost": 0.6}, {"id": "right", "label": "Right dose (from a lab test)", "factor": 1.00, "cost": 1.0}, {"id": "high", "label": "Double dose", "factor": 1.02, "cost": 2.2}]},
+      "oxygen": {"label": "Oxygen in the solution", "options": [{"id": "none", "label": "None added", "factor": 0.55}, {"id": "some", "label": "Some", "factor": 0.80}, {"id": "good", "label": "Well aerated", "factor": 1.00}]},
+      "days": {"label": "Leach days", "min": 1, "max": 30, "step": 1, "default": 10}
+    },
+    "model": "recovery = grind.max * phFactor * cyanide.factor * oxygen.factor * (1 - exp(-0.25 * days)); phFactor = 0.6 if ph < 9.5, 0.9 if 9.5 <= ph < 10.5, 1.0 if 10.5 <= ph <= 11.5, 0.85 if ph > 11.5. Show recovery as a %, a recovery-over-days curve, a reagent cost index (cyanide.cost * days / 10) and flags.",
+    "flags": [
+      {"when": "ph < 9.5", "level": "danger", "text": "Danger: below about pH 9.5 cyanide turns into hydrogen cyanide gas. Raise the pH with lime before adding cyanide."},
+      {"when": "ph > 12", "level": "warning", "text": "Very high pH wastes lime and can slow leaching."},
+      {"when": "cyanide == high", "level": "warning", "text": "Double dose: recovery barely moves, cost and detox load more than double."},
+      {"when": "cyanide == low", "level": "warning", "text": "Too weak: gold dissolves slowly and stays in the tailings."},
+      {"when": "oxygen == none", "level": "warning", "text": "No oxygen, no dissolved gold. Aerate the solution."},
+      {"when": "days > 21 && recoveryGainLast5Days < 0.01", "level": "info", "text": "Recovery has levelled off. Extra days now cost more than they earn."}
+    ]
+  },
+  "modules": [
+    {
+      "n": 1, "id": "how-leaching-works", "title": "How leaching works", "free": true,
+      "lessonSlugs": ["how-cyanide-dissolves-gold"],
+      "notes": "Gold does not dissolve in water or in most acids. In leaching, a very weak cyanide solution dissolves it, but only when oxygen is in the solution. The gold leaves the rock and is held in the liquid as a gold-cyanide complex until carbon catches it.\n\nIn vat leaching, crushed ore sits in a tank or vat and the solution flows through it. In tank (agitated) leaching, finely ground ore is stirred as a slurry and air is blown in. Vats cost less to run but recover less; agitated tanks recover more but need grinding and power.\n\nThree things must meet at every grain of gold: cyanide, oxygen and contact. If any one is missing, the gold stays in the rock.",
+      "quiz": [
+        {"q": "What must be in the solution for cyanide to dissolve gold?", "options": ["Oxygen", "Salt", "Mercury"], "answer": 0, "why": "Gold dissolves in weak cyanide only when dissolved oxygen is present."},
+        {"q": "Where is the dissolved gold held before carbon catches it?", "options": ["In the rock", "In the solution, as a gold-cyanide complex", "In the air"], "answer": 1, "why": "Cyanide holds the gold in the liquid."},
+        {"q": "Compared with stirred tanks, vat leaching usually…", "options": ["Costs less to run but recovers less", "Recovers more and costs more", "Needs no cyanide"], "answer": 0, "why": "Vats skip grinding and stirring, so they are cheaper but slower and less complete."}
+      ],
+      "task": {"text": "Set ore preparation to Finely crushed, pH 10.5, the right cyanide dose and well aerated. Then turn oxygen to None added and compare.", "goal": "See recovery fall when oxygen is removed.", "check": "run with oxygen good, then oxygen none; pass when both have been run"}
+    },
+    {
+      "n": 2, "id": "sampling-and-grade", "title": "Sampling and grade",
+      "lessonSlugs": [],
+      "notes": "Grade is the amount of gold in the ore, usually in grams per tonne (g/t). One gram per tonne means one gram of gold in every thousand kilograms of rock. A bad sample gives a wrong grade, and a wrong grade leads to wrong decisions on buying, processing and pricing.\n\nA good sample is many small pieces taken from across the whole pile, mixed and split down evenly, not one handful from the top. Label every bag, record where it came from, and send it to a recognised laboratory.\n\nGold in your ore = tonnes × grade. Gold you recover = that amount × recovery. Always work out both before you spend money.",
+      "quiz": [
+        {"q": "What does 2 g/t mean?", "options": ["2 grams of gold in every tonne of ore", "2 tonnes of gold", "2% gold"], "answer": 0, "why": "g/t means grams per tonne."},
+        {"q": "Which sample is most reliable?", "options": ["One handful from the top", "Many small pieces from across the pile, mixed and split", "The shiniest rock"], "answer": 1, "why": "Many increments across the pile represent the whole pile."},
+        {"q": "100 t of ore at 2 g/t holds how much gold?", "options": ["20 g", "200 g", "2,000 g"], "answer": 1, "why": "100 × 2 = 200 grams."}
+      ],
+      "task": {"text": "In the simulator, run Finely crushed, right dose, well aerated, pH 10.5 for 10 days and note the recovery. Then work out the gold recovered from 100 t at 2 g/t.", "goal": "Link grade, tonnes and recovery.", "check": "user enters grams recovered; correct = 200 × recovery (±5%)"}
+    },
+    {
+      "n": 3, "id": "cyanide-and-lime", "title": "Dosing cyanide and lime safely",
+      "lessonSlugs": ["does-more-cyanide-mean-more-gold"],
+      "notes": "Lime goes in before cyanide. Lime raises the pH to about 10.5 to 11. Below about pH 9.5, cyanide turns into hydrogen cyanide, a deadly gas, and is also lost from the solution.\n\nThe right cyanide strength is found with a lab leach test on your own ore, then checked every shift. Past the right dose, extra cyanide barely lifts recovery. It is eaten by other minerals, costs money, and leaves more to destroy before tailings leave the site.\n\nCyanide is handled only by trained, authorised people in full PPE, with gas detectors, an emergency plan and an antidote kit managed by medical staff.",
+      "quiz": [
+        {"q": "What goes in first?", "options": ["Lime", "Cyanide", "Carbon"], "answer": 0, "why": "Lime raises the pH first so cyanide does not form gas."},
+        {"q": "Below about which pH does cyanide form dangerous gas?", "options": ["12", "9.5", "14"], "answer": 1, "why": "Below about pH 9.5 most free cyanide becomes hydrogen cyanide."},
+        {"q": "How is the right cyanide dose found?", "options": ["Guesswork", "A lab leach test on your ore", "Doubling until it works"], "answer": 1, "why": "Lab tests on your own ore set the dose."}
+      ],
+      "task": {"text": "Find a setting with recovery within 2 points of the best you can reach, with no danger flag and the lowest cost index.", "goal": "Right dose, safe pH, lowest cost.", "check": "pass when no danger flag, cyanide = right, recovery >= best - 0.02"}
+    },
+    {
+      "n": 4, "id": "oxygen-and-recovery", "title": "Oxygen and recovery",
+      "lessonSlugs": [],
+      "notes": "Oxygen is a reagent, just like cyanide. Water holds only a small amount of dissolved oxygen, and leaching uses it up. Low oxygen means slow leaching and gold left behind.\n\nIn a vat the ore is packed tight, so fresh, oxygen-rich solution must keep reaching every grain. Ways to help: crush to an even size, agglomerate fines so solution can flow, aerate the solution before it goes back on the ore, and check dissolved oxygen in the solution coming out.\n\nRecovery rises fast in the first days and then levels off. Watch the curve and stop when extra days cost more than they earn.",
+      "quiz": [
+        {"q": "Why does a packed vat often run short of oxygen?", "options": ["Fresh solution struggles to reach every grain", "Gold blocks oxygen", "Lime removes oxygen"], "answer": 0, "why": "Tight, fine ore slows flow, so oxygen does not reach the gold."},
+        {"q": "What does agglomeration do?", "options": ["Binds fines into small balls so solution can flow", "Adds gold", "Removes cyanide"], "answer": 0, "why": "Agglomerated ore lets solution pass through evenly."},
+        {"q": "Recovery over days usually…", "options": ["Rises fast, then levels off", "Rises in a straight line forever", "Falls"], "answer": 0, "why": "Most gold dissolves early; the curve flattens."}
+      ],
+      "task": {"text": "With good settings, find the day where recovery gains less than 1 point over the next 5 days.", "goal": "Spot when to stop leaching.", "check": "user picks a day; pass if within ±2 days of the model's levelling-off day"}
+    },
+    {
+      "n": 5, "id": "carbon-and-gold-recovery", "title": "Carbon and gold recovery",
+      "lessonSlugs": [],
+      "notes": "Activated carbon, often made from coconut shells, catches the gold-cyanide complex from the solution. In tank plants, carbon sits in the tanks (carbon-in-leach) or in tanks after leaching (carbon-in-pulp). With vats, the gold-bearing solution flows through columns of carbon.\n\nCarbon moves against the flow, so the freshest carbon meets the weakest solution. Screens keep carbon in place. Loaded carbon is washed, the gold is stripped from it (elution), and gold is recovered from the strip solution, usually by electrowinning, then smelted.\n\nCarbon fines that escape carry gold with them, so screens are checked and fines are recovered.",
+      "quiz": [
+        {"q": "What does activated carbon do?", "options": ["Catches dissolved gold from the solution", "Raises the pH", "Adds oxygen"], "answer": 0, "why": "Carbon adsorbs the gold-cyanide complex."},
+        {"q": "Taking gold off loaded carbon is called…", "options": ["Elution", "Agglomeration", "Grinding"], "answer": 0, "why": "Elution strips gold from carbon."},
+        {"q": "Why check the screens?", "options": ["Escaping carbon fines carry gold away", "They add cyanide", "They measure pH"], "answer": 0, "why": "Lost fine carbon means lost gold."}
+      ],
+      "task": {"text": "Put the four steps in order: leach, carbon catches gold, elution, electrowinning and smelting.", "goal": "Know the gold recovery chain.", "check": "drag-to-order; pass when correct"}
+    },
+    {
+      "n": 6, "id": "safety-and-environment", "title": "Safety, bunds and the environment",
+      "lessonSlugs": ["what-happens-when-a-leach-tank-leaks"],
+      "notes": "A tank or vat never stands alone. It sits on a sealed, lined base inside a bund, a wall that can hold more than the largest tank, often 110%. Monitoring wells downhill show early if solution is reaching groundwater.\n\nCyanide areas have gas detectors, signs, wash stations, an emergency plan and trained first responders. Nobody works alone, and nobody eats or drinks in the area.\n\nTailings are treated to destroy cyanide before they leave the plant, and stored safely. Never use mercury: it poisons people, water and fish for generations.",
+      "quiz": [
+        {"q": "How big should a bund be?", "options": ["More than the largest tank", "Half the tank", "Any size"], "answer": 0, "why": "It must hold a full tank spill, often 110%."},
+        {"q": "What do monitoring wells downhill do?", "options": ["Show early if solution reaches groundwater", "Store water", "Add oxygen"], "answer": 0, "why": "They catch a leak before it spreads."},
+        {"q": "What should happen to cyanide in tailings?", "options": ["Destroyed before tailings leave the plant", "Sent to the river", "Left as it is"], "answer": 0, "why": "Cyanide is destroyed (detox) before tailings are stored."}
+      ],
+      "task": {"text": "Safety check: pick every item a cyanide area must have.", "goal": "Know the safety basics.", "check": "multi-select: bund, lined base, gas detector, PPE, emergency plan, monitoring wells (correct); open drain to stream, working alone (wrong)"}
+    },
+    {
+      "n": 7, "id": "running-a-batch", "title": "Running and recording a batch",
+      "lessonSlugs": [],
+      "notes": "Every batch gets a record: date, ore source, tonnes, sample grade, lime and cyanide added, pH and cyanide checks each shift, dissolved oxygen, days, carbon used, gold recovered and tailings grade.\n\nCompare gold recovered with gold in the ore. If recovery is low, check the usual causes in order: ore too coarse, pH or cyanide off, low oxygen, too few days, or carbon losses. Change one thing at a time and record the result.\n\nGood records turn guesswork into a method, and they are what buyers, partners and lenders ask for.",
+      "quiz": [
+        {"q": "Why change one thing at a time?", "options": ["So you know what caused the result", "It is faster", "To use more cyanide"], "answer": 0, "why": "One change at a time shows cause and effect."},
+        {"q": "Recovery = ?", "options": ["Gold recovered ÷ gold in the ore", "Tonnes × days", "Cyanide ÷ lime"], "answer": 0, "why": "Recovery compares what you got with what was there."},
+        {"q": "Which is NOT part of a batch record?", "options": ["Shift pH checks", "Tailings grade", "The weather forecast for next month"], "answer": 2, "why": "Records track the batch's real inputs and results."}
+      ],
+      "task": {"text": "Final practice: reach the highest recovery you can with no danger flag and a cost index of 2 or less.", "goal": "Put it all together.", "check": "pass when recovery >= 0.80, no danger flag, cost index <= 2"}
+    }
+  ],
+  "finalExam": {
+    "questions": 15,
+    "drawFrom": "all module quizzes plus the extra questions below",
+    "extra": [
+      {"q": "Which three must meet at every grain of gold?", "options": ["Cyanide, oxygen and contact", "Mercury, water and heat", "Lime, salt and carbon"], "answer": 0, "why": "All three are needed for gold to dissolve."},
+      {"q": "Your recovery is low and pH is 9. What first?", "options": ["Raise pH with lime", "Add more cyanide", "Add mercury"], "answer": 0, "why": "Low pH is dangerous and loses cyanide."},
+      {"q": "The recovery curve is flat after day 18. What does that suggest?", "options": ["Extra days add little", "Add more days forever", "The gold is gone from the ore"], "answer": 0, "why": "Once the curve levels off, more time costs more than it earns."},
+      {"q": "Who may handle cyanide?", "options": ["Trained, authorised people in full PPE", "Anyone careful", "Visitors with gloves"], "answer": 0, "why": "Only trained, authorised people."},
+      {"q": "What does a bund protect?", "options": ["Soil and water from spills", "Gold from thieves", "Carbon from oxygen"], "answer": 0, "why": "It contains leaks."}
+    ]
+  }
+}

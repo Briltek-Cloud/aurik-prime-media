@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aurik X layout</title>
+<meta name="claude:search" content="Layout prototype of Aurik X, a gold value chain simulator. Pick a stage and difficulty, then run a leach shift on a live flowsheet: click tagged equipment, change setpoints, answer alarms and finish with a shift report. Black, gold and white control-room look, like an operator training simulator or a plant control screen.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0f0e;--panel:#191917;--line:#2c2b27;--ink:#f4f1ea;--mute:#a7a293;--gold:#E8B23A;--ok:#3FCF7A;--warn:#F2A33A;--bad:#FF5A3D;--blue:#58A6D6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;letter-spacing:.03em;margin:0;font-weight:700}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:#22211e;border-radius:8px;padding:8px 12px;min-height:40px}
+button:hover{border-color:var(--gold)}button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.gold{background:var(--gold);color:#121211;border-color:var(--gold);font-weight:600}
+.muted{color:var(--mute)}.small{font-size:13px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px 16px;border-bottom:1px solid var(--line);background:#121211;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:baseline;gap:8px}.brand h1{font-size:22px;color:var(--gold)}.brand span{font-size:12px;color:var(--mute)}
+.scen{flex:1;font-size:13px;color:var(--mute)}
+.clock{font-variant-numeric:tabular-nums;font-weight:600;font-size:18px}
+.ctl{display:flex;gap:6px}.ctl button{min-width:44px;padding:6px 10px}
+.ctl button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+</style>
+<header>
+  <div class="brand"><h1>Aurik X</h1><span>gold value chain simulator</span></div>
+  <div class="scen" id="scen">Process · Leach train · Operator</div>
+  <div class="clock" id="clock" aria-live="off">Shift 00:00 / 12:00</div>
+  <div class="ctl">
+    <button id="play" aria-label="Pause">❚❚</button>
+    <button id="sp1" aria-pressed="true">1×</button>
+    <button id="sp4" aria-pressed="false">4×</button>
+    <button id="setupBtn">Setup</button>
+  </div>
+</header>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.kpi{background:#141413;padding:10px 14px}.kpi b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:600}
+.kpi small{color:var(--mute);font-size:12px}.kpi.ok b{color:var(--ok)}.kpi.warn b{color:var(--warn)}.kpi.bad b{color:var(--bad)}
+</style>
+<section class="kpis" id="kpis" aria-label="Live plant figures"></section>
+
+<style>
+main{display:grid;grid-template-columns:260px minmax(0,1fr) 320px;gap:1px;background:var(--line);min-height:calc(100vh - 150px)}
+main>section{background:var(--bg);padding:14px}
+@media(max-width:1100px){main{grid-template-columns:minmax(0,1fr) 300px}.left{grid-column:1/-1;order:3}}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}.left{order:3}.right{order:2}}
+.sec h2{font-size:15px;color:var(--gold);margin-bottom:8px}
+.task{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.task i{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--mute);margin-top:2px}
+.task.done i{background:var(--ok);border-color:var(--ok)}.task.fail i{background:var(--bad);border-color:var(--bad)}
+.alarms{margin-top:18px}
+.alarm{padding:8px 10px;border-radius:8px;margin-bottom:6px;font-size:13px;border:1px solid var(--line)}
+.alarm.bad{border-color:var(--bad);background:#2a1310}.alarm.warn{border-color:var(--warn);background:#2a1e0d}.alarm.info{border-color:var(--blue);background:#0f1d26}
+.alarm b{display:block;font-size:13px}
+.hint{margin-top:18px;padding:10px;border:1px dashed var(--line);border-radius:8px;font-size:13px;color:var(--mute)}
+</style>
+<main>
+<section class="left sec">
+  <h2>Shift goals</h2>
+  <div id="tasks"></div>
+  <div class="alarms"><h2>Alarms</h2><div id="alarms" aria-live="polite"><p class="small muted">No active alarms.</p></div></div>
+  <div class="hint">Click any tagged equipment on the flowsheet to open its live panel. Hold pH, cyanide and oxygen in range, and keep the gold in the tanks.</div>
+</section>
+
+<style>
+.center{display:flex;flex-direction:column;gap:12px}
+.flow{background:#121211;border:1px solid var(--line);border-radius:12px;padding:6px;overflow-x:auto}
+.flow svg{width:100%;min-width:640px;height:auto;display:block}
+.eq{cursor:pointer}.eq:focus{outline:none}.eq:focus .box,.eq.sel .box{stroke:var(--gold);stroke-width:3}
+.box{fill:#22211e;stroke:#4a473f;stroke-width:1.5}
+.tag{font:600 12px Inter;fill:var(--ink)}.sub{font:11px Inter;fill:var(--mute)}
+.pipe{stroke:#5c5a52;stroke-width:4;fill:none}.air{stroke:var(--blue);stroke-width:2;stroke-dasharray:4 4;fill:none}
+.flowing{stroke-dasharray:10 8;animation:fl 1.2s linear infinite}@keyframes fl{to{stroke-dashoffset:-36}}
+.trend{background:#121211;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.trend h2{font-size:14px;color:var(--gold)}.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);flex-wrap:wrap}
+.legend span::before{content:"";display:inline-block;width:10px;height:3px;margin-right:5px;vertical-align:middle;background:var(--c)}
+#trend{width:100%;height:150px;display:block}
+</style>
+<section class="center">
+  <div class="flow" role="group" aria-label="Plant flowsheet">
+  <svg id="sheet" viewBox="0 0 900 430" aria-hidden="false">
+    <rect x="232" y="168" width="508" height="170" rx="10" fill="none" stroke="#6b5a2a" stroke-dasharray="8 6"/>
+    <text x="240" y="330" class="sub">Bund (holds 110% of largest tank)</text>
+    <path class="pipe" d="M120 290 H250"/><path class="pipe" id="p1" d="M330 250 H380 M460 250 H510 M590 250 H640 M720 250 H780 V300 H800"/>
+    <path class="pipe" d="M95 120 V200 H270 V210"/><path class="pipe" d="M195 120 V180 H300 V210"/>
+    <path class="air" id="airl" d="M470 105 V150 H290 V215 M420 150 V215 M550 150 V215 M680 150 V215"/>
+    <g id="eqs"></g>
+    <g id="carbon"></g>
+  </svg>
+  </div>
+  <div class="trend"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><h2>Trends</h2>
+    <div class="legend"><span style="--c:var(--gold)">Recovery %</span><span style="--c:var(--blue)">DO ×10</span><span style="--c:var(--ok)">pH ×8</span><span style="--c:#c97bd8">NaCN ppm ÷4</span></div></div>
+    <svg id="trend" viewBox="0 0 600 150" preserveAspectRatio="none" role="img" aria-label="Trend of recovery, oxygen, pH and cyanide over the shift"></svg>
+  </div>
+</section>
+
+<style>
+.right h2{font-size:17px;color:var(--ink)}.right .type{font-size:13px;color:var(--mute);margin:2px 0 10px}
+.rows{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:14px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.rows span:nth-child(even){font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+.state{display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:600}
+.s-run{background:#123222;color:var(--ok)}.s-stop{background:#2b2b2b;color:var(--mute)}.s-trip{background:#3a1410;color:var(--bad)}.s-warn{background:#3a2a10;color:var(--warn)}
+.ctrls{padding:12px 0;display:grid;gap:10px}.ctrls label{font-size:13px;color:var(--mute);display:flex;justify-content:space-between}
+input[type=range]{width:100%;accent-color:var(--gold);height:28px}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap}.note{font-size:12px;color:var(--mute);margin-top:8px}
+</style>
+<section class="right sec" id="panel" aria-live="polite"></section>
+</main>
+
+<style>
+.overlay{position:fixed;inset:0;background:rgba(8,8,7,.86);display:flex;align-items:flex-start;justify-content:center;padding:24px 14px;overflow:auto;z-index:20}
+.overlay[hidden]{display:none}
+.card{background:#161614;border:1px solid var(--line);border-radius:16px;max-width:880px;width:100%;padding:22px}
+.card h2{font-size:30px;color:var(--gold);line-height:1.1}.card h3{font-size:15px;margin:18px 0 8px;color:var(--ink)}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.st{text-align:left;padding:12px;border-radius:10px;min-height:88px}.st b{display:block;font-family:Cinzel,serif;font-size:16px}
+.st small{color:var(--mute);font-size:12px}.st[aria-pressed=true]{border-color:var(--gold);background:#2a2412}.st:disabled{opacity:.5;cursor:not-allowed}
+.opts{display:flex;gap:8px;flex-wrap:wrap}.opts button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.scenario{border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px}
+.report .big{font-size:44px;font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums}
+.bars div{display:grid;grid-template-columns:150px minmax(0,1fr) 70px;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars i{display:block;height:10px;border-radius:5px;background:var(--gold)}
+</style>
+<div class="overlay" id="setup">
+  <div class="card">
+    <h2>Aurik X</h2>
+    <p class="muted">Practise any stage of the gold value chain, or run it end to end. Pick what to train, then start your shift.</p>
+    <h3>1. Stage</h3>
+    <div class="stages" id="stages"></div>
+    <h3>2. Scenario</h3>
+    <div class="scenario"><b>Night shift on the leach train</b><br><span class="muted">Ground ore enters four leach tanks with carbon. Hold pH, cyanide and oxygen in range for 12 hours, handle whatever goes wrong, and keep the gold out of the tailings.</span></div>
+    <h3>3. Difficulty</h3>
+    <div class="opts" id="diffs"></div>
+    <p class="small muted" id="diffNote"></p>
+    <div class="btnrow" style="margin-top:16px"><button class="gold" id="start">Start shift</button></div>
+    <p class="note">Teaching model based on published leaching and carbon adsorption behaviour, simplified for training. Not a plant design tool. Costs shown are sample figures.</p>
+  </div>
+</div>
+<div class="overlay" id="report" hidden><div class="card report" id="repBody"></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const STAGES=[["find","Find","Sampling, grade, buy or walk away",0],["mine","Mine","Ore vs waste, dilution, haulage",0],["process","Process","Run a leach: pH, cyanide, oxygen",1],["recover","Recover","Carbon, elution, tailings losses",0],["value","Value","Weigh, assay, price, sell",0]];
+const DIFFS={Starter:"Plant starts in good shape, hints on, one fault.",Operator:"Plant starts off target, three faults during the shift.",Expert:"Poor start, hidden hints, five faults, tighter limits."};
+let stage="process",diff="Operator";
+$("stages").innerHTML=STAGES.map(([id,n,d,on])=>`<button class="st" data-s="${id}" aria-pressed="${id==="process"}" ${on?"":"disabled"}><b>${n}</b><small>${on?d:"Coming soon · "+d}</small></button>`).join("");
+$("diffs").innerHTML=Object.keys(DIFFS).map(d=>`<button data-d="${d}" aria-pressed="${d===diff}">${d}</button>`).join("");
+const setDiffNote=()=>$("diffNote").textContent=DIFFS[diff];setDiffNote();
+$("diffs").onclick=e=>{const b=e.target.closest("button");if(!b)return;diff=b.dataset.d;[...$("diffs").children].forEach(x=>x.setAttribute("aria-pressed",x===b));setDiffNote()};
+
+// equipment: tag, name, type, x, y, w, h
+const EQ={
+ "ORE":{n:"Ground ore feed",t:"Feed · 40 t/h, P80 grind",x:30,y:265,w:90,h:50},
+ "LF-101":{n:"Lime feeder",t:"Dosing · sets pH",x:55,y:60,w:80,h:60},
+ "CD-101":{n:"Cyanide dosing pump",t:"Dosing · sets free NaCN",x:155,y:60,w:80,h:60},
+ "AB-201":{n:"Air blower",t:"Rotating · aeration to all tanks",x:420,y:55,w:100,h:50},
+ "LT-101":{n:"Leach tank 1",t:"Agitated tank · 6 h",x:250,y:210,w:80,h:85},
+ "LT-102":{n:"Leach tank 2",t:"Agitated tank · carbon",x:380,y:210,w:80,h:85},
+ "LT-103":{n:"Leach tank 3",t:"Agitated tank · carbon",x:510,y:210,w:80,h:85},
+ "LT-104":{n:"Leach tank 4",t:"Agitated tank · carbon",x:640,y:210,w:80,h:85},
+ "P-102":{n:"Tailings pump",t:"Rotating · to detox",x:770,y:280,w:70,h:45},
+ "MW-1":{n:"Monitoring well",t:"Groundwater check · downhill",x:770,y:365,w:90,h:45}
+};
+let S,timer,speed=1,running=false,sel="LT-101",hist=[],alarms=[],log=[];
+function init(){
+ const bad=diff!=="Starter";
+ S={t:0,end:12,lime:bad?35:60,cnSet:bad?30:55,blower:bad?40:75,grind:bad?150:90,
+  pH:bad?9.8:10.7,cn:bad?140:300,DO:bad?4:7.2,ab:"run",lf:"run",p102:"run",leak:0,bund:0,carbonOK:true,grade:3.0,
+  gold:0,feedAu:0,cost:0,hcn:0,inc:0,faults:makeFaults(),done:{}};
+ hist=[];alarms=[];log=[];sel="LT-101";
+}
+function makeFaults(){const f={Starter:[[4,"grade"]],Operator:[[3,"grade"],[5.5,"blower"],[8.5,"lime"]],Expert:[[2,"grade"],[4,"blower"],[6,"lime"],[8,"leak"],[10,"carbon"]]};return f[diff].map(([t,k])=>({t,k,on:false}))}
+
+// ---- teaching model (first-order leach in tanks in series, simplified)
+function step(dt){
+ const s=S;
+ s.faults.forEach(f=>{if(!f.on&&s.t>=f.t){f.on=true;fire(f.k)}});
+ // pH: lime feeder sets equilibrium, lag ~0.5 h
+ const pHeq=s.lf==="run"?8.6+3.2*Math.pow(s.lime/100,.6):8.9;
+ s.pH+=(pHeq-s.pH)*Math.min(1,dt/0.5);
+ // DO: air blower, lag 0.2 h, max ~8.5 mg/L with air
+ const DOeq=s.ab==="run"?1.2+7.3*(s.blower/100):1.0;
+ s.DO+=(DOeq-s.DO)*Math.min(1,dt/0.2);
+ // free cyanide: dosing minus consumption; lost fast as HCN below pH ~9.5
+ const hcnLoss=s.pH<9.5?(9.5-s.pH)*0.6:0;
+ const CNeq=s.cnSet*6*(1-Math.min(.9,hcnLoss));
+ s.cn+=(CNeq-s.cn)*Math.min(1,dt/1);
+ s.hcn=s.pH<9.5?Math.min(1,(9.5-s.pH)*1.5):0;
+ // leach rate constant (per hour)
+ const fCN=(s.cn/(s.cn+80))/(300/380), fDO=(s.DO/(s.DO+2))/(8/10);
+ const fpH=s.pH>11.8?.85:s.pH<10?Math.max(.4,1-(10-s.pH)*.5):1;
+ const k=0.32*Math.min(1.25,fCN)*Math.min(1.15,fDO)*fpH*(90/s.grind)**.5;
+ const xmax=s.grind<=75?.97:s.grind<=106?.95:s.grind<=150?.9:.82;
+ let un=1;const tau=6,tanks=[];for(let i=0;i<4;i++){un/=1+k*tau;tanks.push(1-un)}
+ const leached=xmax*(1-un);
+ const capture=s.carbonOK?0.985:0.93;
+ const leakLoss=s.leak?0.04:0;
+ s.rec=Math.max(0,leached*capture-leakLoss);s.tanks=tanks;
+ const tph=s.p102==="run"?40:0;
+ const au=tph*s.grade*dt; s.feedAu+=au; s.gold+=au*s.rec;
+ // sample costs (USD): NaCN, lime, power
+ s.cost+=dt*(tph*(0.00012*s.cn)*3.1+tph*s.lime*0.004*0.25+ (s.ab==="run"?s.blower*0.9:0)*0.12);
+ if(s.leak){s.bund=Math.min(100,s.bund+dt*18)}
+ if(s.hcn>.3||s.bund>60){s.inc+=dt}
+ s.t+=dt;
+ checkAlarms();
+}
+function fire(k){const s=S;
+ if(k==="grade"){s.grade=4.6;addLog("Feed grade rose to 4.6 g/t: more gold in, more cyanide needed.")}
+ if(k==="blower"){s.ab="trip";addLog("AB-201 tripped on high motor temperature. Oxygen is falling.")}
+ if(k==="lime"){s.lf="trip";addLog("LF-101 blocked. pH will drift down.")}
+ if(k==="leak"){s.leak=1;addLog("Level dropping in LT-103: possible leak into the bund.")}
+ if(k==="carbon"){s.carbonOK=false;addLog("Interstage screen on LT-104 worn: carbon fines escaping.")}
+}
+function addLog(m){log.push([S.t,m])}
+function checkAlarms(){const s=S,a=[];
+ if(s.hcn>0)a.push(["bad","HCN gas risk","pH "+s.pH.toFixed(1)+" is below 9.5. Raise lime before anything else."]);
+ if(s.ab==="trip")a.push(["bad","AB-201 tripped","Aeration stopped. Reset and restart the blower."]);
+ if(s.lf==="trip")a.push(["warn","LF-101 blocked","Lime not feeding. Clear the blockage."]);
+ if(s.leak)a.push(["bad","LT-103 leak","Bund level "+Math.round(s.bund)+"%. Isolate the tank and transfer."]);
+ if(!s.carbonOK)a.push(["warn","Carbon fines in tailings","Replace the LT-104 screen."]);
+ if(s.DO<5&&s.ab==="run")a.push(["warn","Low dissolved oxygen",s.DO.toFixed(1)+" mg/L slows leaching. Raise air."]);
+ if(s.cn<180)a.push(["warn","Low free cyanide",Math.round(s.cn)+" ppm. Gold dissolves slowly."]);
+ if(s.cn>500)a.push(["info","High free cyanide",Math.round(s.cn)+" ppm costs more and barely adds gold."]);
+ alarms=a;
+}
+
+// ---- rendering
+const STC={run:"s-run",trip:"s-trip",stop:"s-stop"};
+function eqState(tag){const s=S;
+ if(tag==="AB-201")return s.ab;if(tag==="LF-101")return s.lf;if(tag==="P-102")return s.p102;
+ if(tag==="LT-103"&&s.leak)return "trip";if(tag==="LT-104"&&!s.carbonOK)return "warn";return "run"}
+function drawSheet(){
+ $("eqs").innerHTML=Object.entries(EQ).map(([tag,e])=>{const st=eqState(tag);const col=st==="trip"?"var(--bad)":st==="warn"?"var(--warn)":"var(--ok)";
+  return `<g class="eq${tag===sel?" sel":""}" data-tag="${tag}" tabindex="0" role="button" aria-label="${tag} ${e.n}">
+  <rect class="box" x="${e.x}" y="${e.y}" width="${e.w}" height="${e.h}" rx="${tag.startsWith("LT")?14:8}"/>
+  <circle cx="${e.x+e.w-10}" cy="${e.y+10}" r="5" fill="${col}"/>
+  <text class="tag" x="${e.x+8}" y="${e.y+18}">${tag}</text><text class="sub" x="${e.x+8}" y="${e.y+34}">${e.n.split(" ").slice(0,2).join(" ")}</text></g>`}).join("");
+ const s=S;let c="";["LT-102","LT-103","LT-104"].forEach((t,i)=>{const e=EQ[t];for(let j=0;j<7;j++)c+=`<circle cx="${e.x+14+j*9}" cy="${e.y+62+(j%2)*8}" r="3" fill="#111" stroke="#555"/>`});
+ $("carbon").innerHTML=c;
+ $("p1").classList.toggle("flowing",running&&s.p102==="run");$("airl").style.opacity=s.ab==="run"?1:.25;
+}
+function kpi(label,val,cls,sub){return `<div class="kpi ${cls}"><small>${label}</small><b>${val}</b><small>${sub}</small></div>`}
+function drawKpis(){const s=S,r=(s.rec||0)*100;
+ $("kpis").innerHTML=
+  kpi("Recovery",r.toFixed(1)+"%",r>=90?"ok":r>=80?"warn":"bad","target 90%+")+
+  kpi("Gold recovered",(s.gold).toFixed(0)+" g","",(s.feedAu).toFixed(0)+" g fed")+
+  kpi("pH",s.pH.toFixed(2),s.pH<9.5?"bad":s.pH<10.2||s.pH>11.6?"warn":"ok","10.5 to 11")+
+  kpi("Free NaCN",Math.round(s.cn)+" ppm",s.cn<180?"warn":s.cn>500?"warn":"ok","200 to 350")+
+  kpi("Dissolved O₂",s.DO.toFixed(1)+" mg/L",s.DO<5?"warn":"ok","6+ with air")+
+  kpi("Reagent + power","$"+s.cost.toFixed(0),"","sample costs")+
+  kpi("Safety",s.inc>0?"Incident":"Clear",s.inc>0?"bad":"ok",s.inc>0?(s.inc*60).toFixed(0)+" min unsafe":"no incidents");
+ const h=Math.floor(s.t),m=Math.floor((s.t-h)*60);$("clock").textContent=`Shift ${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")} / 12:00`;
+}
+const GOALS=[["Keep pH 10.5 to 11 (never below 9.5)",s=>s.pH>=10.3&&s.pH<=11.3],["Free cyanide 200 to 350 ppm",s=>s.cn>=200&&s.cn<=360],["Dissolved oxygen 6 mg/L or more",s=>s.DO>=6],["Recovery 90% or more",s=>(s.rec||0)>=.9],["No safety incidents all shift",s=>s.inc===0]];
+function drawTasks(){$("tasks").innerHTML=GOALS.map(([g,f])=>{const ok=f(S);return `<div class="task ${ok?"done":S.t>1?"fail":""}"><i></i><span>${g}</span></div>`}).join("")}
+function drawAlarms(){$("alarms").innerHTML=alarms.length?alarms.map(([c,t,d])=>`<div class="alarm ${c}"><b>${t}</b>${d}</div>`).join(""):'<p class="small muted">No active alarms.</p>'}
+function row(a,b){return `<span>${a}</span><span>${b}</span>`}
+function drawPanel(){const s=S,e=EQ[sel],st=eqState(sel);let rows="",ctl="";
+ const stTxt={run:"Running",trip:sel.startsWith("LT")?"Leaking":"Tripped",warn:"Warning",stop:"Stopped"}[st];
+ if(sel==="ORE"){rows=row("Feed rate",(s.p102==="run"?40:0)+" t/h")+row("Head grade",s.grade.toFixed(1)+" g/t")+row("Grind P80",s.grind+" µm");
+  ctl=slider("grind","Grind P80 (µm, finer = faster, costs mill power)",75,300,s.grind)}
+ if(sel==="LF-101"){rows=row("State",`<span class="state ${STC[s.lf]}">${stTxt}</span>`)+row("Output",s.lime+" %")+row("Pulp pH",s.pH.toFixed(2));
+  ctl=slider("lime","Lime feed (%)",0,100,s.lime)+(s.lf==="trip"?`<div class="btnrow"><button data-act="clearLime" class="gold">Clear blockage</button></div>`:"")}
+ if(sel==="CD-101"){rows=row("Dosing",s.cnSet+" %")+row("Free NaCN",Math.round(s.cn)+" ppm")+row("HCN risk",s.hcn>0?"YES":"No");
+  ctl=slider("cnSet","Cyanide dosing (%)",0,100,s.cnSet)}
+ if(sel==="AB-201"){rows=row("State",`<span class="state ${STC[s.ab]}">${stTxt}</span>`)+row("Output",s.blower+" %")+row("Dissolved O₂",s.DO.toFixed(1)+" mg/L")+row("Motor temp",s.ab==="trip"?"High (tripped)":"Normal");
+  ctl=slider("blower","Air (%)",0,100,s.blower)+`<div class="btnrow">${s.ab==="trip"?'<button data-act="resetAB" class="gold">Reset &amp; start</button>':'<button data-act="stopAB">Stop</button>'}</div>`}
+ if(sel.startsWith("LT")){const i=+sel.slice(-1)-1;rows=row("State",`<span class="state ${st==="trip"?"s-trip":st==="warn"?"s-warn":"s-run"}">${stTxt}</span>`)+row("Gold dissolved so far",((s.tanks?s.tanks[i]:0)*100).toFixed(0)+" %")+row("pH",s.pH.toFixed(2))+row("Free NaCN",Math.round(s.cn)+" ppm")+row("Dissolved O₂",s.DO.toFixed(1)+" mg/L")+row("Carbon",i>0?(sel==="LT-104"&&!s.carbonOK?"Screen worn":"In tank"):"None");
+  if(sel==="LT-103"&&s.leak)ctl=`<div class="btnrow"><button data-act="isolate" class="gold">Isolate &amp; transfer</button></div>`;
+  if(sel==="LT-104"&&!s.carbonOK)ctl=`<div class="btnrow"><button data-act="screen" class="gold">Replace screen</button></div>`}
+ if(sel==="P-102"){rows=row("State",`<span class="state ${STC[s.p102]}">${stTxt}</span>`)+row("Flow",(s.p102==="run"?40:0)+" t/h")+row("Bund level",Math.round(s.bund)+" %");
+  ctl=`<div class="btnrow"><button data-act="p102">${s.p102==="run"?"Stop":"Start"}</button></div>`}
+ if(sel==="MW-1"){rows=row("Last sample",s.bund>40?"Cyanide detected":"Clean")+row("Bund level",Math.round(s.bund)+" %")}
+ $("panel").innerHTML=`<h2>${sel} · ${e.n}</h2><div class="type">${e.t}</div><div class="rows">${rows}</div><div class="ctrls">${ctl||'<span class="small muted">No controls on this equipment.</span>'}</div><p class="note">Values from a simplified teaching model.</p>`;
+}
+function slider(k,label,min,max,v){return `<div><label for="r-${k}"><span>${label}</span><b id="v-${k}">${v}</b></label><input type="range" id="r-${k}" data-k="${k}" min="${min}" max="${max}" step="1" value="${v}"></div>`}
+function drawTrend(){const W=600,H=150,svg=$("trend");if(hist.length<2){svg.innerHTML="";return}
+ const x=t=>t/12*W,line=(f,c)=>`<polyline fill="none" stroke="${c}" stroke-width="2" points="${hist.map(h=>x(h.t).toFixed(1)+","+(H-Math.max(0,Math.min(100,f(h)))/100*H).toFixed(1)).join(" ")}"/>`;
+ svg.innerHTML=`<line x1="0" x2="${W}" y1="${H-.9*H}" y2="${H-.9*H}" stroke="#3a3830" stroke-dasharray="4 4"/>`+line(h=>h.rec*100,"var(--gold)")+line(h=>h.DO*10,"var(--blue)")+line(h=>h.pH*8,"var(--ok)")+line(h=>h.cn/4,"#c97bd8")}
+function render(){drawKpis();drawSheet();drawTasks();drawAlarms();drawTrend()}
+function tick(){const dt=0.05*speed;step(dt);if(Math.round(S.t*20)%4===0)hist.push({t:S.t,rec:S.rec||0,DO:S.DO,pH:S.pH,cn:S.cn});render();
+ if(document.activeElement?.type!=="range")drawPanel();
+ if(S.t>=S.end)finish()}
+function setRun(r){running=r;clearInterval(timer);if(r)timer=setInterval(tick,500);$("play").textContent=r?"❚❚":"▶";$("play").setAttribute("aria-label",r?"Pause":"Play")}
+function finish(){setRun(false);const s=S,r=(s.rec||0)*100,goals=GOALS.map(([g,f])=>[g,f(s)]);
+ const value=s.gold/31.1035*2600; // sample gold price USD/oz
+ const score=Math.max(0,Math.round(r*6+goals.filter(g=>g[1]).length*60-s.inc*120-s.cost/50));
+ $("repBody").innerHTML=`<h2>Shift report</h2><p class="muted">Process · Leach train · ${diff}</p><div class="big">${score}</div><p class="muted">shift score</p>
+ <div class="bars">${[["Recovery",r,r.toFixed(1)+"%"],["Gold recovered",Math.min(100,s.gold/s.feedAu*100||0),s.gold.toFixed(0)+" g"],["Value (sample price)",Math.min(100,value/ (value+s.cost)*100||0),"$"+value.toFixed(0)],["Reagent + power",Math.min(100,s.cost/ (value+s.cost)*100||0),"$"+s.cost.toFixed(0)]].map(([a,p,b])=>`<div><span>${a}</span><i style="width:${p.toFixed(0)}%"></i><b>${b}</b></div>`).join("")}</div>
+ <h3>Goals</h3>${goals.map(([g,ok])=>`<div class="task ${ok?"done":"fail"}"><i></i><span>${g}</span></div>`).join("")}
+ <h3>What happened</h3>${log.length?log.map(([t,m])=>`<p class="small"><b>${String(Math.floor(t)).padStart(2,"0")}:${String(Math.floor((t%1)*60)).padStart(2,"0")}</b> ${m}</p>`).join(""):'<p class="small muted">A quiet shift.</p>'}
+ <div class="btnrow" style="margin-top:14px"><button class="gold" id="again">Run again</button><button id="toSetup">Change setup</button></div>
+ <p class="note">Next in the full product: Aurik AI debrief, earned skill badge, and saved results in Prime.</p>`;
+ $("report").hidden=false;$("again").onclick=()=>{$("report").hidden=true;start()};$("toSetup").onclick=()=>{$("report").hidden=true;$("setup").hidden=false}}
+function start(){init();$("scen").textContent=`Process · Leach train · ${diff}`;$("setup").hidden=true;render();drawPanel();setRun(true)}
+
+// ---- events
+$("start").onclick=start;$("setupBtn").onclick=()=>{setRun(false);$("setup").hidden=false};
+$("play").onclick=()=>setRun(!running);
+$("sp1").onclick=()=>{speed=1;$("sp1").setAttribute("aria-pressed",true);$("sp4").setAttribute("aria-pressed",false)};
+$("sp4").onclick=()=>{speed=4;$("sp4").setAttribute("aria-pressed",true);$("sp1").setAttribute("aria-pressed",false)};
+const pick=e=>{const g=e.target.closest(".eq");if(!g)return;sel=g.dataset.tag;drawSheet();drawPanel()};
+$("eqs").addEventListener("click",pick);$("eqs").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(e)}});
+$("panel").addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;S[k]=+e.target.value;$("v-"+k).textContent=e.target.value});
+$("panel").addEventListener("change",()=>drawPanel());
+$("panel").addEventListener("click",e=>{const a=e.target.dataset.act;if(!a)return;const s=S;
+ if(a==="clearLime"){s.lf="run";addLog("LF-101 cleared.")}
+ if(a==="resetAB"){s.ab="run";addLog("AB-201 reset and restarted.")}
+ if(a==="stopAB"){s.ab="trip";addLog("AB-201 stopped by operator.")}
+ if(a==="isolate"){s.leak=0;s.bund=Math.max(0,s.bund-30);addLog("LT-103 isolated, contents transferred, bund pumped back.")}
+ if(a==="screen"){s.carbonOK=true;addLog("LT-104 screen replaced.")}
+ if(a==="p102"){s.p102=s.p102==="run"?"stop":"run";addLog("P-102 "+(s.p102==="run"?"started":"stopped")+".")}
+ checkAlarms();render();drawPanel()});
+init();render();drawPanel();
+}
+</script>
+</body>
+</html>

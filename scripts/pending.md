@@ -10,6 +10,10 @@ Queued: French (EN/FR/SW dropdown) · old-brand clean-up · Learn page intro wit
 - Change Instagram and TikTok bio link to aurikprime.com/learn (after publishing).
 - Polar: create the Aurik Prime organisation, verify, payout account; set prices (skills, Academy, membership). Then Claude creates products, checkout links, webhook.
 
+## Next website update (agreed 31 Dec)
+- Add free Trackers under Tools (record-keeping used day to day, e.g. Vat Leaching / batch tracker).
+- Brand structure: Learn (Lessons, Skills, Courses) · Tools (calculators + trackers) · Aurik X simulator (name: Aurik X or AurikSIM, not final) · Aurik Mentor AI coach (later) · Aurik Labs research · Shop · Membership · Community; all on the 5 stages.
+
 ## Parked / later
 - Skill end card on videos: CTA spoken by Tekena with enough time to read (see decisions.md).
 - AI learning module paid with credits (adaptive, per stage).

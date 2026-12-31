@@ -4,8 +4,8 @@
  "totals": {
   "courses": 5,
   "modules": 26,
-  "lessons": 104,
-  "published": 6
+  "lessons": 105,
+  "published": 7
  },
  "courses": [
   {
@@ -282,6 +282,11 @@
       {
        "title": "Testing free cyanide",
        "status": "coming-soon"
+      },
+      {
+       "title": "Three checks every shift",
+       "status": "published",
+       "slug": "three-leach-checks-every-shift"
       }
      ]
     },

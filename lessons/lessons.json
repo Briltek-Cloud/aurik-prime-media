@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "note": "Public lesson feed for aurikprime.com/learn. One entry per daily short. The site shows only lessons whose date is today or earlier (Africa/Dar_es_Salaam).",
   "series": [
     {
@@ -310,7 +310,7 @@
       ],
       "shareLine": "Lime first, cyanide second. Send this to the person who doses your tanks.",
       "video": "https://raw.githubusercontent.com/Briltek-Cloud/aurik-prime-media/main/videos/2026-12/2026-12-31-why-cyanide-needs-a-high-ph.mp4",
-      "youtube": null,
+      "youtube": "https://www.youtube.com/shorts/3pGA5t5LbU4",
       "tool": {
         "slug": "vat-leach-simulator",
         "label": "Run a safe leach in the simulator"
@@ -348,6 +348,59 @@
         }
       ],
       "skill": "cyanide-control"
+    },
+    {
+      "slug": "three-leach-checks-every-shift",
+      "date": "2027-01-01",
+      "series": "leach-tank",
+      "part": null,
+      "title": "Which 3 checks protect your gold every shift?",
+      "summary": "Three quick checks keep a leach plant safe and stop gold walking out unseen. Check the pH, check the oxygen in every tank, and assay your tailings.",
+      "keyPoints": [
+        "Keep the leach at about pH 10 to 11 and add lime before cyanide, so the cyanide stays dissolved instead of turning into deadly gas.",
+        "Gold will not dissolve in cyanide without oxygen, so check the air in every tank.",
+        "Assay your tailings: gold lost there is gold you never see.",
+        "Three checks every shift: safer people, more gold."
+      ],
+      "shareLine": "Three checks, every shift: pH, oxygen, tailings. Send this to your shift team for the new year.",
+      "video": "https://raw.githubusercontent.com/Briltek-Cloud/aurik-prime-media/main/videos/2027-01/2027-01-01-three-leach-checks-every-shift.mp4",
+      "youtube": null,
+      "tool": {
+        "slug": "leach-progress-checker",
+        "label": "Check your leach progress"
+      },
+      "quiz": [
+        {
+          "q": "What pH should a cyanide leach be kept at?",
+          "options": [
+            "About 7",
+            "About 10 to 11",
+            "About 4"
+          ],
+          "answer": 1,
+          "why": "At about pH 10 to 11 the cyanide stays dissolved and keeps working on the gold."
+        },
+        {
+          "q": "Why check the air in every leach tank?",
+          "options": [
+            "Gold won't dissolve without oxygen",
+            "Air cools the tank",
+            "Air removes the cyanide"
+          ],
+          "answer": 0,
+          "why": "Cyanide needs dissolved oxygen to dissolve gold, so low air means slow leaching."
+        },
+        {
+          "q": "Why assay your tailings?",
+          "options": [
+            "To find gold you are losing",
+            "To measure the water level",
+            "To count the trucks"
+          ],
+          "answer": 0,
+          "why": "Tailings assays show how much gold is leaving the plant unseen, so you can fix the cause."
+        }
+      ]
     }
   ]
 }

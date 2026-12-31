@@ -1,609 +1,609 @@
 {
- "title": "Aurik Prime Academy curriculum",
- "structure": "Course (stage of the gold value chain) → Module → Lesson. Published lessons link to their lesson page; the rest are Coming soon.",
- "totals": {
-  "courses": 5,
-  "modules": 26,
-  "lessons": 105,
-  "published": 7
- },
- "courses": [
-  {
-   "id": "find",
-   "n": 1,
-   "title": "Find",
-   "about": "Know what ground and material are worth before you spend money on them.",
-   "modules": [
-    {
-     "title": "How gold deposits form",
-     "lessons": [
-      {
-       "title": "Where gold comes from",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Primary reefs and veins",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Alluvial and eluvial gold",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Reading rocks that carry gold",
-       "status": "coming-soon"
-      }
-     ]
-    },
-    {
-     "title": "Prospecting the right ground",
-     "lessons": [
-      {
-       "title": "Reading maps and old workings",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Pitting and trenching",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Panning a sample properly",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Licences and permits you need",
-       "status": "coming-soon"
-      }
-     ]
-    },
-    {
-     "title": "Stop bad samples costing you money",
-     "lessons": [
-      {
-       "title": "Why most samples lie",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Taking a representative sample",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Splitting and bagging samples",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Chain of custody",
-       "status": "coming-soon"
-      }
-     ]
-    },
-    {
-     "title": "Know the grade before you pay",
-     "lessons": [
-      {
-       "title": "What grade (g/t) really means",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Fire assay vs quick tests",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Reading a lab report",
-       "status": "coming-soon"
-      },
-      {
-       "title": "From grade to value per tonne",
-       "status": "coming-soon"
-      }
-     ]
-    },
-    {
-     "title": "Deciding if it pays",
-     "lessons": [
-      {
-       "title": "Contained gold vs recoverable gold",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Cost per tonne, step by step",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Break-even grade",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Go or walk away",
-       "status": "coming-soon"
-      }
-     ]
-    }
-   ]
+  "title": "Aurik Prime Academy curriculum",
+  "structure": "Course (stage of the gold value chain) → Module → Lesson. Published lessons link to their lesson page; the rest are Coming soon.",
+  "totals": {
+    "courses": 5,
+    "modules": 26,
+    "lessons": 105,
+    "published": 7
   },
-  {
-   "id": "mine",
-   "n": 2,
-   "title": "Mine",
-   "about": "Get ore out safely without losing value to dilution, delays or accidents.",
-   "modules": [
+  "courses": [
     {
-     "title": "Planning a small mine",
-     "lessons": [
-      {
-       "title": "Open pit or underground?",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Laying out a safe pit",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Equipment that fits your scale",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Daily production targets",
-       "status": "coming-soon"
-      }
-     ]
+      "id": "find",
+      "n": 1,
+      "title": "Exploration",
+      "about": "Know what ground and material are worth before you spend money on them.",
+      "modules": [
+        {
+          "title": "How gold deposits form",
+          "lessons": [
+            {
+              "title": "Where gold comes from",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Primary reefs and veins",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Alluvial and eluvial gold",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Reading rocks that carry gold",
+              "status": "coming-soon"
+            }
+          ]
+        },
+        {
+          "title": "Prospecting the right ground",
+          "lessons": [
+            {
+              "title": "Reading maps and old workings",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Pitting and trenching",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Panning a sample properly",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Licences and permits you need",
+              "status": "coming-soon"
+            }
+          ]
+        },
+        {
+          "title": "Stop bad samples costing you money",
+          "lessons": [
+            {
+              "title": "Why most samples lie",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Taking a representative sample",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Splitting and bagging samples",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Chain of custody",
+              "status": "coming-soon"
+            }
+          ]
+        },
+        {
+          "title": "Know the grade before you pay",
+          "lessons": [
+            {
+              "title": "What grade (g/t) really means",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Fire assay vs quick tests",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Reading a lab report",
+              "status": "coming-soon"
+            },
+            {
+              "title": "From grade to value per tonne",
+              "status": "coming-soon"
+            }
+          ]
+        },
+        {
+          "title": "Deciding if it pays",
+          "lessons": [
+            {
+              "title": "Contained gold vs recoverable gold",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Cost per tonne, step by step",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Break-even grade",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Go or walk away",
+              "status": "coming-soon"
+            }
+          ]
+        }
+      ]
     },
     {
-     "title": "Prevent pit-wall shutdowns",
-     "lessons": [
-      {
-       "title": "Why pit walls fail",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Benches and safe slopes",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Water in the pit",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Daily wall inspection",
-       "status": "coming-soon"
-      }
-     ]
+      "id": "mine",
+      "n": 2,
+      "title": "Mining",
+      "about": "Get ore out safely without losing value to dilution, delays or accidents.",
+      "modules": [
+        {
+          "title": "Planning a small mine",
+          "lessons": [
+            {
+              "title": "Open pit or underground?",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Laying out a safe pit",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Equipment that fits your scale",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Daily production targets",
+              "status": "coming-soon"
+            }
+          ]
+        },
+        {
+          "title": "Prevent pit-wall shutdowns",
+          "lessons": [
+            {
+              "title": "Why pit walls fail",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Benches and safe slopes",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Water in the pit",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Daily wall inspection",
+              "status": "coming-soon"
+            }
+          ]
+        },
+        {
+          "title": "Keep ore and waste apart",
+          "lessons": [
+            {
+              "title": "What dilution costs you",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Marking ore boundaries",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Grade control on the bench",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Stockpiling by grade",
+              "status": "coming-soon"
+            }
+          ]
+        },
+        {
+          "title": "Cut haulage and fuel waste",
+          "lessons": [
+            {
+              "title": "Cost per trip",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Shorter, safer haul roads",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Loading trucks right",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Tracking fuel use",
+              "status": "coming-soon"
+            }
+          ]
+        },
+        {
+          "title": "Mine safety basics",
+          "lessons": [
+            {
+              "title": "Protective gear that matters",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Explosives: leave it to licensed blasters",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Emergency response plan",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Closing and rehabilitating a pit",
+              "status": "coming-soon"
+            }
+          ]
+        }
+      ]
     },
     {
-     "title": "Keep ore and waste apart",
-     "lessons": [
-      {
-       "title": "What dilution costs you",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Marking ore boundaries",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Grade control on the bench",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Stockpiling by grade",
-       "status": "coming-soon"
-      }
-     ]
+      "id": "process",
+      "n": 3,
+      "title": "Processing",
+      "about": "Dissolve the gold without wasting reagents or risking people and land.",
+      "modules": [
+        {
+          "title": "Preparing ore",
+          "lessons": [
+            {
+              "title": "Crushing and grinding basics",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Why particle size matters",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Agglomeration for vat leaching",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Loading a vat evenly",
+              "status": "coming-soon"
+            }
+          ]
+        },
+        {
+          "title": "Stop losing gold in the leach",
+          "lessons": [
+            {
+              "title": "How a liquid dissolves solid gold",
+              "status": "published",
+              "slug": "how-cyanide-dissolves-gold"
+            },
+            {
+              "title": "Does more cyanide mean more gold?",
+              "status": "published",
+              "slug": "does-more-cyanide-mean-more-gold"
+            },
+            {
+              "title": "Why cyanide needs a high pH",
+              "status": "published",
+              "slug": "why-cyanide-needs-a-high-ph"
+            },
+            {
+              "title": "Testing free cyanide",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Three checks every shift",
+              "status": "published",
+              "slug": "three-leach-checks-every-shift"
+            }
+          ]
+        },
+        {
+          "title": "Fix an oxygen-starved leach",
+          "lessons": [
+            {
+              "title": "Why gold needs oxygen to dissolve",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Measuring dissolved oxygen",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Aeration that works",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Signs your leach is starved",
+              "status": "coming-soon"
+            }
+          ]
+        },
+        {
+          "title": "Cut cyanide and lime spend",
+          "lessons": [
+            {
+              "title": "Lab tests before you dose",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Dosing by numbers",
+              "status": "coming-soon"
+            },
+            {
+              "title": "What eats your cyanide",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Tracking reagent use",
+              "status": "coming-soon"
+            }
+          ]
+        },
+        {
+          "title": "Stop leaching longer than it pays",
+          "lessons": [
+            {
+              "title": "Reading a leach curve",
+              "status": "coming-soon"
+            },
+            {
+              "title": "When to stop a batch",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Bottle-roll tests",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Time is money",
+              "status": "coming-soon"
+            }
+          ]
+        },
+        {
+          "title": "Stop leaks before they cost you",
+          "lessons": [
+            {
+              "title": "What happens when a leach tank leaks",
+              "status": "published",
+              "slug": "what-happens-when-a-leach-tank-leaks"
+            },
+            {
+              "title": "Liners and bunds",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Daily leak checks",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Spill response",
+              "status": "coming-soon"
+            }
+          ]
+        }
+      ]
     },
     {
-     "title": "Cut haulage and fuel waste",
-     "lessons": [
-      {
-       "title": "Cost per trip",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Shorter, safer haul roads",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Loading trucks right",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Tracking fuel use",
-       "status": "coming-soon"
-      }
-     ]
+      "id": "recover",
+      "n": 4,
+      "title": "Refining",
+      "about": "Capture the dissolved gold so it doesn't leave with the carbon or the tailings.",
+      "modules": [
+        {
+          "title": "Carbon basics",
+          "lessons": [
+            {
+              "title": "How activated carbon catches gold",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Choosing and sizing carbon",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Carbon in columns and tanks",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Measuring carbon loading",
+              "status": "coming-soon"
+            }
+          ]
+        },
+        {
+          "title": "Stop gold escaping with your carbon",
+          "lessons": [
+            {
+              "title": "Fine carbon losses",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Screens and their care",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Carbon handling and security",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Counting what you recover",
+              "status": "coming-soon"
+            }
+          ]
+        },
+        {
+          "title": "Elution and smelting",
+          "lessons": [
+            {
+              "title": "What elution does",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Electrowinning simply explained",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Smelting to doré",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Using licensed elution plants",
+              "status": "coming-soon"
+            }
+          ]
+        },
+        {
+          "title": "Find the gold you are throwing away",
+          "lessons": [
+            {
+              "title": "Sampling tailings",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Reading tailings assays",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Where losses come from",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Fixing the biggest leak first",
+              "status": "coming-soon"
+            }
+          ]
+        },
+        {
+          "title": "Decide when re-treating tailings pays",
+          "lessons": [
+            {
+              "title": "Grade, volume and cost",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Re-treat or leave it",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Safe tailings storage",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Detoxifying cyanide",
+              "status": "coming-soon"
+            }
+          ]
+        }
+      ]
     },
     {
-     "title": "Mine safety basics",
-     "lessons": [
-      {
-       "title": "Protective gear that matters",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Explosives: leave it to licensed blasters",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Emergency response plan",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Closing and rehabilitating a pit",
-       "status": "coming-soon"
-      }
-     ]
+      "id": "value",
+      "n": 5,
+      "title": "Marketing",
+      "about": "Get full value when you weigh, test, price and sell gold.",
+      "modules": [
+        {
+          "title": "Never pay for fool's gold",
+          "lessons": [
+            {
+              "title": "Why gold never rusts",
+              "status": "published",
+              "slug": "why-gold-never-rusts"
+            },
+            {
+              "title": "Fool's gold vs real gold",
+              "status": "published",
+              "slug": "fools-gold-vs-real-gold"
+            },
+            {
+              "title": "Simple field tests",
+              "status": "coming-soon"
+            },
+            {
+              "title": "When to get a lab test",
+              "status": "coming-soon"
+            }
+          ]
+        },
+        {
+          "title": "Weigh it right",
+          "lessons": [
+            {
+              "title": "Grams, ounces and troy ounces",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Checking a scale",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Weighing doré and dust",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Recording every weight",
+              "status": "coming-soon"
+            }
+          ]
+        },
+        {
+          "title": "Know your gold's true purity",
+          "lessons": [
+            {
+              "title": "What 999.9 means",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Karats and fineness",
+              "status": "coming-soon"
+            },
+            {
+              "title": "XRF and fire assay",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Purity disputes",
+              "status": "coming-soon"
+            }
+          ]
+        },
+        {
+          "title": "Know your gold's true price",
+          "lessons": [
+            {
+              "title": "How the gold price is set",
+              "status": "coming-soon"
+            },
+            {
+              "title": "From world price to your price",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Royalties and taxes",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Selling through official channels",
+              "status": "coming-soon"
+            }
+          ]
+        },
+        {
+          "title": "Weigh and test before you sell",
+          "lessons": [
+            {
+              "title": "A safe selling routine",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Paperwork and receipts",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Spotting bad deals",
+              "status": "coming-soon"
+            },
+            {
+              "title": "Keeping records for your business",
+              "status": "coming-soon"
+            }
+          ]
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "process",
-   "n": 3,
-   "title": "Process",
-   "about": "Dissolve the gold without wasting reagents or risking people and land.",
-   "modules": [
-    {
-     "title": "Preparing ore",
-     "lessons": [
-      {
-       "title": "Crushing and grinding basics",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Why particle size matters",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Agglomeration for vat leaching",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Loading a vat evenly",
-       "status": "coming-soon"
-      }
-     ]
-    },
-    {
-     "title": "Stop losing gold in the leach",
-     "lessons": [
-      {
-       "title": "How a liquid dissolves solid gold",
-       "status": "published",
-       "slug": "how-cyanide-dissolves-gold"
-      },
-      {
-       "title": "Does more cyanide mean more gold?",
-       "status": "published",
-       "slug": "does-more-cyanide-mean-more-gold"
-      },
-      {
-       "title": "Why cyanide needs a high pH",
-       "status": "published",
-       "slug": "why-cyanide-needs-a-high-ph"
-      },
-      {
-       "title": "Testing free cyanide",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Three checks every shift",
-       "status": "published",
-       "slug": "three-leach-checks-every-shift"
-      }
-     ]
-    },
-    {
-     "title": "Fix an oxygen-starved leach",
-     "lessons": [
-      {
-       "title": "Why gold needs oxygen to dissolve",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Measuring dissolved oxygen",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Aeration that works",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Signs your leach is starved",
-       "status": "coming-soon"
-      }
-     ]
-    },
-    {
-     "title": "Cut cyanide and lime spend",
-     "lessons": [
-      {
-       "title": "Lab tests before you dose",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Dosing by numbers",
-       "status": "coming-soon"
-      },
-      {
-       "title": "What eats your cyanide",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Tracking reagent use",
-       "status": "coming-soon"
-      }
-     ]
-    },
-    {
-     "title": "Stop leaching longer than it pays",
-     "lessons": [
-      {
-       "title": "Reading a leach curve",
-       "status": "coming-soon"
-      },
-      {
-       "title": "When to stop a batch",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Bottle-roll tests",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Time is money",
-       "status": "coming-soon"
-      }
-     ]
-    },
-    {
-     "title": "Stop leaks before they cost you",
-     "lessons": [
-      {
-       "title": "What happens when a leach tank leaks",
-       "status": "published",
-       "slug": "what-happens-when-a-leach-tank-leaks"
-      },
-      {
-       "title": "Liners and bunds",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Daily leak checks",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Spill response",
-       "status": "coming-soon"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "recover",
-   "n": 4,
-   "title": "Recover",
-   "about": "Capture the dissolved gold so it doesn't leave with the carbon or the tailings.",
-   "modules": [
-    {
-     "title": "Carbon basics",
-     "lessons": [
-      {
-       "title": "How activated carbon catches gold",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Choosing and sizing carbon",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Carbon in columns and tanks",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Measuring carbon loading",
-       "status": "coming-soon"
-      }
-     ]
-    },
-    {
-     "title": "Stop gold escaping with your carbon",
-     "lessons": [
-      {
-       "title": "Fine carbon losses",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Screens and their care",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Carbon handling and security",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Counting what you recover",
-       "status": "coming-soon"
-      }
-     ]
-    },
-    {
-     "title": "Elution and smelting",
-     "lessons": [
-      {
-       "title": "What elution does",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Electrowinning simply explained",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Smelting to doré",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Using licensed elution plants",
-       "status": "coming-soon"
-      }
-     ]
-    },
-    {
-     "title": "Find the gold you are throwing away",
-     "lessons": [
-      {
-       "title": "Sampling tailings",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Reading tailings assays",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Where losses come from",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Fixing the biggest leak first",
-       "status": "coming-soon"
-      }
-     ]
-    },
-    {
-     "title": "Decide when re-treating tailings pays",
-     "lessons": [
-      {
-       "title": "Grade, volume and cost",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Re-treat or leave it",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Safe tailings storage",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Detoxifying cyanide",
-       "status": "coming-soon"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "value",
-   "n": 5,
-   "title": "Value",
-   "about": "Get full value when you weigh, test, price and sell gold.",
-   "modules": [
-    {
-     "title": "Never pay for fool's gold",
-     "lessons": [
-      {
-       "title": "Why gold never rusts",
-       "status": "published",
-       "slug": "why-gold-never-rusts"
-      },
-      {
-       "title": "Fool's gold vs real gold",
-       "status": "published",
-       "slug": "fools-gold-vs-real-gold"
-      },
-      {
-       "title": "Simple field tests",
-       "status": "coming-soon"
-      },
-      {
-       "title": "When to get a lab test",
-       "status": "coming-soon"
-      }
-     ]
-    },
-    {
-     "title": "Weigh it right",
-     "lessons": [
-      {
-       "title": "Grams, ounces and troy ounces",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Checking a scale",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Weighing doré and dust",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Recording every weight",
-       "status": "coming-soon"
-      }
-     ]
-    },
-    {
-     "title": "Know your gold's true purity",
-     "lessons": [
-      {
-       "title": "What 999.9 means",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Karats and fineness",
-       "status": "coming-soon"
-      },
-      {
-       "title": "XRF and fire assay",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Purity disputes",
-       "status": "coming-soon"
-      }
-     ]
-    },
-    {
-     "title": "Know your gold's true price",
-     "lessons": [
-      {
-       "title": "How the gold price is set",
-       "status": "coming-soon"
-      },
-      {
-       "title": "From world price to your price",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Royalties and taxes",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Selling through official channels",
-       "status": "coming-soon"
-      }
-     ]
-    },
-    {
-     "title": "Weigh and test before you sell",
-     "lessons": [
-      {
-       "title": "A safe selling routine",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Paperwork and receipts",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Spotting bad deals",
-       "status": "coming-soon"
-      },
-      {
-       "title": "Keeping records for your business",
-       "status": "coming-soon"
-      }
-     ]
-    }
-   ]
-  }
- ]
+  ]
 }

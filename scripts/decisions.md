@@ -35,3 +35,8 @@
 - There is no Research section. Never link to or mention it.
 - All tools are free and use USD.
 - Membership: two editions only. Student (free) and Professional ($15/month).
+
+## Polar (31 Dec 2026)
+- Aurik Prime Professional, $15/month: product "Aurik Prime · Professional Membership" (external_id aurik-prime-professional-monthly) in the Briltek Cloud Polar organisation, at the owner's request.
+- Checkout link: https://buy.polar.sh/polar_cl_OIYuL9co1CehYUAaThf6jprV3zgAMUk99agrI137t7D (returns to aurikprime.com/prime?joined=1).
+- Separation rule for every Polar item: names start "Aurik Prime ·", external_id starts "aurik-prime-", metadata brand=aurik-prime. BrilSheet items use brand=brilsheet and Briltek items use brand=briltek. Filter sales and reports by metadata.brand.

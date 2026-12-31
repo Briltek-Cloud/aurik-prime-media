@@ -5,37 +5,160 @@
     "text": "Gold is found, mined, processed, recovered and sold. At every stage, money can leak away: material bought without knowing its grade, gold left in the leach or the tailings, value lost at the point of sale. Academy is organised the same way. Each stage holds Skills, and each Skill fixes one of those leaks. Every Skill is built from short Lessons, our daily videos. Watch the lessons free, then earn the skill."
   },
   "stages": [
-    {"id": "find", "n": 1, "title": "Find", "about": "Knowing what material is really worth before you commit money to it.",
-     "skills": [
-       {"id": "know-the-grade", "title": "Know the Grade Before You Pay", "status": "planned"},
-       {"id": "sample-right", "title": "Stop Bad Samples Costing You Money", "status": "planned"}
-     ]},
-    {"id": "mine", "n": 2, "title": "Mine", "about": "Getting ore out without losing value to dilution, delays or accidents.",
-     "skills": [
-       {"id": "pit-wall-shutdowns", "title": "Prevent Pit-Wall Shutdowns", "status": "planned"},
-       {"id": "ore-and-waste", "title": "Keep Ore and Waste Apart", "status": "planned"},
-       {"id": "haulage-waste", "title": "Cut Haulage and Fuel Waste", "status": "planned"}
-     ]},
-    {"id": "process", "n": 3, "title": "Process", "about": "Making sure the gold in the ore actually dissolves, without wasting reagents or risking a spill.",
-     "skills": [
-       {"id": "cyanide-control", "title": "Stop Losing Gold in the Leach", "status": "available"},
-       {"id": "oxygen-starved-leach", "title": "Fix an Oxygen-Starved Leach", "status": "planned"},
-       {"id": "cut-reagent-spend", "title": "Cut Cyanide and Lime Spend Without Losing Gold", "status": "planned"},
-       {"id": "leach-time-to-profit", "title": "Stop Leaching Longer Than It Pays", "status": "planned"},
-       {"id": "leak-prevention", "title": "Stop Leaks Before They Cost You", "status": "available"}
-     ]},
-    {"id": "recover", "n": 4, "title": "Recover", "about": "Catching the dissolved gold and not throwing it away with the carbon or the tailings.",
-     "skills": [
-       {"id": "stop-carbon-losses", "title": "Stop Gold Escaping with Your Carbon", "status": "planned"},
-       {"id": "find-tailings-gold", "title": "Find the Gold You Are Throwing Away", "status": "planned"},
-       {"id": "retreat-tailings", "title": "Decide When Re-treating Tailings Pays", "status": "planned"}
-     ]},
-    {"id": "value", "n": 5, "title": "Value", "about": "Getting the full value of your gold when you buy, weigh and sell.",
-     "skills": [
-       {"id": "spot-real-gold", "title": "Never Pay for Fool's Gold", "status": "available"},
-       {"id": "weigh-it-right", "title": "Weigh It Right: Grams, Ounces and Troy Ounces", "status": "planned"},
-       {"id": "true-gold-price", "title": "Know Your Gold's True Price", "status": "planned"},
-       {"id": "weigh-and-test-before-selling", "title": "Weigh and Test Before You Sell", "status": "planned"}
-     ]}
+    {
+      "id": "find",
+      "n": 1,
+      "title": "Exploration",
+      "about": "Knowing what material is really worth before you commit money to it.",
+      "skills": [
+        {
+          "id": "know-the-grade",
+          "title": "Know the Grade Before You Pay",
+          "status": "planned"
+        },
+        {
+          "id": "sample-right",
+          "title": "Stop Bad Samples Costing You Money",
+          "status": "planned"
+        }
+      ],
+      "fr": {
+        "title": "Exploration"
+      },
+      "sw": {
+        "title": "Utafiti"
+      }
+    },
+    {
+      "id": "mine",
+      "n": 2,
+      "title": "Mining",
+      "about": "Getting ore out without losing value to dilution, delays or accidents.",
+      "skills": [
+        {
+          "id": "pit-wall-shutdowns",
+          "title": "Prevent Pit-Wall Shutdowns",
+          "status": "planned"
+        },
+        {
+          "id": "ore-and-waste",
+          "title": "Keep Ore and Waste Apart",
+          "status": "planned"
+        },
+        {
+          "id": "haulage-waste",
+          "title": "Cut Haulage and Fuel Waste",
+          "status": "planned"
+        }
+      ],
+      "fr": {
+        "title": "Exploitation minière"
+      },
+      "sw": {
+        "title": "Uchimbaji"
+      }
+    },
+    {
+      "id": "process",
+      "n": 3,
+      "title": "Processing",
+      "about": "Making sure the gold in the ore actually dissolves, without wasting reagents or risking a spill.",
+      "skills": [
+        {
+          "id": "cyanide-control",
+          "title": "Stop Losing Gold in the Leach",
+          "status": "available"
+        },
+        {
+          "id": "oxygen-starved-leach",
+          "title": "Fix an Oxygen-Starved Leach",
+          "status": "planned"
+        },
+        {
+          "id": "cut-reagent-spend",
+          "title": "Cut Cyanide and Lime Spend Without Losing Gold",
+          "status": "planned"
+        },
+        {
+          "id": "leach-time-to-profit",
+          "title": "Stop Leaching Longer Than It Pays",
+          "status": "planned"
+        },
+        {
+          "id": "leak-prevention",
+          "title": "Stop Leaks Before They Cost You",
+          "status": "available"
+        }
+      ],
+      "fr": {
+        "title": "Traitement"
+      },
+      "sw": {
+        "title": "Uchakataji"
+      }
+    },
+    {
+      "id": "recover",
+      "n": 4,
+      "title": "Refining",
+      "about": "Catching the dissolved gold and not throwing it away with the carbon or the tailings.",
+      "skills": [
+        {
+          "id": "stop-carbon-losses",
+          "title": "Stop Gold Escaping with Your Carbon",
+          "status": "planned"
+        },
+        {
+          "id": "find-tailings-gold",
+          "title": "Find the Gold You Are Throwing Away",
+          "status": "planned"
+        },
+        {
+          "id": "retreat-tailings",
+          "title": "Decide When Re-treating Tailings Pays",
+          "status": "planned"
+        }
+      ],
+      "fr": {
+        "title": "Affinage"
+      },
+      "sw": {
+        "title": "Usafishaji"
+      }
+    },
+    {
+      "id": "value",
+      "n": 5,
+      "title": "Marketing",
+      "about": "Getting the full value of your gold when you buy, weigh and sell.",
+      "skills": [
+        {
+          "id": "spot-real-gold",
+          "title": "Never Pay for Fool's Gold",
+          "status": "available"
+        },
+        {
+          "id": "weigh-it-right",
+          "title": "Weigh It Right: Grams, Ounces and Troy Ounces",
+          "status": "planned"
+        },
+        {
+          "id": "true-gold-price",
+          "title": "Know Your Gold's True Price",
+          "status": "planned"
+        },
+        {
+          "id": "weigh-and-test-before-selling",
+          "title": "Weigh and Test Before You Sell",
+          "status": "planned"
+        }
+      ],
+      "fr": {
+        "title": "Commercialisation"
+      },
+      "sw": {
+        "title": "Uuzaji"
+      }
+    }
   ]
 }

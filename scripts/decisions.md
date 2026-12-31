@@ -14,3 +14,8 @@
 
 ## Menu (31 Dec 2026)
 - Shop merged into Tools. Menu: Learn, Simulator, Tools, Research, Impact + Join Prime. /shop redirects to /tools?filter=paid. Cards show Free or price; filters All/Free/Paid/For students/For mine owners.
+
+## Menu rebrand (31 Dec 2026, approved)
+- Menu: Aurik X · Academy · Tools · Membership · Company (About, Community, Work with us, Contact) + Join Prime. Aurik AI floating button.
+- Only Aurik X and Aurik AI keep brand names. Academy (was Learn/Aurik Academy), Research under /academy/research (was Aurik Labs), Community (was Impact).
+- /learn/* redirects to /academy/* (query string kept), so existing /learn/<slug> links in captions still work. Switch nightly links and bio to /academy only after Tekena publishes.

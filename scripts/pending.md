@@ -12,7 +12,9 @@ Queued: French (EN/FR/SW dropdown) · old-brand clean-up · Learn page intro wit
 
 ## Next website update (agreed 31 Dec)
 - Add free Trackers under Tools (record-keeping used day to day, e.g. Vat Leaching / batch tracker).
-- FINAL MENU (31 Dec, sent to Lovable): Learn · Simulator (page title Aurik X) · Tools (calculators + trackers) · Research (page title Aurik Labs) · Impact (was Community) · Shop, then gold Join button (Membership) beside Shop, and the Aurik AI floating chat button on every page (uses credits; membership includes a monthly credit bundle; small free allowance). Plain words in the menu, brand names on the pages: Learn → "Aurik Academy" (agreed 31 Dec, not yet sent to Lovable), Simulator → "Aurik X", Research → "Aurik Labs"; Tools, Impact, Shop plain. Research featured on the homepage. All on the 5 stages.
+- FINAL MENU (31 Dec, sent to Lovable): Learn · Simulator (page title Aurik X) · Tools (calculators + trackers) · Research (page title Aurik Labs) · Impact (was Community) · Shop, then gold Join button (Membership) beside Shop, and the Aurik AI floating chat button on every page (uses credits; membership includes a monthly credit bundle; small free allowance). Plain words in the menu, brand names on the pages: Learn → "Aurik Academy" (sent 31 Dec), Simulator → "Aurik X", Research → "Aurik Labs"; Tools, Impact, Shop plain. Research featured on the homepage. All on the 5 stages.
+
+- BRAND STORY (sent 31 Dec): The Aurik Chain = 5 stages (Find, Mine, Process, Recover, Value). The Prime Loop = 5 steps (Learn it → Practise it → Prove it → Apply it → Improve it). Homepage hero: "Intelligent Mining. Maximum Value." / "Gold is lost at every stage. We show you where, and how to win it back." / Start free + Join (membership). Tagline: "Five stages of the Aurik Chain. Five steps of the Prime Loop."
 
 ## Parked / later
 - Skill end card on videos: CTA spoken by Tekena with enough time to read (see decisions.md).

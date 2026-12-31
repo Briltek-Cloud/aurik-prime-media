@@ -22,3 +22,6 @@
 
 ## Old links rule (31 Dec 2026)
 - New website: no need to keep or redirect old site links in future changes. Exception kept for now: /learn/<slug> links already posted in captions and YouTube descriptions.
+
+## Aurik X logo (31 Dec 2026)
+- Chosen: concept 04 Bevelled Exchange (gold-bar X, one bar passes over the other with a gap). File: brand/aurikx-x-mark.svg. Wordmark: AURIK in Cinzel 600 + X at about 1.25x cap height, tight gap. Used as the Aurik X menu item.

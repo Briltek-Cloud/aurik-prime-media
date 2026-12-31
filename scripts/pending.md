@@ -3,7 +3,8 @@
 ## Website build (Lovable, preview only; Tekena publishes himself)
 Done in preview: restructure · Academy · YouTube playback + pricing · Skills · video table + skill tracking.
 Also done: new menu, Aurik X setup page (Process playable), Batch Tracker, Aurik AI with credits.
-Queued: Aurik X → product page correction · homepage brand story · Aurik + Prime split (membership → Prime).
+Also done: Aurik X product page · homepage brand story (Aurik Chain + Prime Loop) · Aurik + Prime split (membership = Prime) · fonts Cinzel + Inter.
+Queue: EMPTY. Whole preview ready for Tekena to review and publish.
 Open questions for Tekena: (1) Buy/enrol buttons now open EMAIL, not WhatsApp (Lovable switched them on 30 Dec) — keep email or bring back WhatsApp? (2) Lovable's own wording to review: stage practice lines, difficulty levels, demo batch, new Privacy paragraph. (3) Lovable flagged an AI helper package with known security warnings (unused part) — to fix.
 
 ## Needs Tekena

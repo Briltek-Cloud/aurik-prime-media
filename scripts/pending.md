@@ -21,6 +21,8 @@ Open questions for Tekena: (1) Buy/enrol buttons now open EMAIL, not WhatsApp (L
 - BRAND ARCHITECTURE (sent 31 Dec): AURIK = the gold (Aurik Chain + Aurik Academy, Aurik X, Aurik Labs, Aurik AI). PRIME = the mastery (Prime Loop + membership renamed "Prime", button "Join Prime", /prime). Homepage split band AURIK / PRIME; line "Aurik is what you master. Prime is how you master it."
 - Nightly content/skill: captions and site copy should say "Prime" for membership from now on (update the skill when convenient).
 
+- FONTS (sent 31 Dec): Cinzel for headings, Inter for body, site-wide incl. certificates and cheat sheets. (Videos still use their own fonts; update the video kit and Brand Guidelines later if Tekena wants them to match.)
+
 ## Parked / later
 - Skill end card on videos: CTA spoken by Tekena with enough time to read (see decisions.md).
 - AI learning module paid with credits (adaptive, per stage).

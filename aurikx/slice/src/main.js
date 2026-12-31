@@ -208,6 +208,8 @@ op.position.set(0, 0, 22); op.rotation.y = Math.PI;
 
 // ---------- input ----------
 const keys = {}; addEventListener('keydown', e => { keys[e.key.toLowerCase()] = true; if (e.key === 'e' || e.key === ' ') actBtn.click(); }); addEventListener('keyup', e => keys[e.key.toLowerCase()] = false);
+const pad = { up: 0, down: 0, left: 0, right: 0, rl: 0, rr: 0 };
+document.querySelectorAll('[data-dir]').forEach(b => { const d = b.dataset.dir; const on = e => { e.preventDefault(); pad[d] = 1; b.classList.add('on'); }, off = () => { pad[d] = 0; b.classList.remove('on'); }; b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointerleave', off); b.addEventListener('pointercancel', off); });
 const joy = { x: 0, y: 0, id: null, ox: 0, oy: 0 }; let camYaw = 0, camDrag = null;
 const stick = document.getElementById('stick'), knob = document.getElementById('knob');
 canvas.addEventListener('pointerdown', e => {
@@ -226,14 +228,49 @@ function collide(p) {
   const d = Math.hypot(p.x, p.z); if (d > 70) { p.x *= 70 / d; p.z *= 70 / d; }
 }
 
+
+// ---------- audio: generative calm music + Tekena voice ----------
+let AC = null, master, musicBus, voiceBus, musicOn = true, voiceOn = true; const vo = {};
+const VO_FILES = ['intro', 'blower', 'blower-ok', 'lime', 'lime-ok', 'end-good', 'end-retry'];
+function initAudio() {
+  if (AC) return; AC = new (window.AudioContext || window.webkitAudioContext)();
+  master = AC.createGain(); master.gain.value = .9; master.connect(AC.destination);
+  musicBus = AC.createGain(); musicBus.gain.value = .32; musicBus.connect(master);
+  voiceBus = AC.createGain(); voiceBus.gain.value = 1; voiceBus.connect(master);
+  const verb = AC.createConvolver(); const len = AC.sampleRate * 3, ir = AC.createBuffer(2, len, AC.sampleRate);
+  for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.5); }
+  verb.buffer = ir; const wet = AC.createGain(); wet.gain.value = .5; verb.connect(wet); wet.connect(musicBus);
+  const lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1800; lp.connect(musicBus); lp.connect(verb);
+  // pads
+  const chords = [[57, 60, 64, 71], [53, 57, 60, 64], [48, 55, 59, 64], [55, 59, 62, 66]];
+  const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+  let ci = 0;
+  function pad() { const t = AC.currentTime; chords[ci % 4].forEach((m, k) => { [0, 7].forEach(det => { const o = AC.createOscillator(), g = AC.createGain(); o.type = k ? 'sine' : 'triangle'; o.frequency.value = mtof(m - 12); o.detune.value = det - 3; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.045, t + 3); g.gain.linearRampToValueAtTime(.035, t + 7); g.gain.linearRampToValueAtTime(0, t + 10.5); o.connect(g); g.connect(lp); o.start(t); o.stop(t + 11); }); }); ci++; }
+  pad(); setInterval(pad, 8000);
+  // kalimba / mbira plucks (pentatonic)
+  const scale = [69, 72, 74, 76, 79, 81, 84, 86];
+  function pluck() { const t = AC.currentTime + .05, m = scale[Math.floor(Math.random() * scale.length)]; const o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o2.type = 'sine'; o.frequency.value = mtof(m); o2.frequency.value = mtof(m) * 4.02; const g2 = AC.createGain(); g2.gain.value = .25; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.06, t + .01); g.gain.exponentialRampToValueAtTime(.0005, t + 2.2); o.connect(g); o2.connect(g2); g2.connect(g); g.connect(lp); o.start(t); o2.start(t); o.stop(t + 2.3); o2.stop(t + 2.3); setTimeout(pluck, 700 + Math.random() * 2300); }
+  setTimeout(pluck, 1500);
+  // soft wind
+  const nb = AC.createBuffer(1, AC.sampleRate * 4, AC.sampleRate), nd = nb.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+  const ns = AC.createBufferSource(); ns.buffer = nb; ns.loop = true; const nf = AC.createBiquadFilter(); nf.type = 'bandpass'; nf.frequency.value = 500; nf.Q.value = .6; const ng = AC.createGain(); ng.gain.value = .05; ns.connect(nf); nf.connect(ng); ng.connect(master); ns.start();
+  const lfo = AC.createOscillator(), lg = AC.createGain(); lfo.frequency.value = .07; lg.gain.value = .03; lfo.connect(lg); lg.connect(ng.gain); lfo.start();
+  VO_FILES.forEach(n => fetch(`assets/vo/${n}.mp3`).then(r => r.arrayBuffer()).then(b => AC.decodeAudioData(b)).then(buf => vo[n] = buf).catch(() => {}));
+}
+let curVo = null;
+function say(name) {
+  if (!AC || !voiceOn) return; const play = () => { const buf = vo[name]; if (!buf) return; try { curVo?.stop(); } catch (e) {} const src = AC.createBufferSource(); src.buffer = buf; src.connect(voiceBus); const t = AC.currentTime; musicBus.gain.cancelScheduledValues(t); musicBus.gain.setTargetAtTime(musicOn ? .1 : 0, t, .15); src.onended = () => { if (curVo === src) musicBus.gain.setTargetAtTime(musicOn ? .32 : 0, AC.currentTime, .6); }; src.start(); curVo = src; };
+  if (vo[name]) play(); else setTimeout(() => vo[name] && play(), 1200);
+}
+
 // ---------- simulation ----------
 const SHIFT_SECONDS = 150;
 const S = { t: 0, running: false, over: false, blower: 1, lime: 1, tanks: TX.map((_, i) => ({ o2: 7.6, ph: 10.6, cn: 250, x: [0.28, 0.48, 0.64, 0.76][i] })), gold: 0, cost: 0, hcnExposure: 0, events: [], fix: {} };
 const FEED_G_PER_S = 0.65;
 function step(dt) {
   S.t += dt; const plantH = S.t / SHIFT_SECONDS * 12;
-  if (S.t > 22 && !S.fix.blowerTrip) { S.fix.blowerTrip = S.t; S.blower = .25; log('03:40', 'warn', 'Blower AB-201 tripped: oxygen falling'); coach('Oxygen is dropping in the tanks. The air blower has tripped. Walk over to AB-201 and restart it before the gold stops dissolving.'); }
-  if (S.t > 78 && !S.fix.limeBlock) { S.fix.limeBlock = S.t; S.lime = 0; log('06:15', 'warn', 'Lime feeder blocked: pH falling'); coach('pH is falling. The lime feeder is blocked. Go to the lime silo and clear it. Below pH 9.5 cyanide starts turning into poison gas.'); }
+  if (S.t > 22 && !S.fix.blowerTrip) { S.fix.blowerTrip = S.t; S.blower = .25; log('03:40', 'warn', 'Blower AB-201 tripped: oxygen falling'); coach('Oxygen is dropping in the tanks. The air blower has tripped. Walk over to AB-201 and restart it before the gold stops dissolving.', 'blower'); }
+  if (S.t > 78 && !S.fix.limeBlock) { S.fix.limeBlock = S.t; S.lime = 0; log('06:15', 'warn', 'Lime feeder blocked: pH falling'); coach('pH is falling. The lime feeder is blocked. Go to the lime silo and clear it. Below pH 9.5 cyanide starts turning into poison gas.', 'lime'); }
   S.tanks.forEach((k, i) => {
     const targetO2 = 2.2 + 6 * S.blower - (i === 2 ? 1.1 * (1 - S.blower) * 2 : 0);
     k.o2 += (targetO2 - k.o2) * dt * .35;
@@ -248,8 +285,8 @@ function step(dt) {
   return plantH;
 }
 function act(id) {
-  if (id === 'blower' && S.blower < .9) { S.blower = 1; S.fix.blowerFixed = S.t; blowerLamp.material.color.set(0x33dd77); blowerLamp.material.emissive.set(0x33dd77); log(clock(), 'ok', 'Blower restarted'); coach('Good work. Air is back on. Watch the oxygen climb in tank 3.'); }
-  else if (id === 'lime' && !S.lime) { S.lime = 1; S.fix.limeFixed = S.t; log(clock(), 'ok', 'Lime feeder cleared'); coach('Feeder cleared. pH is recovering. Always keep lime ahead of cyanide.'); }
+  if (id === 'blower' && S.blower < .9) { S.blower = 1; S.fix.blowerFixed = S.t; blowerLamp.material.color.set(0x33dd77); blowerLamp.material.emissive.set(0x33dd77); log(clock(), 'ok', 'Blower restarted'); coach('Good work. Air is back on. Watch the oxygen climb in tank 3.', 'blower-ok'); }
+  else if (id === 'lime' && !S.lime) { S.lime = 1; S.fix.limeFixed = S.t; log(clock(), 'ok', 'Lime feeder cleared'); coach('Feeder cleared. pH is recovering. Always keep lime ahead of cyanide.', 'lime-ok'); }
   else if (id === 'tank3') openPanel(2);
 }
 
@@ -258,7 +295,7 @@ const $ = id => document.getElementById(id);
 const actBtn = $('act'), coachEl = $('coach'), coachTxt = $('coachTxt');
 let actTarget = null;
 actBtn.onclick = () => { if (actTarget) act(actTarget); };
-let coachTimer; function coach(t) { coachTxt.textContent = t; coachEl.classList.add('on'); clearTimeout(coachTimer); coachTimer = setTimeout(() => coachEl.classList.remove('on'), 9000); }
+let coachTimer; function coach(t, v) { if (v) say(v); coachTxt.textContent = t; coachEl.classList.add('on'); clearTimeout(coachTimer); coachTimer = setTimeout(() => coachEl.classList.remove('on'), 9000); }
 function log(time, kind, text) { S.events.push({ time, kind, text }); }
 function clock() { const h = S.t / SHIFT_SECONDS * 12; const hh = Math.floor(h), mm = Math.floor((h - hh) * 60); return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`; }
 const tagDefs = [
@@ -321,10 +358,12 @@ function endShift() {
   $('rS').textContent = S.hcnExposure > 0 ? 'pH dropped below 9.5: gas risk' : 'No incidents';
   $('rLog').innerHTML = S.events.map(e => `<li class="${e.kind}"><span>${e.time}</span>${e.text}</li>`).join('');
   $('report').classList.add('on');
-  coach(stars === 3 ? 'Excellent shift. You kept the gold dissolving and everyone safe.' : 'Shift over. Check your report and try to respond faster next time.');
+  coach(stars === 3 ? 'Excellent shift. You kept the gold dissolving and everyone safe.' : 'Shift over. Check your report and try to respond faster next time.', stars === 3 ? 'end-good' : 'end-retry');
 }
 $('again').onclick = () => location.reload();
-$('start').onclick = () => { $('intro').classList.remove('on'); S.running = true; coach('Welcome to the leach plant. Keep the gold dissolving all shift. Walk with the stick or W A S D, drag to look around.'); log('00:00', 'ok', 'Shift started'); };
+$('mMusic').onclick = () => { musicOn = !musicOn; $('mMusic').classList.toggle('off', !musicOn); if (AC) musicBus.gain.setTargetAtTime(musicOn ? .32 : 0, AC.currentTime, .2); };
+$('mVoice').onclick = () => { voiceOn = !voiceOn; $('mVoice').classList.toggle('off', !voiceOn); if (!voiceOn) { try { curVo?.stop(); } catch (e) {} } };
+$('start').onclick = () => { initAudio(); AC.resume(); $('intro').classList.remove('on'); S.running = true; setTimeout(() => coach('Welcome to the leach plant. Keep the gold dissolving all shift. Use the arrows to walk, and drag to look around.', 'intro'), 600); log('00:00', 'ok', 'Shift started'); };
 
 // ---------- post ----------
 let composer = null;
@@ -345,7 +384,8 @@ function loop() {
   if (S.running) step(dt);
   if (S.blower < .9) { blowerLamp.material.color.set(0xff5533); blowerLamp.material.emissive.set(0xff5533); blowerLamp.material.emissiveIntensity = 1 + Math.sin(t * 8); }
   // move
-  let mx = (keys.d || keys.arrowright ? 1 : 0) - (keys.a || keys.arrowleft ? 1 : 0) + joy.x, mz = (keys.s || keys.arrowdown ? 1 : 0) - (keys.w || keys.arrowup ? 1 : 0) + joy.y;
+  camYaw += (pad.rl - pad.rr) * dt * 1.8;
+  let mx = (keys.d || keys.arrowright || pad.right ? 1 : 0) - (keys.a || keys.arrowleft || pad.left ? 1 : 0) + joy.x, mz = (keys.s || keys.arrowdown || pad.down ? 1 : 0) - (keys.w || keys.arrowup || pad.up ? 1 : 0) + joy.y;
   const ml = Math.hypot(mx, mz); let speed = 0;
   if (ml > .1 && !S.over) { mx /= Math.max(1, ml); mz /= Math.max(1, ml); const s = Math.sin(camYaw), c = Math.cos(camYaw); const vx = mx * c + mz * s, vz = -mx * s + mz * c; const run = keys.shift ? 9 : 6; op.position.x += vx * run * dt; op.position.z += vz * run * dt; speed = Math.min(1, ml); const ty = Math.atan2(vx, vz); let dy = ty - op.rotation.y; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); op.rotation.y += dy * Math.min(1, dt * 12); }
   collide(op.position);

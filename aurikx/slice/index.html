@@ -50,6 +50,19 @@ html,body{margin:0;height:100%;overflow:hidden;background:#121211;font-family:In
 #rLog{list-style:none;padding:0;margin:8px 0 0;font-size:13px}#rLog li{padding:5px 0;border-top:1px solid #2A2924}#rLog li span{color:#8C8676;margin-right:8px}#rLog .warn{color:#F08A3C}#rLog .ok{color:#5BD08A}
 #fps{position:fixed;right:10px;bottom:4px;font-size:10px;color:#8C8676;pointer-events:none}
 @media (max-width:760px){.obj{display:none}.brand span{display:none}.top{flex-direction:column;align-items:stretch;gap:8px}.brand{align-self:flex-start}.chips{flex-wrap:nowrap;justify-content:flex-start}#cCN,#cAu{display:none}.chip{flex:1;min-width:0;padding:4px 8px}.chip b{font-size:14px}.chip span{font-size:10px;white-space:nowrap}#way{top:30%}#wayTxt{top:calc(30% + 84px)}#coach{max-width:calc(100vw - 28px);bottom:104px}#act{left:50%;right:auto;transform:translateX(-50%);bottom:24px}#panel{top:auto;bottom:180px;left:14px;right:14px;width:auto}.top{flex-wrap:wrap}}
+
+#pad{position:fixed;left:18px;bottom:max(18px,env(safe-area-inset-bottom));width:180px;height:180px;display:grid;grid-template-columns:repeat(3,60px);grid-template-rows:repeat(3,60px);touch-action:none}
+#pad button,.rot button{width:56px;height:56px;margin:2px;border-radius:16px;border:1px solid #3A372F;background:#121211cc;color:#F5F1E6;font-size:24px;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none}
+#pad button.on,.rot button.on{background:#E8B23A;color:#121211;border-color:#E8B23A}
+#pad .u{grid-column:2;grid-row:1}#pad .l{grid-column:1;grid-row:2}#pad .r{grid-column:3;grid-row:2}#pad .d{grid-column:2;grid-row:3}
+.rot{position:fixed;right:18px;bottom:calc(max(22px,env(safe-area-inset-bottom)) + 76px);display:flex;gap:4px}
+.rot button{width:48px;height:48px;font-size:20px;border-radius:14px}
+.snd{position:fixed;right:14px;top:max(12px,env(safe-area-inset-top));display:flex;gap:6px;pointer-events:auto;z-index:5}
+.snd button{height:36px;padding:0 12px;border-radius:10px;border:1px solid #3A372F;background:#121211d9;color:#F5F1E6;font:600 12px Inter,Arial,sans-serif;cursor:pointer}
+.snd button.off{color:#8C8676;text-decoration:line-through}
+#coach{left:50%;transform:translate(-50%,180%)}#coach.on{transform:translate(-50%,0)}
+.obj{margin-top:44px}
+@media (max-width:760px){#pad{width:150px;height:150px;grid-template-columns:repeat(3,50px);grid-template-rows:repeat(3,50px)}#pad button{width:46px;height:46px;font-size:20px;border-radius:13px}#coach{bottom:190px;max-width:calc(100vw - 28px)}#act{left:auto;right:16px;transform:none;bottom:24px;min-width:130px;height:56px;font-size:15px}.rot{bottom:92px}.snd{top:auto;bottom:auto;top:max(12px,env(safe-area-inset-top))}}
 </style>
 </head>
 <body>
@@ -71,15 +84,18 @@ html,body{margin:0;height:100%;overflow:hidden;background:#121211;font-family:In
 <div id="coach"><div class="av">T</div><div><small>Tekena · your coach</small><p id="coachTxt"></p></div></div>
 <button id="act"></button>
 <div id="stick"><div id="knob"></div></div>
+<div id="pad"><button class="u" data-dir="up" aria-label="Walk forward">▲</button><button class="l" data-dir="left" aria-label="Walk left">◀</button><button class="r" data-dir="right" aria-label="Walk right">▶</button><button class="d" data-dir="down" aria-label="Walk back">▼</button></div>
+<div class="rot"><button data-dir="rl" aria-label="Turn camera left">⟲</button><button data-dir="rr" aria-label="Turn camera right">⟳</button></div>
+<div class="snd"><button id="mMusic" aria-label="Music on or off">♪ Music</button><button id="mVoice" aria-label="Voice on or off">Voice</button></div>
 <div id="panel"><button id="panelX" aria-label="Close">×</button><h3 id="panelT">LT-103</h3>
   <div class="r"><span>Dissolved O₂</span><b id="pO2">–</b></div><div class="r"><span>pH</span><b id="pPH">–</b></div><div class="r"><span>Gold dissolved</span><b id="pX">–</b></div>
   <p class="note" style="margin:8px 0 0">Teaching model, not plant design.</p></div>
 <div class="ov on" id="intro"><div class="card">
   <h1>AURIK X</h1><h2>Leach plant · Day shift · Vertical slice</h2>
   <p>You are the operator of a small gold leach plant in the Tanzanian bush. Keep the gold dissolving for the whole shift (12 plant hours in about 2½ minutes).</p>
-  <ul><li><b>Move:</b> stick on the left of the screen, or W A S D / arrows (Shift to run)</li><li><b>Look around:</b> drag on the right side</li><li><b>Act:</b> the gold button appears near equipment (or press E)</li></ul>
+  <ul><li><b>Move:</b> the arrow pad (bottom left), or W A S D / arrow keys (Shift to run)</li><li><b>Look around:</b> the turn buttons, or drag the screen</li><li><b>Act:</b> the gold button appears near equipment (or press E)</li></ul>
   <button class="go" id="start">Start shift</button>
-  <p class="note">Early test build: simple models, captions instead of voice. Numbers come from a simplified teaching model.</p>
+  <p class="note">Early test build: simple models. Sound on for Tekena's voice and calm music. Numbers come from a simplified teaching model.</p>
 </div></div>
 <div class="ov" id="report"><div class="card">
   <h1 style="font-size:30px">Shift report</h1><h2><span id="rStars" style="color:#E8B23A;font-size:22px"></span> · Score <b id="rScore" style="color:#E8B23A"></b>/100</h2>

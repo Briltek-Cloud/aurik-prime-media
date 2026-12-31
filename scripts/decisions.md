@@ -25,3 +25,13 @@
 
 ## Aurik X logo (31 Dec 2026)
 - Chosen: concept 04 Bevelled Exchange (gold-bar X, one bar passes over the other with a gap). File: brand/aurikx-x-mark.svg. Wordmark: AURIK in Cinzel 600 + X at about 1.25x cap height, tight gap. Used as the Aurik X menu item.
+
+## 31 Dec 2026, 20:05 (owner) — OVERRIDES anything earlier in this file or in the run prompt
+- No more "Earn the skill". Never use that phrase in captions, end cards or the site. Do not create new skill files or set a "skill" field on new lessons.
+- Caption call to action from now on: "Free lesson and quiz: link in bio." YouTube and LinkedIn descriptions link to https://aurikprime.com/academy/<slug>?utm_source=<platform>.
+- Every new lesson must have its YouTube link in lessons/lessons.json ("youtube" field). The website plays lessons in a YouTube pop-up.
+- Each new lesson is mapped to a module in academy/curriculum.json: set that lesson's status to "published" and add its "slug". If no module fits, add the lesson to the best-fitting module.
+- Never mention a members' WhatsApp group. Weekly live Q&A and members-only tools are fine.
+- There is no Research section. Never link to or mention it.
+- All tools are free and use USD.
+- Membership: two editions only. Student (free) and Professional ($15/month).

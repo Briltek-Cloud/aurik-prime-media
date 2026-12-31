@@ -17,6 +17,6 @@ Queued: French (EN/FR/SW dropdown) · old-brand clean-up · Learn page intro wit
 ## Parked / later
 - Skill end card on videos: CTA spoken by Tekena with enough time to read (see decisions.md).
 - AI learning module paid with credits (adaptive, per stage).
-- Gold mining simulator: Claude builds engine + 3D, Lovable embeds behind login/credits.
+- Aurik X simulator: built in Claude first (web app, phone + desktop, add-to-home-screen, one simulator with a setup page: stage(s) or full chain + difficulty; global audience; accurate model; saved progress; team seats later). When ready, one Lovable job embeds it at /simulator behind logins, credits and Polar. Website shows an Aurik X product page + early access list until then.
 - Fill planned skills in skills/stages.json as videos cover them (nightly run does this).
 - Lovable notes: Polar webhook only handles the Academy; payments for skills/membership granted manually in admin until Polar is set up.

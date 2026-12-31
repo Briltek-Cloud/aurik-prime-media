@@ -2,7 +2,7 @@
   "structure": "Stage → Skill → Lesson. Stages follow the gold value chain. Each skill fixes one value leak at that stage and is named as the problem solved; you earn a badge for it. Lessons are the short videos that build each skill. Safety skills sit in the stage where the risk happens.",
   "intro": {
     "title": "Learning built on the gold value chain",
-    "text": "Gold is found, mined, processed, recovered and sold. At every stage, money can leak away: material bought without knowing its grade, gold left in the leach or the tailings, value lost at the point of sale. Aurik Prime Learn is organised the same way. Each stage holds Skills, and each Skill fixes one of those leaks. Every Skill is built from short Lessons, our daily videos. Watch the lessons free, then earn the skill."
+    "text": "Gold is found, mined, processed, recovered and sold. At every stage, money can leak away: material bought without knowing its grade, gold left in the leach or the tailings, value lost at the point of sale. Academy is organised the same way. Each stage holds Skills, and each Skill fixes one of those leaks. Every Skill is built from short Lessons, our daily videos. Watch the lessons free, then earn the skill."
   },
   "stages": [
     {"id": "find", "n": 1, "title": "Find", "about": "Knowing what material is really worth before you commit money to it.",

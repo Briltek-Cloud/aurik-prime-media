@@ -12,7 +12,7 @@ Queued: French (EN/FR/SW dropdown) · old-brand clean-up · Learn page intro wit
 
 ## Next website update (agreed 31 Dec)
 - Add free Trackers under Tools (record-keeping used day to day, e.g. Vat Leaching / batch tracker).
-- Brand structure: Learn (Lessons, Skills, Courses) · Tools (calculators + trackers) · Aurik X simulator (name: Aurik X or AurikSIM, not final) · Aurik Mentor AI coach (later) · Aurik Labs research · Shop · Membership · Community; all on the 5 stages.
+- FINAL MENU (31 Dec, sent to Lovable): Learn · Simulator (page title Aurik X) · Tools (calculators + trackers) · Research (page title Aurik Labs) · Impact (was Community) · Shop, then gold Join button (Membership) beside Shop, and the Aurik AI floating chat button on every page (uses credits; membership includes a monthly credit bundle; small free allowance). Plain words in the menu, brand names on the pages. Research featured on the homepage. All on the 5 stages.
 
 ## Parked / later
 - Skill end card on videos: CTA spoken by Tekena with enough time to read (see decisions.md).

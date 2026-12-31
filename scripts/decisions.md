@@ -19,3 +19,6 @@
 - Menu: Aurik X · Academy · Tools · Membership · Company (About, Community, Work with us, Contact) + Join Prime. Aurik AI floating button.
 - Only Aurik X and Aurik AI keep brand names. Academy (was Learn/Aurik Academy), Research under /academy/research (was Aurik Labs), Community (was Impact).
 - /learn/* redirects to /academy/* (query string kept), so existing /learn/<slug> links in captions still work. Switch nightly links and bio to /academy only after Tekena publishes.
+
+## Old links rule (31 Dec 2026)
+- New website: no need to keep or redirect old site links in future changes. Exception kept for now: /learn/<slug> links already posted in captions and YouTube descriptions.

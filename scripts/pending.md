@@ -33,4 +33,5 @@ Open questions for Tekena: (1) Buy/enrol buttons now open EMAIL, not WhatsApp (L
 
 ## Aurik X (31 Dec)
 - Plan doc: https://claude.ai/artifact/2ruNEGhFND8C2zy1VnHZBT (voice guide in Tekena voice, funded by Aurik AI credits)
-- Waiting on Tekena: 13 open decisions in the plan, then "go" for Process MVP
+- Waiting on Tekena: open decisions in the plan (prices incl. Student Prime), then "go" for Process MVP
+- Website: offer update sent to Lovable 31 Dec (preview only, Tekena publishes)

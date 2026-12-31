@@ -11,3 +11,6 @@
 - Custom plant (premium, price on request), linked to Aurik consulting.
 - School and cooperative packs: shared credit pool plus group progress view.
 - All prices still to set (placeholders on site).
+
+## Menu (31 Dec 2026)
+- Shop merged into Tools. Menu: Learn, Simulator, Tools, Research, Impact + Join Prime. /shop redirects to /tools?filter=paid. Cards show Free or price; filters All/Free/Paid/For students/For mine owners.

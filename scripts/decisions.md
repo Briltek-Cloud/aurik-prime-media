@@ -46,3 +46,4 @@
 
 ## 1 Jan 2027 02:05 (owner)
 - Value-chain stage names are now the standard ones everywhere: Exploration, Mining, Processing, Refining, Marketing (no more Find, Mine, Process, Recover, Value). Use them in scripts, captions and course names.
+- 02:06: the website section "Academy" is renamed "Learn". Lesson links are aurikprime.com/learn/<lesson-slug>; the bio link becomes aurikprime.com/learn.

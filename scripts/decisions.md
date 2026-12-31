@@ -43,3 +43,6 @@
 
 ## Aurik X repo rule (31 Dec 2026)
 - Everything for Aurik X lives in Briltek-Cloud/aurik-x (private): plan, docs, media, prototypes, game. Every Aurik X request or update goes to and through that repo.
+
+## 1 Jan 2027 02:05 (owner)
+- Value-chain stage names are now the standard ones everywhere: Exploration, Mining, Processing, Refining, Marketing (no more Find, Mine, Process, Recover, Value). Use them in scripts, captions and course names.

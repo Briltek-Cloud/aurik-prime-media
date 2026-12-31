@@ -16,6 +16,9 @@ Queued: French (EN/FR/SW dropdown) · old-brand clean-up · Learn page intro wit
 
 - BRAND STORY (sent 31 Dec): The Aurik Chain = 5 stages (Find, Mine, Process, Recover, Value). The Prime Loop = 5 steps (Learn it → Practise it → Prove it → Apply it → Improve it). Homepage hero: "Intelligent Mining. Maximum Value." / "Gold is lost at every stage. We show you where, and how to win it back." / Start free + Join (membership). Tagline: "Five stages of the Aurik Chain. Five steps of the Prime Loop."
 
+- BRAND ARCHITECTURE (sent 31 Dec): AURIK = the gold (Aurik Chain + Aurik Academy, Aurik X, Aurik Labs, Aurik AI). PRIME = the mastery (Prime Loop + membership renamed "Prime", button "Join Prime", /prime). Homepage split band AURIK / PRIME; line "Aurik is what you master. Prime is how you master it."
+- Nightly content/skill: captions and site copy should say "Prime" for membership from now on (update the skill when convenient).
+
 ## Parked / later
 - Skill end card on videos: CTA spoken by Tekena with enough time to read (see decisions.md).
 - AI learning module paid with credits (adaptive, per stage).

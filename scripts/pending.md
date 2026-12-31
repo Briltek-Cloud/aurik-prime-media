@@ -30,3 +30,7 @@ Open questions for Tekena: (1) Buy/enrol buttons now open EMAIL, not WhatsApp (L
 - Aurik X simulator: built in Claude first (web app, phone + desktop, add-to-home-screen, one simulator with a setup page: stage(s) or full chain + difficulty; global audience; accurate model; saved progress; team seats later). When ready, one Lovable job embeds it at /simulator behind logins, credits and Polar. Website shows an Aurik X product page + early access list until then.
 - Fill planned skills in skills/stages.json as videos cover them (nightly run does this).
 - Lovable notes: Polar webhook only handles the Academy; payments for skills/membership granted manually in admin until Polar is set up.
+
+## Aurik X (31 Dec)
+- Plan doc: https://claude.ai/artifact/2ruNEGhFND8C2zy1VnHZBT (voice guide in Tekena voice, funded by Aurik AI credits)
+- Waiting on Tekena: 13 open decisions in the plan, then "go" for Process MVP

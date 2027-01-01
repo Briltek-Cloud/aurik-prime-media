@@ -5,7 +5,7 @@
     "courses": 5,
     "modules": 26,
     "lessons": 105,
-    "published": 7
+    "published": 8
   },
   "courses": [
     {
@@ -295,7 +295,8 @@
           "lessons": [
             {
               "title": "Why gold needs oxygen to dissolve",
-              "status": "coming-soon"
+              "status": "published",
+              "slug": "why-gold-needs-oxygen-to-dissolve"
             },
             {
               "title": "Measuring dissolved oxygen",

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "note": "Public lesson feed for aurikprime.com/learn. One entry per daily short. The site shows only lessons whose date is today or earlier (Africa/Dar_es_Salaam).",
   "series": [
     {
@@ -364,7 +364,7 @@
       ],
       "shareLine": "Three checks, every shift: pH, oxygen, tailings. Send this to your shift team for the new year.",
       "video": "https://raw.githubusercontent.com/Briltek-Cloud/aurik-prime-media/main/videos/2027-01/2027-01-01-three-leach-checks-every-shift.mp4",
-      "youtube": null,
+      "youtube": "https://www.youtube.com/shorts/2QDmSbseL6Q",
       "tool": {
         "slug": "leach-progress-checker",
         "label": "Check your leach progress"
@@ -399,6 +399,59 @@
           ],
           "answer": 0,
           "why": "Tailings assays show how much gold is leaving the plant unseen, so you can fix the cause."
+        }
+      ]
+    },
+    {
+      "slug": "why-gold-needs-oxygen-to-dissolve",
+      "date": "2027-01-02",
+      "series": "leach-tank",
+      "part": 5,
+      "title": "Why is this leach tank quietly losing gold?",
+      "summary": "Cyanide cannot dissolve gold without oxygen, so when the air in a leach tank runs low, leaching slows and undissolved gold leaves with the tailings. Some sulphide minerals in the ore use up oxygen first, so measure dissolved oxygen in every tank and keep the air flowing.",
+      "keyPoints": [
+        "Gold only dissolves in cyanide when dissolved oxygen is present.",
+        "Low oxygen slows leaching, and undissolved gold walks out with the tailings.",
+        "Certain sulphide minerals in the ore consume oxygen before the gold gets any.",
+        "Measure dissolved oxygen in every tank with a probe, keep the air flowing, and lock out an air line before clearing a blockage."
+      ],
+      "shareLine": "No oxygen, no dissolving. Send this to whoever runs your leach.",
+      "video": "https://raw.githubusercontent.com/Briltek-Cloud/aurik-prime-media/main/videos/2027-01/2027-01-02-why-is-my-leach-tank-losing-gold.mp4",
+      "youtube": null,
+      "tool": {
+        "slug": "leach-progress-checker",
+        "label": "Check if your leach is slowing"
+      },
+      "quiz": [
+        {
+          "q": "What does cyanide need to dissolve gold?",
+          "options": [
+            "More water",
+            "Oxygen",
+            "Sunlight"
+          ],
+          "answer": 1,
+          "why": "Gold dissolves in cyanide only when dissolved oxygen is present."
+        },
+        {
+          "q": "What can use up the oxygen before the gold gets any?",
+          "options": [
+            "Certain sulphide minerals",
+            "Lime",
+            "Clean water"
+          ],
+          "answer": 0,
+          "why": "Some sulphide minerals in the ore react with dissolved oxygen, leaving less for the gold."
+        },
+        {
+          "q": "What must you do before clearing a blocked air line?",
+          "options": [
+            "Add more cyanide",
+            "Lock it out",
+            "Speed up the agitator"
+          ],
+          "answer": 1,
+          "why": "Lock out and isolate the line first so no one is hurt when it is opened."
         }
       ]
     }

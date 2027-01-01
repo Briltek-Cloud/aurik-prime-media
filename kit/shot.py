@@ -11,6 +11,8 @@ with sync_playwright() as p:
             a=time.time();d=g.evaluate(f'frame({t})');open(f"{'c' if mode=='clean' else 's'}_{float(t):05.2f}.jpg",'wb').write(base64.b64decode(d[23:]));print(t,round(time.time()-a,2),flush=True)
     else:  # chunk i of n
         i,n=int(sys.argv[2]),int(sys.argv[3]);N=round(g.evaluate('TOTAL')*30);f0,f1=N*i//n,N*(i+1)//n
+        import os
+        if os.environ.get('F0'):f0,f1=int(os.environ['F0']),int(os.environ['F1'])
         ff=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','mjpeg','-framerate','30','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-crf','14','-preset','veryfast','-r','30',f'chunk{i}.mp4'],stdin=subprocess.PIPE)
         a=time.time()
         for f in range(f0,f1):

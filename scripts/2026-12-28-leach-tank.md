@@ -137,6 +137,21 @@ Learnings applied (25-27 Dec): question hook gave the best result so far (IG Ree
 - Poll: "How do you check oxygen in your leach tanks?" DO probe / Air flow meter / Visual bubbles / We don't yet
 - Hashtags: #AurikPrime #GoldMining #MineralProcessing #MiningEducation #Cyanidation
 
+### Part 5 as built (1 Jan 2027, growth fixes applied: 38.8 s voice + 3 s end card, standalone, payoff by 15 s, shareable line, follow promise, search title)
+- Hook type: question (changed from costly mistake: question/myth hooks keep IG skip lowest, 22-32%, vs mistake/striking 40-43%). Search phrases: "why is my leach tank losing gold", "dissolved oxygen in leaching".
+- Title card (cover, 0-2.6 s): WHY IS THIS TANK / QUIETLY LOSING / GOLD? (style badge "LEACH TANK", scheme gold) over a top-down frame of the cut-away leach tank (agitator, sparger ring) at the Aurik Prime Farm plant.
+- Narration (recorded 1 Jan, 38.8 s): Why is this leach tank quietly losing gold? It looks normal. Cyanide in, pH right. But gold can't dissolve without oxygen. So when the air runs low, leaching slows right down... and gold walks out with the tailings. Here's the part most plants miss: some minerals in the ore, like certain sulphides, eat the oxygen before the gold gets any. The fix: measure dissolved oxygen in every tank with a probe, and keep the air flowing. Blocked air line? Lock it out before you clear it. Send this to whoever runs your leach. How do you check oxygen in your tanks? Tomorrow: how carbon catches gold you can't see.
+- Payoff by 15 s: "gold can't dissolve without oxygen... gold walks out with the tailings" lands by 14.8 s. Re-hook: "Here's the part most plants miss."
+- Shareable line: "Send this to whoever runs your leach." On screen: chip "Send this to whoever runs your leach" + micro-world chip "No oxygen, no dissolving"; end card line "No oxygen, no dissolving."
+- Follow promise: "Tomorrow: how carbon catches gold you can't see." (chip: Next: how carbon catches gold)
+- Safety point: lock out before clearing a blocked air line; host in hard hat and safety glasses at the plant.
+- Shots: title card top-down into the tank > wide tank with ticks (cyanide in, pH 10.5) and the OXYGEN meter > micro world: oxygen + cyanide lift gold atoms, then oxygen gone, gold stops > tank cutaway: bubbles fade, meter LOW > tailings pipe cutaway with gold specks to the tailings pond > push in on the tank > micro world: sulphide grains grab oxygen before it reaches the gold > host dips a dissolved oxygen probe, air back on, meter OK > air valve: padlock and tag (lock-out) > host waves, share chip + question > camera rises over the farm > end card (Like & Follow).
+- YouTube Short title: Why is my leach tank losing gold? (dissolved oxygen) | Aurik Prime
+- TikTok title: Why is my leach tank losing gold? Dissolved oxygen in gold leaching
+- Poll: "How do you check oxygen in your leach tanks?" DO probe / Air flow meter / Watching bubbles / We don't yet
+- Lesson: why-gold-needs-oxygen-to-dissolve · Course Processing · module "Fix an oxygen-starved leach" · tool leach-progress-checker
+- Fact check: gold dissolution in cyanide needs dissolved oxygen (Elsner reaction: gold + cyanide + oxygen + water); low dissolved oxygen slows leaching, leaving gold undissolved in the tailings; reactive sulphide minerals (for example pyrrhotite and some other sulphides) consume dissolved oxygen and cyanide, which is why such ores are often pre-aerated; plants measure dissolved oxygen with DO probes and supply air or oxygen through spargers; isolate and lock out lines before maintenance. Correct. No numbers used on screen for oxygen.
+
 ## Part 6 - 3 Jan 2027 - How carbon catches dissolved gold
 - Hook type: question
 - On-screen hook: "How do you catch gold you can't see?"

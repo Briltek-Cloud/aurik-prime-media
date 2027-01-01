@@ -67,7 +67,7 @@ function render3D(id,lt){for(const k in groups)groups[k].visible=false;globe.vis
  if(id==='cover'){gr.visible=any=true;gr.children.forEach((m,i)=>{const a=-.9+i*.36+Math.sin(lt*1.2)*.05;m.position.set(Math.sin(a)*7.2,-5.6+Math.cos(a)*1.2-Math.abs(i-2.5)*.35,-4+i*.1);m.rotation.set(.5,lt*.6+i,a*.6);m.scale.setScalar(1.35)})}
  if(id==='month'){gr.visible=any=true;gr.children.forEach(m=>{const u=m.userData,k=lt-u.d;m.visible=k>0;m.position.set(u.x,-13+k*9.5-k*k*1.4,-4);m.rotation.set(1.2+k*3,k*u.r,0);m.scale.setScalar(u.s)})}
  if(id==='tour'){globe.visible=any=true;globe.position.set(0,-.6,0);globe.rotation.set(.35,-2+lt*1.6,0);globe.scale.setScalar(.5*(.7+.3*spring(0,lt)))}
- if(id==='cube'){gr.visible=any=true;cam.position.set(0,8,130);cam.lookAt(0,-.4,0);gr.rotation.y=-.35+Math.sin(lt*.6)*.08;gr.position.set(0,-3.6,0);gr.scale.setScalar(.9);
+ if(id==='cube'){gr.visible=any=true;cam.position.set(0,8,130);cam.lookAt(0,-.4,0);gr.rotation.y=-.35+Math.sin(lt*.6)*.08;gr.position.set(0,-4.6,0);gr.scale.setScalar(.9);
    gr.children.forEach(m=>{if(m.userData.k==='cube'){const k=spring(.4,lt,.7);m.scale.setScalar(Math.max(.001,k));m.position.set(-7.5,6*k,0)}else{const k=spring(.1,lt,.5);m.scale.set(1,Math.max(.001,k),1);m.position.set(7.5,6.5*k,0)}})}
  if(id==='aurikx'){gr.visible=any=true;gr.position.set(0,.85,0);gr.scale.setScalar(.7);gr.children.forEach((m,i)=>{const s=i?1:-1;const fly=1-cl((lt-.3)/.55);m.position.set(s*14*eo(fly),s*6*eo(fly),0);m.rotation.set(.15+Math.sin(lt)*.06,lt*.25,s*(Math.PI/4)+s*fly*1.2);m.visible=lt>.3})}
  if(!any)return null;R.render(S,cam);return R.domElement}
@@ -161,103 +161,107 @@ function icon2(kind,x,y,s,col,t=0){g.save();g.translate(x,y);g.scale(s/100,s/100
  g.restore()}
 const G=v=>'$'+v;
 const CTRY={
- ghana:{cont:'AFRICA',name:'GHANA',award:'BREAKOUT ARTISTS',num:[0,104,' t'],sub:'by small-scale miners: more than the big mines, a first',src:'Ghana Gold Board · 2025',nameCol:'#FCD116',fill:'rgba(252,209,22,.9)',stroke:'#fff'},
- china:{cont:'ASIA',name:'CHINA',award:'BIGGEST FANS',num:[0,393,' t'],sub:'of gold bars & coins bought, Jan–Sep · all-time record',src:'Source: World Gold Council',nameCol:'#FFDE00',fill:'rgba(255,222,0,.92)',stroke:'#fff'},
- poland:{cont:'EUROPE',name:'POLAND',award:'TOP COLLECTOR',big:'700 t',sub:'gold goal reached · still buying',src:'Source: National Bank of Poland, World Gold Council',nameCol:'#DC143C',fill:'rgba(232,178,58,.95)',stroke:'#fff'},
- usa:{cont:'NORTH AMERICA',name:'USA',award:'FIND OF THE CENTURY?',big:'12–16 g',sub:'of gold per tonne of rock at a new Nevada find',src:'Company studies, 2025–26',nameCol:'#fff',fill:'rgba(255,255,255,.92)',stroke:'#E8B23A',pin:[39.6,-116.6]},
- peru:{cont:'SOUTH AMERICA',name:'PERU',award:'THE MONEY MAKER',num:[0,24.2,'',1],pre:'$',post:' billion',sub:'from gold exports, Jan–Sep · up 51%',src:'Source: SNMPE',nameCol:'#fff',fill:'rgba(255,255,255,.92)',stroke:'#E8B23A'},
- australia:{cont:'OCEANIA',name:'AUSTRALIA',award:'THE SILVER MEDAL',big:'#2',sub:'Gold is now its No. 2 resource export, ahead of coal & gas',src:'Australian Government forecasts',nameCol:'#fff',fill:'rgba(255,196,46,.95)',stroke:'#fff'},
+ ghana:{cont:'AFRICA',name:'GHANA',line:'Small-scale miners dug up',num:[104,' tonnes'],sub:'of gold in 2025, more than the big mines',src:'Source: Ghana Gold Board',nameCol:'#FCD116',fill:'rgba(252,209,22,.92)',stroke:'#fff'},
+ china:{cont:'ASIA',name:'CHINA',line:'People bought',num:[393,' tonnes'],sub:'of gold bars & coins (Jan–Sep): a record',src:'Source: World Gold Council',nameCol:'#FFDE00',fill:'rgba(255,222,0,.92)',stroke:'#fff'},
+ poland:{cont:'EUROPE',name:'POLAND',line:'Its central bank now holds',num:[700,' tonnes'],sub:'of gold: its target, reached in 2026',src:'Source: National Bank of Poland',nameCol:'#DC143C',fill:'rgba(232,178,58,.95)',stroke:'#fff',topDark:true},
+ usa:{cont:'NORTH AMERICA',name:'USA',line:'A new mine in Nevada has',big:'12–16 g',sub:'of gold in every tonne of rock: very rich',src:'Source: company studies',nameCol:'#fff',fill:'rgba(255,255,255,.92)',stroke:'#E8B23A',pin:[39.6,-116.6]},
+ peru:{cont:'SOUTH AMERICA',name:'PERU',line:'Sold gold abroad worth',money:24.2,sub:'Jan–Sep 2026, up 51% on last year',src:'Source: SNMPE',nameCol:'#fff',fill:'rgba(255,255,255,.92)',stroke:'#E8B23A'},
+ australia:{cont:'OCEANIA',name:'AUSTRALIA',line:'Gold became its',big:'No. 2',sub:'biggest resource export, ahead of coal & gas',src:'Source: Australian Government',nameCol:'#fff',fill:'rgba(255,196,46,.95)',stroke:'#fff'},
 };
-function countryCard(c,lt,t){const d=CTRY[c.id];
- const dark=c.id==='poland';
- pill('WORLD TOUR · '+d.cont,W/2,380,36,dark?'#121211':'#fff',dark?'#fff':c.a,spring(.05,lt));
- wavingFlag(c.id,W/2,520,190,t,spring(.25,lt,.5));
- txt(d.name,W/2,690,d.name.length>7?130:160,d.nameCol,{scale:.6+.4*spring(.35,lt,.5),alpha:ss(.35,.5,lt),stroke:dark?null:'rgba(0,0,0,.25)',sw:14});
- txt(d.award,W/2,790,46,dark?'#121211':'#fff',{font:'AB',alpha:ss(.5,.7,lt),ls:2});
- const mp=drawOutline(c.id,W/2-40,955,760,270,lt,d.fill,d.stroke,.55);
+function countryCard(c,lt,t){const d=CTRY[c.id];const dark=!!d.topDark;
+ pill('WORLD TOUR · '+d.cont,W/2,370,38,dark?'#121211':'#fff',dark?'#fff':c.a,spring(.0,lt,.4));
+ wavingFlag(c.id,W/2,490,170,t,spring(.1,lt,.4));
+ txt(d.name,W/2,640,d.name.length>7?130:160,d.nameCol,{scale:.7+.3*spring(.15,lt,.4),alpha:ss(.15,.3,lt),stroke:dark?null:'rgba(0,0,0,.25)',sw:14});
+ const mp=drawOutline(c.id,W/2,840,700,190,lt,d.fill,d.stroke,.3);
  if(mp&&d.pin){const[x,y]=mp(d.pin[1],d.pin[0]);const k=pop(1.3,1.7,lt);if(k>0){const pr=(lt*1.6)%1;g.strokeStyle=`rgba(232,178,58,${1-pr})`;g.lineWidth=5;g.beginPath();g.arc(x,y,16+pr*40,0,7);g.stroke();g.fillStyle='#E8B23A';g.beginPath();g.arc(x,y,16*k,0,7);g.fill();txt('NEVADA',x,y-40,30,'#fff',{alpha:k})}}
- const v=d.num?d.num[3]?count(d.num[0],d.num[1],lt,.9,1).toFixed(1):fmt(count(d.num[0],d.num[1],lt,.9,1))+d.num[2]:d.big;
- const s=(d.pre||'')+v+(d.post||'');const k=spring(.9,lt,.5);
- txt(s,W/2,1110,d.post?96:120,'#fff',{scale:.6+.4*k,alpha:ss(.9,1.05,lt),stroke:'rgba(0,0,0,.2)',sw:14,maxW:920});
- txt(d.sub,W/2,1180,32,'#fff',{font:'OF',alpha:ss(1.2,1.5,lt),maxW:930});
- txt(d.src,W/2,1228,22,'rgba(255,255,255,.8)',{font:'AR',alpha:ss(1.4,1.7,lt)});
- const sk=pop(2.3,2.7,lt);if(sk>0){g.save();g.translate(W/2+270,1010);g.rotate(.08);g.scale(sk,sk);g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.roundRect(-168,-44,344,96,22);g.fill();g.fillStyle='#fff';g.beginPath();g.roundRect(-172,-50,344,96,22);g.fill();
-   txt('SHOUT-OUT, '+d.name+'!',0,-16,30,'#121211',{maxW:310});txt('Drop your flag below',0,20,24,'#444',{font:'OF',maxW:310});g.restore()}}
-
+ txt(d.line,W/2,1000,52,'#fff',{alpha:ss(.5,.7,lt),maxW:940,stroke:'rgba(0,0,0,.2)',sw:8});
+ let v;if(d.num)v=fmt(count(0,d.num[0],lt,.9,1))+d.num[1];else if(d.money)v='$'+count(0,d.money,lt,.9,1).toFixed(1)+' billion';else v=d.big;
+ const k=spring(.9,lt,.45);txt(v,W/2,1098,118,d.nameCol==='#DC143C'?'#fff':'#fff',{scale:.7+.3*k,alpha:ss(.9,1.0,lt),stroke:'rgba(0,0,0,.25)',sw:14,maxW:960});
+ txt(d.sub,W/2,1182,40,'#fff',{alpha:ss(1.2,1.4,lt),maxW:960,stroke:'rgba(0,0,0,.2)',sw:6});
+ txt(d.src,W/2,1232,22,'rgba(255,255,255,.85)',{font:'AR',alpha:ss(1.4,1.6,lt)});
+ const sk=pop(2.8,3.2,lt);if(sk>0){g.save();g.translate(W/2+300,900);g.rotate(.07);g.scale(sk,sk);g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.roundRect(-150,-40,308,86,22);g.fill();g.fillStyle='#fff';g.beginPath();g.roundRect(-154,-46,308,86,22);g.fill();
+   txt('SHOUT-OUT, '+d.name+'!',0,-14,28,'#121211',{maxW:280});txt('Drop your flag below',0,18,22,'#444',{font:'OF',maxW:280});g.restore()}}
+// standard stack: category pill, plain headline, big number, one plain line
+function head(s,y,size,col,lt,s0=.15,mw=940){return para(s,y,size,col,mw,1.12,ss(s0,s0+.2,lt))}
 function fg(c,lt,t){const id=c.id,ink=c.ink;
  if(CTRY[id])return countryCard(c,lt,t);
  if(id==='cover'){g.save();for(let i=0;i<5;i++){const y=380+i*300+Math.sin(t*1.5+i)*20;g.globalAlpha=.16;g.fillStyle='#E8B23A';g.beginPath();g.moveTo(-50,y);g.lineTo(W+50,y-220);g.lineTo(W+50,y-160);g.lineTo(-50,y+60);g.fill()}g.restore();
    pill('AURIK PRIME',W/2,360,40,'#E8B23A','#121211',1);txt('GOLD',W/2,545,210,'#FFFFFF',{stroke:'#121211',sw:16});txt('2026',W/2,770,280,'#E8B23A',{stroke:'#121211',sw:18});
    g.fillStyle='#E8B23A';g.save();g.translate(W/2,975);g.rotate(-.04);g.fillRect(-470,-78,940,156);g.restore();txt('WRAPPED',W/2,975,142,'#121211',{rot:-.04});
    txt('Your year in gold is here',W/2,1125,48,'#FFFFFF',{font:'OF'});return}
- if(id==='month'){pill('GOLD’S TOP MONTH',W/2,400,42,'#fff','#ff2e93',spring(.05,lt),-.03);
-   txt('JANUARY',W/2,560,190,'#fff',{scale:.6+.4*spring(.15,lt),stroke:'rgba(0,0,0,.15)',sw:16});
-   bigNum('+'+count(0,29.5,lt,.3,1.2).toFixed(1)+'%',760,200,c,lt,.3);txt('in a single month',W/2,880,48,'#fff',{font:'OF',alpha:ss(.9,1.2,lt)});
-   pill('FIRST TIME OVER $160 A GRAM',W/2,1010,40,'#121211','#FFE45C',pop(1.7,2.1,lt),.05);
-   txt('= $5,000 an ounce',W/2,1085,34,'#fff',{font:'OF',alpha:ss(2.2,2.5,lt)});src('Spot gold, January 2026',c,lt);return}
- if(id==='moment'){pill('MOST REPLAYED MOMENT',W/2,400,42,'#7CF7FF','#1c1a6b',spring(.05,lt),.03);
-   txt('29 JAN',W/2,540,190,'#fff',{scale:.6+.4*spring(.15,lt)});
-   const r=chart([.1,.2,.18,.35,.5,.62,.8,1,.55,.5,.52],lt,.2,1.1,'#7CF7FF','rgba(124,247,255,.9)',130,690,820,260,14);
-   if(r&&lt>.9){const P=r.P[7];burst(P[0],P[1],lt,.9,'#FFE45C');pill('RECORD ≈ $180 A GRAM',P[0]+20,P[1]+80,34,'#FFE45C','#121211',pop(.9,1.3,lt),-.05)}
-   const k=ss(1.5,1.7,lt);if(k>0){g.globalAlpha=k;icon2('watch',W/2-380,1060,100,'#fff',count(0,28,lt,1.5,1.4)/60);g.globalAlpha=1}
-   txt('–$12 a gram in '+Math.round(count(0,28,lt,1.5,1.4))+' min',W/2+60,1060,64,'#fff',{alpha:k,maxW:720});
-   txt('Blink and you missed it',W/2,1160,44,'#7CF7FF',{font:'OF',alpha:ss(2.6,2.9,lt)});src('Spot gold, 29 January 2026',c,lt);return}
- if(id==='twist'){pill('PLOT TWIST',W/2,400,46,'#121211','#ffc93c',spring(.05,lt),-.02);
-   // rollercoaster track
-   const k=eo((lt-.1)/1.6);g.save();g.lineWidth=12;g.strokeStyle='#121211';g.lineCap='round';g.beginPath();for(let i=0;i<=100*k;i++){const x=80+i*9.2,y=930-Math.sin(i/100*Math.PI*1.4+.2)*180*(1-i/160)-i*.9;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();g.restore();
-   const n=para('WORST YEAR SINCE 2013',540,110,'#121211',900,1.05,ss(.5,.8,lt));
-   txt('Gold ended 2026 down about 16%',W/2,1060,46,'#121211',{font:'OF',alpha:ss(1.2,1.5,lt)});
-   txt('from ≈ $180 to ≈ $117 a gram',W/2,1130,46,'#fff',{alpha:ss(1.5,1.8,lt),stroke:'rgba(0,0,0,.25)',sw:8});src('Spot gold, 2026',c,lt);return}
- if(id==='title'){pill('GOLD’S NEW TITLE',W/2,400,42,'#FFD23A','#3a13c7',spring(.05,lt),-.03);
-   const ck=spring(.2,lt,.5);if(ck>0){g.save();g.translate(W/2,520);g.scale(ck,ck);g.rotate(Math.sin(lt*3)*.05);icon2('crown',0,0,140,'#FFD23A');g.restore()}
-   para('#1 RESERVE ASSET ON EARTH',660,76,'#fff',880,1.1,ss(.3,.6,lt));
-   [['GOLD',27,'#FFD23A'],['US GOVERNMENT BONDS',22,'rgba(255,255,255,.85)'],['EURO',15,'rgba(255,255,255,.6)']].forEach(([l,v,col],i)=>{const y=880+i*110,k=eo((lt-.7-i*.15)/.9),w=v/27*760*k;
-     txt(l,110,y-34,30,'#fff',{align:'left',font:'AR',alpha:k});g.fillStyle=col;g.beginPath();g.roundRect(110,y-12,Math.max(1,w),48,24);g.fill();txt(Math.round(v*k)+'%',110+w+20,y+12,40,'#fff',{align:'left',alpha:k})});
-   src('Share of world official reserves, end-2025 · ECB',c,lt);return}
- if(id==='quiz'){const rev=lt>=2.0,wipe=eo((lt-2.35)/.45);
-   pill('GUESS THE TOP FAN',W/2,400,42,'#FFD23A','#121a3a',spring(.05,lt),.02);
-   para('Which country’s central bank bought the most gold in 2026?',520,62,'#fff',900,1.15,ss(.1,.3,lt));
-   const tk=cl(1-(lt-.4)/1.5);g.fillStyle='rgba(255,255,255,.2)';g.fillRect(140,690,800,14);g.fillStyle='#FFD23A';g.fillRect(140,690,800*tk,14);
-   [['CHINA',0],['POLAND',1],['INDIA',2]].forEach(([l,i])=>{const y=800+i*140,k=spring(.2+i*.1,lt,.5);const right=i===1;const col=rev?(right?'#3FCF7A':'rgba(255,255,255,.15)'):'#fff';
-     g.save();g.translate(W/2,y);g.scale(k*(rev&&right?1+.06*Math.exp(-(lt-2)*5):1),k);g.fillStyle=col;g.beginPath();g.roundRect(-360,-52,720,104,52);g.fill();txt((rev&&right?'✓ ':'')+l,0,2,48,rev&&!right?'rgba(255,255,255,.5)':'#121211');g.restore()});
-   if(wipe>0){g.save();g.beginPath();g.arc(W/2,940,wipe*1500+1,0,7);g.clip();g.fillStyle='#fff';g.fillRect(0,0,W,800);g.fillStyle='#DC143C';g.fillRect(0,800,W,H-800);
-     confetti({acc:'#E8B23A'},lt-2.3,18,9);
-     txt('POLAND',W/2,520,170,'#DC143C',{scale:.7+.3*spring(2.45,lt)});wavingFlag('poland',W/2,660,160,t,spring(2.5,lt,.5));
-     txt('+'+Math.round(count(0,123,lt,2.6,.9))+' t',W/2,930,210,'#fff',{stroke:'rgba(0,0,0,.15)',sw:14});
-     txt('of gold added in 2026',W/2,1060,48,'#fff',{font:'OF'});txt('Top buyer 3 years running',W/2,1130,44,'#FFE45C',{alpha:ss(3.2,3.5,lt)});
-     txt('Source: World Gold Council, National Bank of Poland',W/2,1210,24,'rgba(255,255,255,.85)',{font:'AR'});g.restore()}
+ if(id==='month'){pill('GOLD’S TOP MONTH',W/2,380,42,'#fff','#ff2e93',spring(0,lt,.4),-.03);
+   txt('JANUARY',W/2,520,180,'#fff',{scale:.7+.3*spring(.05,lt,.4),stroke:'rgba(0,0,0,.15)',sw:16});
+   head('The gold price went up',660,60,'#fff',lt,.3);
+   bigNum('+'+count(0,29.5,lt,.5,1.1).toFixed(1)+'%',820,230,c,lt,.45);
+   head('in just one month',960,60,'#fff',lt,.9);
+   pill('FIRST TIME EVER ABOVE $160 A GRAM',W/2,1110,38,'#121211','#FFE45C',pop(2.2,2.6,lt),.03);src('Spot gold price, January 2026',c,lt);return}
+ if(id==='moment'){pill('MOST REPLAYED MOMENT',W/2,380,42,'#7CF7FF','#1c1a6b',spring(0,lt,.4),.03);
+   txt('29 JANUARY',W/2,510,140,'#fff',{scale:.7+.3*spring(.05,lt,.4)});
+   head('Gold hit its highest price ever',630,58,'#fff',lt,.25);
+   bigNum('$180 a gram',760,130,c,lt,.5);
+   const r=chart([.1,.2,.18,.35,.5,.62,.8,1,.55,.5,.52],lt,.6,1.0,'#7CF7FF','rgba(124,247,255,.9)',150,850,780,150,12);
+   if(r&&lt>1.2){const P=r.P[7];burst(P[0],P[1],lt,1.2,'#FFE45C')}
+   const k=ss(2.4,2.6,lt);head('Then it fell $12 a gram',1060,60,'#FFE45C',lt,2.4);
+   if(k>0){g.globalAlpha=k;icon2('watch',W/2-250,1165,80,'#fff',count(0,28,lt,2.6,1.2)/60);g.globalAlpha=1}
+   txt('in '+Math.round(count(0,28,lt,2.6,1.2))+' minutes',W/2+40,1165,60,'#fff',{alpha:k});src('',c,lt);return}
+ if(id==='twist'){pill('PLOT TWIST',W/2,380,46,'#121211','#ffc93c',spring(0,lt,.4),-.02);
+   head('Despite the record, gold ended 2026',500,62,'#121211',lt,.15);
+   bigNum('DOWN 16%',720,190,c,lt,.4);
+   const k=eo((lt-.3)/1.4);g.save();g.lineWidth=12;g.strokeStyle='rgba(18,18,17,.8)';g.lineCap='round';g.beginPath();for(let i=0;i<=100*k;i++){const x=80+i*9.2,y=930-Math.sin(i/100*Math.PI*1.4+.2)*80*(1-i/160)-i*.5;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();g.restore();
+   pill('ITS WORST YEAR SINCE 2013',W/2,1040,44,'#121211','#fff',pop(1.0,1.4,lt),.02);
+   txt('$180 → $117 a gram',W/2,1150,68,'#fff',{alpha:ss(2.0,2.3,lt),stroke:'rgba(0,0,0,.3)',sw:10});src('Spot gold price, 2026',c,lt);return}
+ if(id==='title'){pill('GOLD’S NEW TITLE',W/2,380,42,'#FFD23A','#3a13c7',spring(0,lt,.4),-.03);
+   const ck=spring(.1,lt,.45);if(ck>0){g.save();g.translate(W/2,480);g.scale(ck*.8,ck*.8);icon2('crown',0,0,140,'#FFD23A');g.restore()}
+   head('Gold is now the No. 1 thing countries keep in their savings',600,60,'#fff',lt,.2);
+   [['GOLD',27,'#FFD23A'],['US GOVERNMENT BONDS',22,'rgba(255,255,255,.85)'],['EURO',15,'rgba(255,255,255,.6)']].forEach(([l,v,col],i)=>{const y=880+i*115,k=eo((lt-.8-i*.15)/.9),w=v/27*720*k;
+     txt(l,120,y-36,34,'#fff',{align:'left',alpha:k});g.fillStyle=col;g.beginPath();g.roundRect(120,y-10,Math.max(1,w),54,27);g.fill();txt(Math.round(v*k)+'%',120+w+20,y+17,48,'#fff',{align:'left',alpha:k})});
+   txt('Share of all national reserves (central banks), end-2025',W/2,1215,26,'rgba(255,255,255,.9)',{font:'AR',alpha:ss(1.6,1.9,lt)});return}
+ if(id==='quiz'){const rev=lt>=3.0,wipe=eo((lt-3.35)/.45);
+   pill('QUIZ: GOLD’S TOP FAN',W/2,380,42,'#FFD23A','#121a3a',spring(0,lt,.4),.02);
+   head('Which country bought the most gold in 2026?',500,70,'#fff',lt,.1);
+   const tk=cl(1-(lt-.6)/2.3);g.fillStyle='rgba(255,255,255,.2)';g.fillRect(140,720,800,16);g.fillStyle='#FFD23A';g.fillRect(140,720,800*tk,16);
+   [['CHINA',0],['POLAND',1],['INDIA',2]].forEach(([l,i])=>{const y=830+i*140,k=spring(.2+i*.1,lt,.45);const right=i===1;const col=rev?(right?'#3FCF7A':'rgba(255,255,255,.15)'):'#fff';
+     g.save();g.translate(W/2,y);g.scale(k,k);g.fillStyle=col;g.beginPath();g.roundRect(-360,-54,720,108,54);g.fill();txt((rev&&right?'✓ ':'')+l,0,2,52,rev&&!right?'rgba(255,255,255,.5)':'#121211');g.restore()});
+   if(wipe>0){g.save();g.beginPath();g.arc(W/2,970,wipe*1500+1,0,7);g.clip();g.fillStyle='#fff';g.fillRect(0,0,W,780);g.fillStyle='#DC143C';g.fillRect(0,780,W,H-780);
+     confetti({acc:'#E8B23A'},lt-3.3,14,9);
+     txt('POLAND',W/2,480,170,'#DC143C',{scale:.75+.25*spring(3.4,lt,.4)});wavingFlag('poland',W/2,650,160,t,spring(3.45,lt,.4));
+     txt('Its central bank bought',W/2,880,60,'#fff');
+     txt(Math.round(count(0,123,lt,3.5,.9))+' tonnes',W/2,1010,170,'#fff',{stroke:'rgba(0,0,0,.15)',sw:14});
+     txt('of gold in 2026',W/2,1120,60,'#fff');txt('The No. 1 buyer, 3 years in a row',W/2,1190,44,'#FFE45C',{alpha:ss(4.3,4.6,lt)});
+     txt('Source: World Gold Council',W/2,1235,22,'rgba(255,255,255,.85)',{font:'AR'});g.restore()}
    return}
- if(id==='cube'){pill('FUN FACT',W/2,400,46,'#FFE45C','#0e7c86',spring(.05,lt),-.03);
-   txt('All the gold held by central banks',W/2,490,46,'#fff',{font:'OF',alpha:ss(.1,.4,lt),maxW:920});
-   bigNum(fmt(count(0,36000,lt,.2,1))+' t',600,150,c,lt,.15);
+ if(id==='cube'){pill('FUN FACT',W/2,380,46,'#FFE45C','#0e7c86',spring(0,lt,.4),-.03);
+   txt('Central banks own this much gold:',W/2,470,54,'#fff',{alpha:ss(.05,.25,lt),maxW:940});
+   bigNum(fmt(count(0,36000,lt,.3,.9))+' tonnes',590,130,c,lt,.2);
    const gr=groups.cube;gr.updateMatrixWorld(true);const cube=gr.children[0],bld=gr.children[1];
-   const top=new T.Vector3(0,6.8,0).applyMatrix4(cube.matrixWorld);const[x,y]=proj(top);const kk=pop(1.5,1.9,lt);
-   if(kk>0){pill('≈ 12 m',x,y-40,44,'#121211','#FFE45C',kk,-.04)}
-   const bt=new T.Vector3(0,7,0).applyMatrix4(bld.matrixWorld);const[bx,by]=proj(bt);txt('4-storey building',bx,by-34,30,'#fff',{alpha:ss(.5,.8,lt)});
-   para('…would fit in ONE cube as tall as a 4-storey building',1130,44,'#fff',880,1.15,ss(2.2,2.5,lt));
-   txt('Source: ECB (36,000 t); cube size from gold’s density',W/2,1228,22,'rgba(255,255,255,.8)',{font:'AR',alpha:ss(2.4,2.7,lt)});return}
- if(id==='ai'){pill('BREAKOUT GENRE',W/2,400,44,'#0b2420','#b6f23a',spring(.05,lt),.02);
-   const k=spring(.15,lt,.5);g.save();g.translate(W/2,620);g.scale(k,k);icon2('chip',0,0,300,'#0b2420');txt('AI',0,6,120,'#0b2420');g.restore();
-   for(let i=0;i<6;i++){const a=i/6*Math.PI*2+lt,r=230+((lt*200+i*60)%120);g.fillStyle='rgba(255,255,255,.8)';g.beginPath();g.arc(W/2+Math.cos(a)*r,620+Math.sin(a)*r,7,0,7);g.fill()}
-   bigNum(Math.round(count(0,85,lt,.35,1))+' t',900,170,c,lt,.3);txt('of gold used in tech in one quarter',W/2,1010,42,'#0b2420',{font:'OF',alpha:ss(.8,1.1,lt)});
-   pill('HIGHEST SINCE 2021',W/2,1110,40,'#0b2420','#b6f23a',pop(1.6,2,lt),-.04);src('Q3 2026 · Source: World Gold Council',c,lt);return}
- if(id==='jewel'){pill('SKIPPED THE MOST',W/2,400,44,'#fff','#e8173a',spring(.05,lt),-.03);
-   const k=spring(.15,lt,.5);g.save();g.translate(W/2-90,580);g.scale(k,k);icon2('ring',0,0,170,'#FFE45C');g.restore();
-   const sk=spring(.5,lt,.4);g.save();g.translate(W/2+110,580);g.scale(sk*(1-.1*Math.exp(-Math.pow((lt-1.2)*10,2))),sk);g.fillStyle='#fff';g.beginPath();g.arc(0,0,80,0,7);g.fill();icon2('skip',-4,0,70,'#e8173a');g.restore();
-   txt('JEWELLERY',W/2,780,150,'#fff',{alpha:ss(.3,.5,lt),stroke:'rgba(0,0,0,.18)',sw:14});
-   bigNum(Math.round(count(0,313,lt,.35,1))+' t',930,140,c,lt,.35);txt('bought in July–September',W/2,1030,42,'#fff',{font:'OF',alpha:ss(.9,1.2,lt)});
-   pill('WEAKEST Q3 ON RECORD',W/2,1120,40,'#121211','#FFE45C',pop(1.4,1.8,lt),.04);src('Source: World Gold Council',c,lt);return}
- if(id==='tour'){txt('GOLD’S',W/2,400,70,'#FFD23A',{alpha:ss(0,.2,lt),ls:6});txt('WORLD TOUR',W/2,500,130,'#fff',{scale:.7+.3*spring(.05,lt)});
-   txt('6 continents · 6 countries',W/2,1120,48,'#fff',{font:'OF',alpha:ss(.5,.8,lt)});txt('Is your country on the list?',W/2,1190,40,'#FFD23A',{alpha:ss(1.1,1.4,lt)});
+   const top=new T.Vector3(0,6.8,0).applyMatrix4(cube.matrixWorld);const[x,y]=proj(top);const kk=pop(1.6,2.0,lt);
+   if(kk>0){pill('12 m',x,y-36,44,'#121211','#FFE45C',kk,-.04)}
+   const bt=new T.Vector3(0,7,0).applyMatrix4(bld.matrixWorld);const[bx,by]=proj(bt);txt('4-storey building',bx,by-30,30,'#fff',{alpha:ss(.5,.8,lt)});
+   txt('Melted together, it’s ONE cube',W/2,1120,56,'#fff',{alpha:ss(2.4,2.6,lt),maxW:940});txt('just 12 m wide',W/2,1185,56,'#FFE45C',{alpha:ss(2.5,2.7,lt)});
+   txt('Source: ECB; cube size worked out from gold’s weight',W/2,1237,22,'rgba(255,255,255,.85)',{font:'AR',alpha:ss(2.6,2.9,lt)});return}
+ if(id==='ai'){pill('BREAKOUT GENRE: AI',W/2,380,44,'#0b2420','#b6f23a',spring(0,lt,.4),.02);
+   head('Electronics used',480,62,'#0b2420',lt,.1);
+   const k=spring(.1,lt,.45);g.save();g.translate(W/2,680);g.scale(k*.8,k*.8);icon2('chip',0,0,300,'#0b2420');txt('AI',0,6,120,'#0b2420');g.restore();
+   bigNum(Math.round(count(0,85,lt,.5,1))+' tonnes',900,150,c,lt,.45);head('of gold in just 3 months (Jul–Sep)',1010,54,'#0b2420',lt,.9);
+   pill('MOST SINCE 2021, THANKS TO AI CHIPS',W/2,1140,36,'#0b2420','#b6f23a',pop(1.9,2.3,lt),-.03);src('Source: World Gold Council',c,lt);return}
+ if(id==='jewel'){pill('SKIPPED THE MOST: JEWELLERY',W/2,380,40,'#fff','#e8173a',spring(0,lt,.4),-.03);
+   head('People bought only',480,62,'#fff',lt,.1);
+   const k=spring(.1,lt,.45);g.save();g.translate(W/2-90,650);g.scale(k*.9,k*.9);icon2('ring',0,0,170,'#FFE45C');g.restore();
+   const sk=spring(.4,lt,.4);g.save();g.translate(W/2+110,650);g.scale(sk*.9,sk*.9);g.fillStyle='#fff';g.beginPath();g.arc(0,0,80,0,7);g.fill();icon2('skip',-4,0,70,'#e8173a');g.restore();
+   bigNum(Math.round(count(0,313,lt,.5,1))+' tonnes',880,150,c,lt,.45);head('of gold jewellery in Jul–Sep',990,56,'#fff',lt,.9);
+   pill('THE LOWEST EVER FOR THOSE 3 MONTHS',W/2,1130,36,'#121211','#FFE45C',pop(1.9,2.3,lt),.03);src('Source: World Gold Council',c,lt);return}
+ if(id==='tour'){txt('GOLD’S',W/2,400,70,'#FFD23A',{alpha:ss(0,.2,lt),ls:6});txt('WORLD TOUR',W/2,500,130,'#fff',{scale:.7+.3*spring(.0,lt,.4)});
+   txt('6 countries that made gold news',W/2,1120,50,'#fff',{alpha:ss(.4,.7,lt)});txt('Is yours on the list?',W/2,1195,48,'#FFD23A',{alpha:ss(1.0,1.3,lt)});
    [[7.9,-1],[35,105],[52,19],[39.5,-116],[-9,-75],[-25,134]].forEach(([la,lo],i)=>{const v=ll(la,lo,8.05).applyEuler(globe.rotation).multiplyScalar(globe.scale.x).add(globe.position);if(v.clone().sub(globe.position).z<0)return;const[x,y]=proj(v);const k=pop(.3+i*.15,.7+i*.15,lt);if(k<=0)return;g.fillStyle='#FFD23A';g.beginPath();g.arc(x,y,14*k,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=4;g.stroke()});return}
- if(id==='rare'){pill('THE RAREST THING IN 2026',W/2,400,40,'#7CF7FF','#0b1d3a',spring(.05,lt),.02);
-   const gx=W/2+Math.sin(lt*2.2)*140,gy=570+Math.cos(lt*1.7)*30;icon2('glass',gx,gy,170,'#fff');
-   txt(String(Math.round(count(30,0,lt,.4,.8))),W/2,800,300,'#FFD23A',{stroke:'rgba(0,0,0,.25)',sw:14});
-   txt('of the 30 biggest gold finds ever',W/2,970,46,'#fff',{font:'OF',alpha:ss(.9,1.2,lt)});txt('were made in the last 10 years',W/2,1030,46,'#fff',{font:'OF',alpha:ss(1.1,1.4,lt)});
-   pill('NEW GOLD IS GETTING HARDER TO FIND',W/2,1130,34,'#7CF7FF','#0b1d3a',pop(1.3,1.7,lt),-.03);src('Source: S&P Global Market Intelligence',c,lt);return}
- if(id==='mission'){pill('SO IN 2027, WE’RE RESEARCHING',W/2,400,38,'#fff','#1296ff',spring(.05,lt),.02);
-   const n=para('How to mine gold',520,64,'#fff',960,1.15,ss(.2,.5,lt));para('smarter, safer & cleaner.',520+n*74,64,'#FFE45C',960,1.15,ss(.35,.65,lt));
-   [['flask','Research'],['hat','Safety'],['leaf','Cleaner'],['up','More gold']].forEach(([ic,l],i)=>{const x=W/2+(i%2?1:-1)*215,y=860+Math.floor(i/2)*230,k=spring(.7+i*.2,lt,.5);if(k<=0)return;g.save();g.translate(x,y);g.scale(k,k);g.fillStyle='rgba(0,0,0,.15)';g.beginPath();g.roundRect(-186,-96,380,200,40);g.fill();g.fillStyle='#fff';g.beginPath();g.roundRect(-190,-100,380,200,40);g.fill();icon2(ic,-100,0,110,'#1296ff');txt(l,55,0,44,'#0b2b4a',{maxW:230});g.restore()});return}
+ if(id==='rare'){pill('THE RAREST THING IN 2026',W/2,380,40,'#7CF7FF','#0b1d3a',spring(0,lt,.4),.02);
+   head('Of the 30 biggest gold finds in history, how many came in the last 10 years?',500,54,'#fff',lt,.05);
+   const gx=W/2+260+Math.sin(lt*2.2)*40,gy=800;icon2('glass',gx,gy,150,'#fff');
+   txt(String(Math.round(count(30,0,lt,.6,.9))),W/2-60,820,300,'#FFD23A',{stroke:'rgba(0,0,0,.25)',sw:14});
+   head('ZERO. New big gold finds are getting rare.',1040,56,'#fff',lt,1.6);
+   src('Source: S&P Global Market Intelligence',c,lt);return}
+ if(id==='mission'){pill('SO IN 2027, WE’RE RESEARCHING',W/2,380,38,'#fff','#1296ff',spring(0,lt,.4),.02);
+   const n=para('How to mine gold',510,70,'#fff',960,1.15,ss(.1,.3,lt));para('smarter, safer & cleaner.',510+n*80,70,'#FFE45C',960,1.15,ss(.25,.45,lt));
+   [['flask','Research'],['hat','Safety'],['leaf','Cleaner'],['up','More gold']].forEach(([ic,l],i)=>{const x=W/2+(i%2?1:-1)*215,y=860+Math.floor(i/2)*230,k=spring(.8+i*.2,lt,.5);if(k<=0)return;g.save();g.translate(x,y);g.scale(k,k);g.fillStyle='rgba(0,0,0,.15)';g.beginPath();g.roundRect(-186,-96,380,200,40);g.fill();g.fillStyle='#fff';g.beginPath();g.roundRect(-190,-100,380,200,40);g.fill();icon2(ic,-100,0,110,'#1296ff');txt(l,55,0,46,'#0b2b4a',{maxW:230});g.restore()});return}
  if(id==='aurikx'){const a=ss(.05,.4,lt);txt('SOMETHING BIG',W/2,410,80,'#fff',{alpha:a,ls:4});txt('IS COMING IN 2027',W/2,500,56,'#E8B23A',{alpha:ss(.2,.55,lt),ls:3});
    const f=lt>.85?Math.exp(-(lt-.85)*5):0;if(f>.01){const rg=g.createRadialGradient(W/2,865,0,W/2,865,700);rg.addColorStop(0,`rgba(255,230,160,${.9*f})`);rg.addColorStop(1,'rgba(255,200,80,0)');g.fillStyle=rg;g.fillRect(0,0,W,H)}
    burst(W/2,865,lt,.85,'#E8B23A',20,60,420);
@@ -265,9 +269,9 @@ function fg(c,lt,t){const id=c.id,ink=c.ink;
    txt('The gold simulator · coming 2027',W/2,1232,40,'#fff',{font:'OF',alpha:ss(1.8,2.1,lt)});return}
  if(id==='share'){const k=spring(.05,lt,.6);g.save();g.translate(W/2,730);g.scale(k*.93,k*.93);g.rotate(-.02);
    g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.roundRect(-424,-406,860,840,46);g.fill();g.fillStyle='#fff';g.beginPath();g.roundRect(-430,-414,860,840,46);g.fill();
-   txt('GOLD’S 2026 PERSONALITY',0,-350,34,'#7a2bff',{ls:2});g.fillStyle='#FFD23A';g.fillRect(-430,-300,860,130);txt('THE ROLLERCOASTER',0,-234,76,'#121211',{maxW:800});
+   txt('GOLD’S 2026 PERSONALITY',0,-350,38,'#7a2bff',{ls:2});g.fillStyle='#FFD23A';g.fillRect(-430,-300,860,130);txt('THE ROLLERCOASTER',0,-234,76,'#121211',{maxW:800});
    g.lineWidth=10;g.strokeStyle='#ff2e93';g.lineCap='round';g.beginPath();const kk=eo((lt-.3)/1.2);for(let i=0;i<=80*kk;i++){const x=-380+i*9.5,y=-60-Math.sin(i/80*Math.PI*1.3+.3)*70+i*.9;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
-   [['TOP MONTH','January'],['TOP FAN','Poland'],['RECORD','≈ $180/g'],['BREAKOUT','AI']].forEach(([a,b],i)=>{const x=(i%2?1:-1)*210,y=120+Math.floor(i/2)*170,p=pop(.5+i*.2,.9+i*.2,lt);if(p<=0)return;g.save();g.translate(x,y);g.scale(p,p);
+   [['TOP MONTH','Jan +29.5%'],['TOP BUYER','Poland'],['RECORD PRICE','$180/gram'],['BREAKOUT','AI chips']].forEach(([a,b],i)=>{const x=(i%2?1:-1)*210,y=120+Math.floor(i/2)*170,p=pop(.5+i*.2,.9+i*.2,lt);if(p<=0)return;g.save();g.translate(x,y);g.scale(p,p);
      g.fillStyle='#f4efff';g.beginPath();g.roundRect(-190,-68,380,136,26);g.fill();txt(a,0,-28,26,'#7a2bff',{font:'AR'});txt(b,0,18,52,'#121211',{maxW:340});g.restore()});
    txt('AURIK PRIME · GOLD 2026 WRAPPED',0,380,24,'#999',{font:'AR'});g.restore();
    txt('Send this to a miner',W/2,1215,50,'#fff',{alpha:ss(1.6,1.9,lt)});return}
@@ -288,7 +292,7 @@ function bgCard(c,lt,t){if(c.id==='poland'){g.fillStyle='#fff';g.fillRect(0,0,W,
  if(c.id==='china'||c.id==='australia'){g.save();g.fillStyle=c.id==='china'?'rgba(255,222,0,.18)':'rgba(255,255,255,.18)';for(let i=0;i<14;i++){let s=i*977;const x=(i*.618%1)*W,y=320+((i*.382)%1)*1300;g.save();g.translate(x,y);g.rotate(t*.3+i);starPath(g,0,0,26+i%3*10,11+i%3*4);g.fill();g.restore()}g.restore()}}
 function drawCard(i,lt,t){const c=C[i];
  if(c.id==='end'){g.fillStyle='#141311';g.fillRect(0,0,W,H);endCard(g,W,H,logo,lt,{top:'HAPPY 2027',line:'Here’s to a golden 2027'});return}
- bgCard(c,lt,t);if(!['cover','aurikx','quiz','poland','share'].includes(c.id)&&!CTRY[c.id])confetti(c,lt,14,i+3);if(c.id==='share')confetti(c,lt,20,i+3);
+ bgCard(c,lt,t);if(!['cover','aurikx','quiz','poland','share'].includes(c.id)&&!CTRY[c.id])confetti(c,lt,8,i+3);if(c.id==='share')confetti(c,lt,20,i+3);
  if(c.id==='aurikx'){for(let k=0;k<40;k++){const x=(k*.618%1)*W,y=((k*173+t*90*(1+k%3))%1600)+300;g.globalAlpha=.6*Math.sin(t*2+k)**2;g.fillStyle='#E8B23A';g.beginPath();g.arc(x,y,2+k%3,0,7);g.fill()}g.globalAlpha=1}
  const im=render3D(c.id,lt);if(im)g.drawImage(im,0,0);
  fg(c,lt,t);bars(i,lt,c)}

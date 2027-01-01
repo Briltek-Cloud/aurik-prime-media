@@ -1,6 +1,6 @@
 import numpy as np, subprocess, json
 SR=48000;TOT=json.load(open('tot.json'))['TOT']
-raw=subprocess.run(['ffmpeg','-v','error','-i','music.mp3','-f','f32le','-ac','2','-ar',str(SR),'-'],capture_output=True).stdout
+raw=subprocess.run(['ffmpeg','-v','error','-i','music_s.wav','-f','f32le','-ac','2','-ar',str(SR),'-'],capture_output=True).stdout
 m=np.frombuffer(raw,np.float32).reshape(-1,2).astype(float)
 fx=np.load('fx.npy');L=int(TOT*SR)
 m=m[:L] if len(m)>=L else np.pad(m,((0,L-len(m)),(0,0)))

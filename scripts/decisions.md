@@ -48,3 +48,7 @@
 - Value-chain stage names are now the standard ones everywhere: Exploration, Mining, Processing, Refining, Marketing (no more Find, Mine, Process, Recover, Value). Use them in scripts, captions and course names.
 - 02:06: the website section "Academy" is renamed "Learn". Lesson links are aurikprime.com/learn/<lesson-slug>; the bio link becomes aurikprime.com/learn.
 - 02:07: from now on YouTube and LinkedIn descriptions link to https://aurikprime.com/learn/<slug>?utm_source=<platform> (not /academy).
+
+## 2027-01-01
+- Website: joining and membership are separate. "Join" = free account (anyone can sign up and be a user). Membership = paid subscription, only from /membership. Replaces the earlier "Join Prime is the sign-in" rule.
+- Social: from the Gold 2026 Wrapped post onward, every post is built for global reach, never local-only. Max 5 hashtags on TikTok and Instagram (platform caps), 5-tag formula (search + niche + timely + broad + #AurikPrime), search keywords in the first line and titles, countries named (and added as YouTube tags), no location tags, English + metric, big posts between 13:00 and 21:00 EAT. See scripts/reach-and-tags.md.

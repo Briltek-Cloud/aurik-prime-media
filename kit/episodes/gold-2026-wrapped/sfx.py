@@ -1,6 +1,7 @@
 import numpy as np, subprocess, json
 SR=48000
-C=[('cover',2.5),('intro',3),('record',3),('fall',3),('year',2.5),('buying',3),('banks',3),('podium',3),('africa',3),('mission',3.5),('aurikx',3.5),('cta',3),('end',3)]
+import json
+CJ=json.load(open('cards.json'));C=[(c['id'],c['d']) for c in CJ]
 t0={};a=0
 for n,d in C: t0[n]=a;a+=d
 TOT=a
@@ -43,23 +44,23 @@ def impact(d=1.6):
     return boom*1.0+crack*.5
 def bell():
     return chime(880,1.0)*.7+chime(1175,1.0)*.5
-# whoosh at each card change
-for n,_ in C[1:]: add(whoosh(),t0[n]-.12,.28)
-# pops when stickers / pills land (pill at +0.05)
-for n in ['intro','record','fall','year','buying','banks','podium','africa','mission']: add(pop(1000),t0[n]+.08,.22)
-# count-up ticks
-for n,s,dur in [('record',.25,1.15),('fall',.3,1.1),('buying',.3,1.2),('banks',.3,1.1),('year',.9,.8)]:
-    for k in range(10):
-        add(tick(2200+k*60),t0[n]+s+dur*(1-(1-k/10)**(1/3)),.07)
-    add(pop(1400,.12),t0[n]+s+dur,.25)
-add(pop(700),t0['record']+1.4,.25); add(chime(1560,.9),t0['record']+1.42,.12)
-add(pop(800),t0['buying']+1.6,.22)
-for k,d in [(1,0),(2,.5),(3,.3)]: add(pop(600+k*120),t0['podium']+.15+d*.9+.35,.22)
-add(chime(990,1.0),t0['africa']+.9,.12)
-for i in range(4): add(pop(900+i*150),t0['mission']+.7+i*.2,.2)
-add(riser(2.0),t0['aurikx']-1.6,.18)
-add(impact(),t0['aurikx']+.85,.42)
-add(chime(1320,1.6),t0['aurikx']+1.3,.15)
-add(pop(1100),t0['cta']+1.3,.3);add(chime(1760,.8),t0['cta']+1.35,.12);add(bell(),t0['cta']+1.5,.18)
-add(pop(900),t0['end']+1.0,.25);add(pop(1200),t0['end']+1.95,.25)
-np.save('fx.npy',fx);json.dump({'TOT':TOT},open('tot.json','w'));print(TOT, np.abs(fx).max())
+
+for c in CJ[1:]: add(whoosh(),t0[c['id']]-.12,.28)
+for c in CJ:
+    n=c['id'];T0=t0[n]
+    if n not in ('cover','end','aurikx','cta','share','tour'): add(pop(1000),T0+.08,.2)
+    for p in c.get('pops',[]): add(pop(700+int(p*150)%600),T0+p,.24)
+    for p in c.get('chimes',[]): add(chime(1320,1.0),T0+p,.12)
+    if 'count' in c:
+        s0,dur=c['count']
+        for k in range(10): add(tick(2200+k*60),T0+s0+dur*(1-(1-k/10)**(1/3)),.07)
+        add(pop(1400,.12),T0+s0+dur,.25)
+    if 'ticks' in c:
+        a,b=c['ticks'];x=a
+        while x<b: add(tick(1600),T0+x,.12);x+=.25
+    if 'ding' in c: add(chime(1760,1.2),T0+c['ding'],.2);add(pop(900),T0+c['ding'],.3)
+A=t0['aurikx']
+add(riser(2.0),A-1.6,.18);add(impact(),A+.85,.42);add(chime(1320,1.6),A+1.3,.15)
+Ct=t0['cta'];add(pop(1100),Ct+1.3,.3);add(chime(1760,.8),Ct+1.35,.12);add(bell(),Ct+1.5,.18)
+E=t0['end'];add(pop(900),E+1.0,.25);add(pop(1200),E+1.95,.25)
+np.save('fx.npy',fx);json.dump({'TOT':TOT},open('tot.json','w'));print(TOT,np.abs(fx).max())

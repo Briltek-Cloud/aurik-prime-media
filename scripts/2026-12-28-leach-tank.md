@@ -170,6 +170,21 @@ Learnings applied (25-27 Dec): question hook gave the best result so far (IG Ree
 - Poll: "What's the hardest part of running CIL carbon?" Carbon losses / Screen blockages / Moving carbon / Stripping
 - Hashtags: #AurikPrime #GoldMining #MineralProcessing #CIL #MiningEducation #Chemistry
 
+### Part 6 as built (2 Jan 2027, growth fixes applied: 40.1 s voice + 3 s end card, standalone, payoff by 15 s, shareable line, follow promise, search title)
+- Hook type: question (weekly test: question vs mistake/myth hooks). Search phrases: "how does activated carbon catch gold", "carbon in leach".
+- Title card (cover, 0-2.6 s): HOW DO YOU / CATCH GOLD / YOU CAN'T SEE? (style top, scheme white) over a close-up of an activated carbon granule with gold-filled pores (micro world).
+- Narration (recorded 2 Jan, 40.1 s): How do you catch gold you can't see? Once cyanide dissolves it, the gold is hidden in the liquid. So you catch it with carbon. Activated carbon, often made from coconut shells, is full of tiny pores, and dissolved gold sticks inside them. Here's the clever part. Screens keep the carbon in each tank while the pulp flows on, and the carbon is pumped backwards, against the flow. So the freshest carbon meets the last traces of gold. Lose fine carbon, and you lose the gold on it. Send this to whoever looks after your screens. And only clean a screen with the tank locked out. What's your plant's biggest carbon headache? Tomorrow: why gold stays in your tailings.
+- Payoff by 15 s: "you catch it with carbon... dissolved gold sticks inside them" lands by 15.2 s. Re-hook: "Here's the clever part."
+- Shareable line: "Lose fine carbon, and you lose the gold on it. Send this to whoever looks after your screens." On screen: chip "Send this to whoever looks after your screens"; end card line "Carbon catches the gold you can't see."
+- Follow promise: "Tomorrow: why gold stays in your tailings." (chip: Next: why gold stays in tailings)
+- Safety point: clean a screen only with the tank locked out (padlock + tag); host in hard hat and safety glasses at the plant.
+- Shots: title on carbon granule > first tank, dissolved gold hidden > carbon drops in > micro world: coconut shell becomes activated carbon > pores fill with gold > inside a pore, gold-cyanide specks stick to the walls > pull out over the row of four CIL tanks > screens + "Pulp flows on" arrow > "Carbon pumped back" arrow, loaded carbon to stripping, fresh carbon in last > fresh carbon meets the last gold > worn screen, fine carbon + gold ride the tailings pipe > host, share chip > lock-out padlock on the isolator > question > camera rises over the farm > end card (Like & Follow).
+- YouTube Short title: How does activated carbon catch gold? (carbon in leach) | Aurik Prime
+- TikTok title: How do you catch gold you can't see? How activated carbon catches gold in CIL
+- Poll: "What's the hardest part of running CIL carbon?" Carbon losses / Screen blockages / Moving carbon / Stripping
+- Lesson: how-activated-carbon-catches-gold · Course Refining · module "Carbon basics" · tool vat-leach-simulator
+- Fact check: activated carbon (commonly coconut-shell carbon) adsorbs the gold-cyanide complex into its pores; in CIL/CIP, interstage screens retain carbon in each tank while pulp flows through; carbon is advanced counter-current to the pulp so the least-loaded carbon contacts the lowest-grade solution; loaded carbon from the first tank goes to elution (stripping) and electrowinning; fine carbon lost through worn screens or attrition carries adsorbed gold to tailings; isolate and lock out before screen maintenance. Correct. No numbers used.
+
 ## Part 7 - 4 Jan 2027 - Why gold stays in your tailings
 - Hook type: costly mistake
 - On-screen hook: "Your tailings may still hold gold"

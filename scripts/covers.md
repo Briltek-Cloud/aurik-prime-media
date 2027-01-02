@@ -5,3 +5,4 @@
 2027-01-01 | A GOLDEN 2027: / 3 CHECKS / EVERY SHIFT | entrance gate at dusk with fireworks | wide | stack | white
 2027-01-01 | GOLD / 2026 / WRAPPED | gold bars fan (special: year recap) | wide | stack | gold
 2027-01-02 | WHY IS THIS TANK / QUIETLY LOSING / GOLD? | plant leach tank from above (agitator, sparger ring) | top-down | badge | gold
+2027-01-03 | HOW DO YOU / CATCH GOLD / YOU CAN'T SEE? | micro world: activated carbon granule with gold-filled pores | close-up | top | white

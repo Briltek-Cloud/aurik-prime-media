@@ -5,7 +5,7 @@
     "courses": 5,
     "modules": 26,
     "lessons": 105,
-    "published": 8
+    "published": 9
   },
   "courses": [
     {
@@ -389,7 +389,8 @@
           "lessons": [
             {
               "title": "How activated carbon catches gold",
-              "status": "coming-soon"
+              "status": "published",
+              "slug": "how-activated-carbon-catches-gold"
             },
             {
               "title": "Choosing and sizing carbon",

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "note": "Public lesson feed for aurikprime.com/learn. One entry per daily short. The site shows only lessons whose date is today or earlier (Africa/Dar_es_Salaam).",
   "series": [
     {
@@ -417,7 +417,7 @@
       ],
       "shareLine": "No oxygen, no dissolving. Send this to whoever runs your leach.",
       "video": "https://raw.githubusercontent.com/Briltek-Cloud/aurik-prime-media/main/videos/2027-01/2027-01-02-why-is-my-leach-tank-losing-gold.mp4",
-      "youtube": null,
+      "youtube": "https://www.youtube.com/shorts/X-j_MiRnMYQ",
       "tool": {
         "slug": "leach-progress-checker",
         "label": "Check if your leach is slowing"
@@ -452,6 +452,59 @@
           ],
           "answer": 1,
           "why": "Lock out and isolate the line first so no one is hurt when it is opened."
+        }
+      ]
+    },
+    {
+      "slug": "how-activated-carbon-catches-gold",
+      "date": "2027-01-03",
+      "series": "leach-tank",
+      "part": 6,
+      "title": "How do you catch gold you can't see?",
+      "summary": "Once cyanide dissolves gold, it is hidden in the liquid, so plants catch it with activated carbon, often made from coconut shells, whose tiny pores hold the dissolved gold. In a CIL plant, screens keep the carbon in each tank and the carbon is moved against the flow, so the freshest carbon meets the last traces of gold.",
+      "keyPoints": [
+        "Dissolved gold cannot be seen or filtered out; activated carbon catches it.",
+        "Activated carbon, often made from coconut shells, is full of tiny pores where dissolved gold sticks.",
+        "Screens keep the carbon in each tank while the pulp flows on, and carbon is moved backwards against the flow.",
+        "Fine carbon that escapes through worn screens carries gold with it; only clean a screen with the tank locked out."
+      ],
+      "shareLine": "Lose fine carbon and you lose the gold on it. Send this to whoever looks after your screens.",
+      "video": "https://raw.githubusercontent.com/Briltek-Cloud/aurik-prime-media/main/videos/2027-01/2027-01-03-how-carbon-catches-gold.mp4",
+      "youtube": null,
+      "tool": {
+        "slug": "vat-leach-simulator",
+        "label": "See carbon catch gold in the simulator"
+      },
+      "quiz": [
+        {
+          "q": "What catches dissolved gold in a CIL plant?",
+          "options": [
+            "Activated carbon",
+            "Sand",
+            "Lime"
+          ],
+          "answer": 0,
+          "why": "Dissolved gold sticks inside the tiny pores of activated carbon."
+        },
+        {
+          "q": "Which way does the carbon move between CIL tanks?",
+          "options": [
+            "With the pulp flow",
+            "Against the pulp flow",
+            "It never moves"
+          ],
+          "answer": 1,
+          "why": "Carbon is moved backwards against the flow, so the freshest carbon meets the last traces of gold."
+        },
+        {
+          "q": "Why does fine carbon escaping through a worn screen matter?",
+          "options": [
+            "It makes the pulp thicker",
+            "It carries gold away with it",
+            "It raises the pH"
+          ],
+          "answer": 1,
+          "why": "Fine carbon has gold on it, so carbon lost to tailings is gold lost."
         }
       ]
     }
